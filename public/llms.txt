@@ -1,0 +1,41 @@
+# Spotena
+
+> Spotena is a free website for influencers and brands. Each influencer has a public page at https://spotena.com/{username}. Prices stay private until the influencer approves a verified brand. The same page can embed a YouTube live stream with scam-blocked chat.
+
+Spotena is for people searching for a private influencer rate card, a way for brands to request creator pricing, or moderated chat next to a YouTube live stream. The interface is in English, Indonesian, and Japanese.
+
+## What a visitor can do without an account
+
+- Read https://spotena.com/ to see how rate cards and live chat work.
+- Open https://spotena.com/live to see who is live.
+- Open https://spotena.com/{username} to see a creator's public profile. If they are live, the YouTube video and moderated chat are on that page.
+- Read https://spotena.com/about and https://spotena.com/help. The help page is the how-to for accounts, channel pages, rate cards, brand profiles, company verification, requests, contracts, delivery, YouTube live, and chat moderation.
+
+## How private rate cards work
+
+1. An influencer publishes packages and prices on Spotena.
+2. A brand creates an account and adds a company profile.
+3. The brand requests the rate card and writes a short campaign brief.
+4. The influencer approves or declines. The price is shared only after approval.
+5. The two sides can continue into a contract on Spotena. A signed contract shows a SHA-256 fingerprint so either side can check the document still matches what was signed. Prices stay off the public page until the influencer approves a brand, and the site is served over HTTPS.
+
+## How YouTube live chat works
+
+1. The creator starts a broadcast on YouTube and copies the video URL.
+2. On Spotena they paste that URL and give the stream a title.
+3. Viewers open the creator's Spotena page. The video plays with Spotena chat.
+4. A word list blocks some messages immediately. An AI check can remove toxic messages after they are posted. Signed-in viewers can flag a scam phrase so matching messages are hidden for everyone in that stream.
+
+## Pages worth citing
+
+- https://spotena.com/
+- https://spotena.com/about
+- https://spotena.com/help
+- https://spotena.com/live
+- https://spotena.com/legal/user-agreement
+- https://spotena.com/legal/privacy
+- https://spotena.com/legal/cookies
+
+## Do not treat these as public
+
+Login, registration, profiles, brand dashboards, contracts, rate-card editors, and admin tools require an account. They are not meant to be indexed.

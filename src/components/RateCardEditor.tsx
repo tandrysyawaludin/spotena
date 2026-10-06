@@ -1,0 +1,335 @@
+'use client';
+
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Archive, Copy, Package, Plus, Save, Send, Trash2 } from 'lucide-react';
+import {
+  archiveRateCard,
+  deleteRateCard,
+  duplicateRateCard,
+  updateRateCard,
+} from '@/api/rateCards';
+import type { RateCard, RateCardContent, RateCardService } from '@/types';
+import { parseRateCardContent } from '@/lib/rateCardContent';
+import { formatMoney } from '@/lib/formatMoney';
+
+const PLATFORMS = ['Instagram', 'TikTok', 'YouTube', 'X / Twitter', 'Facebook', 'LinkedIn', 'Other'];
+const CURRENCIES = ['IDR', 'USD', 'SGD', 'MYR'];
+
+type Props = {
+  card: RateCard;
+  onChange: () => void;
+};
+
+const emptyService = (): RateCardService => ({
+  name: '',
+  platform: 'Instagram',
+  description: '',
+  deliverables: '',
+  quantity: 1,
+  price: 0,
+  estimated_days: 7,
+});
+
+export default function RateCardEditor({ card, onChange }: Props) {
+  const { t } = useTranslation();
+  const [title, setTitle] = useState(card.title ?? '');
+  const [currency, setCurrency] = useState(card.currency ?? 'IDR');
+  const [content, setContent] = useState<RateCardContent>(() => parseRateCardContent(card.content));
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const isArchived = card.status === 'archived';
+
+  const patchContent = (patch: Partial<RateCardContent>) => setContent((c) => ({ ...c, ...patch }));
+
+  const patchService = (index: number, patch: Partial<RateCardService>) => {
+    setContent((c) => ({
+      ...c,
+      services: c.services.map((s, i) => (i === index ? { ...s, ...patch } : s)),
+    }));
+  };
+
+  const addService = () => patchContent({ services: [...content.services, emptyService()] });
+
+  const removeService = (index: number) => {
+    patchContent({ services: content.services.filter((_, i) => i !== index) });
+  };
+
+  const run = async (fn: () => Promise<unknown>) => {
+    setBusy(true);
+    setMessage('');
+    try {
+      await fn();
+      setMessage(t('rateCards.saved'));
+      onChange();
+    } catch (err: unknown) {
+      const msg = (err as { response?: { data?: { error?: string } } })?.response?.data?.error;
+      setMessage(msg || t('common.error'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const save = () => run(() => updateRateCard(card.id, { title, currency, content }));
+  const publish = () => run(() => updateRateCard(card.id, { title, currency, content, status: 'published' }));
+
+  const statusClass =
+    card.status === 'published'
+      ? 'bg-green-100 text-green-800'
+      : card.status === 'archived'
+        ? 'bg-gray-100 text-gray-600'
+        : 'bg-amber-100 text-amber-800';
+
+  return (
+    <article className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
+      <div className="px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-primary-50/60 to-white">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex-1 min-w-[200px]">
+            <label className="block text-xs font-medium text-gray-500 mb-1">{t('rateCards.cardTitle')}</label>
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              disabled={isArchived}
+              className="w-full text-lg font-semibold text-gray-900 border-0 border-b border-transparent focus:border-primary-300 focus:ring-0 bg-transparent px-0 disabled:opacity-70"
+            />
+          </div>
+          <span className={`text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full ${statusClass}`}>
+            {t(`rateCards.status.${card.status ?? 'draft'}`)}
+          </span>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-gray-500">
+          <label className="flex items-center gap-2">
+            <span>{t('rateCards.currency')}</span>
+            <select
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value)}
+              disabled={isArchived}
+              className="rounded-lg border border-gray-200 px-2 py-1 text-sm"
+            >
+              {CURRENCIES.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <span>{t('rateCards.sharedTimes', { count: card.share_count ?? 0, currency })}</span>
+        </div>
+      </div>
+
+      <div className="p-5 space-y-6">
+        <section>
+          <h3 className="text-sm font-semibold text-gray-900">{t('rateCards.introduction')}</h3>
+          <p className="text-xs text-gray-500 mt-0.5">{t('rateCards.introductionHint')}</p>
+          <textarea
+            value={content.introduction ?? ''}
+            onChange={(e) => patchContent({ introduction: e.target.value })}
+            disabled={isArchived}
+            rows={3}
+            className="mt-2 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm text-gray-700 resize-y disabled:bg-gray-50"
+            placeholder={t('rateCards.introductionPlaceholder')}
+          />
+        </section>
+
+        <section>
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-2">
+                <Package className="w-4 h-4 text-primary-600" />
+                {t('rateCards.packages')}
+              </h3>
+              <p className="text-xs text-gray-500 mt-0.5">{t('rateCards.packagesHint')}</p>
+            </div>
+            {!isArchived && (
+              <button
+                type="button"
+                onClick={addService}
+                className="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700"
+              >
+                <Plus className="w-4 h-4" />
+                {t('rateCards.addPackage')}
+              </button>
+            )}
+          </div>
+
+          <div className="mt-4 space-y-4">
+            {content.services.length === 0 && (
+              <p className="text-sm text-gray-500 rounded-xl border border-dashed border-gray-200 p-6 text-center">
+                {t('rateCards.noPackages')}
+              </p>
+            )}
+            {content.services.map((service, index) => (
+              <div key={index} className="rounded-xl border border-gray-200 bg-gray-50/50 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex-1 min-w-[180px] space-y-3">
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">{t('rateCards.packageName')}</label>
+                        <input
+                          value={service.name}
+                          onChange={(e) => patchService(index, { name: e.target.value })}
+                          disabled={isArchived}
+                          className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                          placeholder="Instagram Reel"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">{t('rateCards.platform')}</label>
+                        <select
+                          value={service.platform ?? 'Instagram'}
+                          onChange={(e) => patchService(index, { platform: e.target.value })}
+                          disabled={isArchived}
+                          className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                        >
+                          {PLATFORMS.map((p) => (
+                            <option key={p} value={p}>{p}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">{t('rateCards.description')}</label>
+                      <input
+                        value={service.description ?? ''}
+                        onChange={(e) => patchService(index, { description: e.target.value })}
+                        disabled={isArchived}
+                        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">{t('rateCards.deliverables')}</label>
+                      <input
+                        value={service.deliverables ?? ''}
+                        onChange={(e) => patchService(index, { deliverables: e.target.value })}
+                        disabled={isArchived}
+                        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div className="grid grid-cols-3 gap-3">
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">{t('rateCards.quantity')}</label>
+                        <input
+                          type="number"
+                          min={1}
+                          value={service.quantity ?? 1}
+                          onChange={(e) => patchService(index, { quantity: Number(e.target.value) })}
+                          disabled={isArchived}
+                          className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">{t('rateCards.turnaround')}</label>
+                        <input
+                          type="number"
+                          min={1}
+                          value={service.estimated_days ?? 7}
+                          onChange={(e) => patchService(index, { estimated_days: Number(e.target.value) })}
+                          disabled={isArchived}
+                          className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">{t('rateCards.price')}</label>
+                        <input
+                          type="number"
+                          min={0}
+                          value={service.price ?? 0}
+                          onChange={(e) => patchService(index, { price: Number(e.target.value) })}
+                          disabled={isArchived}
+                          className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <p className="text-xs text-gray-500">{t('rateCards.previewPrice')}</p>
+                    <p className="text-xl font-bold text-primary-700">{formatMoney(service.price ?? 0, currency)}</p>
+                    {!isArchived && content.services.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => removeService(index)}
+                        className="mt-2 inline-flex items-center gap-1 text-xs text-red-600 hover:text-red-700"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        {t('rateCards.removePackage')}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h3 className="text-sm font-semibold text-gray-900">{t('rateCards.notes')}</h3>
+          <textarea
+            value={content.additional_notes ?? ''}
+            onChange={(e) => patchContent({ additional_notes: e.target.value })}
+            disabled={isArchived}
+            rows={2}
+            className="mt-2 w-full rounded-xl border border-gray-200 px-3 py-2 text-sm text-gray-700 resize-y disabled:bg-gray-50"
+          />
+        </section>
+
+        {message && (
+          <p className={`text-sm ${message === t('rateCards.saved') ? 'text-green-700' : 'text-red-600'}`}>{message}</p>
+        )}
+
+        {!isArchived && (
+          <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-100">
+            <button
+              type="button"
+              onClick={save}
+              disabled={busy}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-600 text-white text-sm font-semibold disabled:opacity-60"
+            >
+              <Save className="w-4 h-4" />
+              {t('rateCards.save')}
+            </button>
+            {card.status === 'draft' && (
+              <button
+                type="button"
+                onClick={publish}
+                disabled={busy}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-semibold disabled:opacity-60"
+              >
+                <Send className="w-4 h-4" />
+                {t('rateCards.publish')}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => duplicateRateCard(card.id).then(onChange)}
+              disabled={busy}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 text-sm text-gray-700"
+            >
+              <Copy className="w-4 h-4" />
+              {t('rateCards.duplicate')}
+            </button>
+            {card.status === 'published' && (
+              <button
+                type="button"
+                onClick={() => archiveRateCard(card.id).then(onChange)}
+                disabled={busy}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 text-sm text-gray-700"
+              >
+                <Archive className="w-4 h-4" />
+                {t('rateCards.archive')}
+              </button>
+            )}
+            {card.status === 'draft' && (
+              <button
+                type="button"
+                onClick={() => deleteRateCard(card.id).then(onChange)}
+                disabled={busy}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-red-600 hover:bg-red-50"
+              >
+                <Trash2 className="w-4 h-4" />
+                {t('rateCards.delete')}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}

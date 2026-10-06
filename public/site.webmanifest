@@ -1,0 +1,28 @@
+{
+  "name": "Spotena — Moderated live chat for YouTube creators",
+  "short_name": "Spotena",
+  "description": "Free, moderated live chat for YouTube live streamers. AI + community-driven scam blocking.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fef3c7",
+  "theme_color": "#b45309",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["social", "communication", "entertainment"],
+  "icons": [
+    {
+      "src": "/spotena-icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/spotena-icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}

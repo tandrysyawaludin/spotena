@@ -1,0 +1,21 @@
+# Public marketing pages, channel pages, live listings, and legal docs are
+# open to search engines and to assistants that cite the web.
+# Signed-in product areas stay out of the crawl.
+
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /register
+Disallow: /profile
+Disallow: /brand/
+Disallow: /admin/
+Disallow: /contracts/
+Disallow: /rate-cards
+Disallow: /rate-card-requests
+Disallow: /signatures
+Disallow: /live/new
+Disallow: /verify/
+Disallow: /api/
+Disallow: /auth/
+
+Sitemap: https://spotena.com/sitemap.xml
