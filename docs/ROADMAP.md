@@ -23,10 +23,17 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       clone; add the missing `.env.example` the README promises (+ gitignore
       exception that was silently swallowing it); this roadmap; CI workflow
       running typecheck on every push; GitHub repo description/homepage/topics.
-- [ ] Day 2: Fix the 5 `react-hooks/set-state-in-effect` lint errors so
+- [x] Day 2: Fix the 5 `react-hooks/set-state-in-effect` lint errors so
       `npm run lint` is green, then add lint to CI. Files: auth-provider.tsx
       and 4 others from the 2026-11-06 baseline (22 problems: 5 errors,
-      17 warnings).
+      17 warnings). Fixed 2026-11-06: auth-provider initializes `isLoading`
+      from env presence; profile-view reads `window.location.origin` via
+      `useSyncExternalStore` (no hydration mismatch); channel-view and
+      contract-view reset load state during render when the route param
+      changes; contract-view and rate-card-requests-view `load()` rewritten
+      as promise chains so no setState runs synchronously in an effect.
+      Lint now 0 errors, 17 warnings (unchanged warning count); lint job
+      added to CI.
 - [ ] Day 3: Funnel events — track `signup_started`, `signup_completed`,
       `rate_card_published`, `channel_shared` (Vercel Analytics custom
       events) so activation, not just visits, is visible.

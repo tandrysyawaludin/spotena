@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useState, useRef, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/components/auth-provider';
 import { updateProfile, uploadAvatar } from '@/api/auth';
@@ -29,10 +29,15 @@ export default function Profile() {
   const update = (field: string, value: string) =>
     setForm((prev) => ({ ...prev, [field]: value }));
 
-  const [origin, setOrigin] = useState('');
-  useEffect(() => {
-    setOrigin(window.location.origin);
-  }, []);
+  // window.location.origin is a browser-only value: read it through
+  // useSyncExternalStore so the server render ('') and hydration agree, and
+  // the client re-renders with the real origin right after hydration.
+  // (Setting it from an effect is the set-state-in-effect the linter flags.)
+  const origin = useSyncExternalStore(
+    () => () => {},
+    () => window.location.origin,
+    () => '',
+  );
   const profileUrl = user ? `${origin}/${user.username}` : '';
 
   const handleCopyLink = async () => {

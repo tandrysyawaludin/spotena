@@ -87,6 +87,20 @@ export default function ContractPage() {
   const [showChangeForm, setShowChangeForm] = useState(false);
   const [delivery, setDelivery] = useState<ContractDelivery | null>(null);
 
+  // Reset the per-page load state when navigating between contracts/requests,
+  // adjusted during render (the sanctioned "adjust state when a prop
+  // changes" pattern) so the effect below never has to set state
+  // synchronously.
+  const [prevRequestId, setPrevRequestId] = useState(requestId);
+  const [prevContractId, setPrevContractId] = useState(contractId);
+  if (prevRequestId !== requestId || prevContractId !== contractId) {
+    setPrevRequestId(requestId);
+    setPrevContractId(contractId);
+    setLoading(true);
+    setError('');
+    setAccessError('');
+  }
+
   const loadDelivery = async (id: string) => {
     try {
       const { data } = await getContractDelivery(id);
@@ -96,39 +110,45 @@ export default function ContractPage() {
     }
   };
 
-  const load = async () => {
-    setLoading(true);
-    setError('');
-    setAccessError('');
-    try {
-      if (contractId) {
-        const { data } = await getContract(contractId);
-        setContract(data.contract);
-        const { data: reqData } = await getRateCardRequest(data.contract.rate_card_request_id);
-        setRequest(reqData.request);
-        if (data.contract.status === 'executed') {
-          await loadDelivery(data.contract.id);
+  // Plain promise chains (not async/await): every setState lives in a
+  // .then/.catch/.finally callback, so calling load() from the effect below
+  // never sets state synchronously in the effect. The per-page reset
+  // (loading/error/accessError) happens in the render adjustment above.
+  const load = () => {
+    const loadPage = contractId
+      ? getContract(contractId).then(({ data }) =>
+          getRateCardRequest(data.contract.rate_card_request_id).then(({ data: reqData }) => ({
+            contract: data.contract,
+            request: reqData.request,
+          })),
+        )
+      : requestId
+        ? Promise.all([getRateCardRequest(requestId), getContractByRequest(requestId)]).then(
+            ([reqRes, contractRes]) => ({
+              contract: contractRes.data.contract,
+              request: reqRes.data.request,
+            }),
+          )
+        : Promise.resolve({ contract: null, request: null });
+    loadPage
+      .then(({ contract, request }) => {
+        setContract(contract);
+        setRequest(request);
+        if (contract?.status === 'executed') {
+          return getContractDelivery(contract.id)
+            .then(({ data }) => setDelivery(data.delivery))
+            .catch(() => setDelivery(null));
         }
-        return;
-      }
-      if (requestId) {
-        const [reqRes, contractRes] = await Promise.all([
-          getRateCardRequest(requestId),
-          getContractByRequest(requestId),
-        ]);
-        setRequest(reqRes.data.request);
-        setContract(contractRes.data.contract);
-        if (contractRes.data.contract?.status === 'executed') {
-          await loadDelivery(contractRes.data.contract.id);
-        }
-      }
-    } catch (err: unknown) {
-      setAccessError(apiErrorMessage(err, t('contracts.errors.load')));
-      setRequest(null);
-      setContract(null);
-    } finally {
-      setLoading(false);
-    }
+        return undefined;
+      })
+      .catch((err: unknown) => {
+        setAccessError(apiErrorMessage(err, t('contracts.errors.load')));
+        setRequest(null);
+        setContract(null);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   useEffect(() => {

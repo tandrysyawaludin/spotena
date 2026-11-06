@@ -23,7 +23,11 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  // No Supabase config (e.g. local dev without env) means there is no auth
+  // state to wait for, so start unblocked instead of setting it in an effect.
+  const [isLoading, setIsLoading] = useState(
+    () => Boolean(publicEnv.supabaseUrl && publicEnv.supabaseAnonKey),
+  );
   /**
    * `undefined` until the first auth event arrives. Distinguishing it from
    * `null` (signed out) is what makes the initial INITIAL_SESSION event
@@ -46,9 +50,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Creating a client with an empty URL throws, and an exception here
-    // replaces the whole page with Next's "couldn't load" screen.
+    // replaces the whole page with Next's "couldn't load" screen. isLoading
+    // already starts false without config (see the useState initializer).
     if (!publicEnv.supabaseUrl || !publicEnv.supabaseAnonKey) {
-      setIsLoading(false);
       return;
     }
 

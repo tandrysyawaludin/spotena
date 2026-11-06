@@ -32,10 +32,18 @@ export default function ChannelView({
   const [stream, setStream] = useState<Stream | null>(initialStream);
   const [loading, setLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  // The server already rendered this channel's profile, so mounting never
+  // shows the spinner — the refresh below runs silently. Only navigating to
+  // a different username needs the loading state, adjusted during render
+  // (the sanctioned "adjust state when a prop changes" pattern).
+  const [prevUsername, setPrevUsername] = useState(username);
+  if (prevUsername !== username) {
+    setPrevUsername(username);
+    setLoading(true);
+  }
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     Promise.all([
       getUserByUsername(username).then(({ data }) => data.user),
       getLiveStreamByUsername(username).then(({ data }) => data.stream),

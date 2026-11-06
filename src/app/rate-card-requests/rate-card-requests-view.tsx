@@ -26,26 +26,30 @@ export default function RateCardRequests() {
   const [selectedCard, setSelectedCard] = useState<Record<string, string>>({});
   const [error, setError] = useState('');
 
-  const load = async () => {
-    try {
-      const { data } = await listReceivedRequests();
-      const list = Array.isArray(data.requests) ? data.requests : [];
-      setRequests(list);
-      const contractMap: Record<string, Contract | null> = {};
-      await Promise.all(
-        list.filter((r) => r.status === 'approved').map(async (r) => {
-          try {
-            const { data: c } = await getContractByRequest(r.id);
-            contractMap[r.id] = c.contract;
-          } catch {
-            contractMap[r.id] = null;
-          }
-        }),
-      );
-      setContracts(contractMap);
-    } catch {
-      setError(t('rateCardRequests.loadError'));
-    }
+  // Plain promise chains (not async/await): every setState lives in a
+  // .then/.catch callback, so calling load() from the effect below never
+  // sets state synchronously in the effect.
+  const load = () => {
+    listReceivedRequests()
+      .then(async ({ data }) => {
+        const list = Array.isArray(data.requests) ? data.requests : [];
+        setRequests(list);
+        const contractMap: Record<string, Contract | null> = {};
+        await Promise.all(
+          list.filter((r) => r.status === 'approved').map(async (r) => {
+            try {
+              const { data: c } = await getContractByRequest(r.id);
+              contractMap[r.id] = c.contract;
+            } catch {
+              contractMap[r.id] = null;
+            }
+          }),
+        );
+        setContracts(contractMap);
+      })
+      .catch(() => {
+        setError(t('rateCardRequests.loadError'));
+      });
     listRateCards()
       .then(({ data }) => {
         const cards = Array.isArray(data.rate_cards) ? data.rate_cards : [];
