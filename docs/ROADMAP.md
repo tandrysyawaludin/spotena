@@ -1,0 +1,69 @@
+# Spotena Roadmap — first users first
+
+Goal: first 10 external creators with a **published rate card** and a channel
+page they have shared somewhere. Signups alone are not activation.
+
+Strategy: Spotena currently sells two products at once — a two-sided
+brand ↔ creator rate-card marketplace, and moderated YouTube live chat. Both
+are cold-start problems, so the daily work narrows to one wedge first:
+
+> **Wedge:** a solo creator claims `spotena.com/{username}`, publishes a
+> private rate card in ~2 minutes, and shares one link. It is useful with
+> zero brands pre-registered, because the creator brings the brand via the
+> link. Live chat is the second act, not the headline, until channels exist.
+
+Rules for daily work: one item per day, in order; typecheck must pass before
+committing; verify the live site at spotena.com after Vercel deploys; check
+the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
+
+## Phase 0 — Measure and unbreak (Days 1–3)
+
+- [x] Day 1: Vercel Analytics in the root layout (traffic was unmeasured);
+      `next typegen` before `tsc` so `npm run typecheck` passes on a fresh
+      clone; add the missing `.env.example` the README promises (+ gitignore
+      exception that was silently swallowing it); this roadmap; CI workflow
+      running typecheck on every push; GitHub repo description/homepage/topics.
+- [ ] Day 2: Fix the 5 `react-hooks/set-state-in-effect` lint errors so
+      `npm run lint` is green, then add lint to CI. Files: auth-provider.tsx
+      and 4 others from the 2026-11-06 baseline (22 problems: 5 errors,
+      17 warnings).
+- [ ] Day 3: Funnel events — track `signup_started`, `signup_completed`,
+      `rate_card_published`, `channel_shared` (Vercel Analytics custom
+      events) so activation, not just visits, is visible.
+
+## Phase 1 — Activation wedge (Days 4–10)
+
+- [ ] Claim-your-name landing: homepage hero leads with rate cards + a
+      username claim box (`spotena.com/[name]` preview → register with the
+      name pre-filled). Live chat moves below the fold.
+- [ ] Onboarding checklist on the channel page (avatar → bio → first rate
+      card → copy share link), dismissible, progress persisted.
+- [ ] One-click rate-card template pre-filled with 3 example packages the
+      creator edits instead of starting blank.
+- [ ] Share kit after publishing: copy-link button, pre-written bio line for
+      IG/TikTok/YouTube, and an OG image that shows the creator's name.
+- [ ] Demo channel: a seeded example creator page + example rate-card
+      preview a brand can open without an account (read-only), linked from
+      the homepage — kills the empty-product first impression.
+- [ ] `/live` empty state links to the demo channel + "claim your page"
+      instead of only "sign in to go live".
+- [ ] Register flow QA: Google sign-up end-to-end on production, error
+      states, and the email-confirmation path; fix what blocks completion.
+
+## Phase 2 — Distribution assets (Days 11–14)
+
+- [ ] Launch post drafts (Product Hunt, Indie Hackers, r/NewTubers,
+      Indonesian creator communities) — drafts only, posting needs owner OK.
+- [ ] Free tool spin-off for SEO: a public "rate card template" page that
+      funnels into claiming a channel.
+- [ ] Creator directory page listing published channels (only once ≥5 real
+      channels exist) so brands have something to browse.
+
+## QA backlog (found 2026-11-06)
+
+- Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
+- `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
+- No tests exist at all. First test target: live-chat block-pattern matching
+  (`src/server/live/block-patterns.ts`) — pure logic, highest-risk feature.
+- Sitemap capped at 5000 users and queries the DB per request (revalidate
+  3600) — fine at current scale, revisit after 100 users.

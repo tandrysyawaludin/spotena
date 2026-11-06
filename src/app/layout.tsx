@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 
 import ErrorBoundary from '@/components/ErrorBoundary';
 import Footer from '@/components/Footer';
@@ -152,6 +153,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <Footer />
         </Providers>
         <JsonLd data={siteJsonLd} />
+        <Analytics />
       </body>
     </html>
   );
