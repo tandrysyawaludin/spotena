@@ -9,6 +9,7 @@ import Link from 'next/link';
 import InfluencerBlockedWords from '@/components/InfluencerBlockedWords';
 import ChannelThemeEditor from '@/components/ChannelThemeEditor';
 import { userHasRole } from '@/lib/accountRole';
+import { trackFunnelEvent } from '@/lib/analytics';
 
 export default function Profile() {
   const { t } = useTranslation();
@@ -45,6 +46,7 @@ export default function Profile() {
       await navigator.clipboard.writeText(profileUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      trackFunnelEvent('channel_shared', { method: 'copy_link' });
     } catch {
       const input = document.createElement('input');
       input.value = profileUrl;
@@ -54,6 +56,7 @@ export default function Profile() {
       document.body.removeChild(input);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      trackFunnelEvent('channel_shared', { method: 'copy_link' });
     }
   };
 

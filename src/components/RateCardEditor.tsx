@@ -12,6 +12,7 @@ import {
 import type { RateCard, RateCardContent, RateCardService } from '@/types';
 import { parseRateCardContent } from '@/lib/rateCardContent';
 import { formatMoney } from '@/lib/formatMoney';
+import { trackFunnelEvent } from '@/lib/analytics';
 
 const PLATFORMS = ['Instagram', 'TikTok', 'YouTube', 'X / Twitter', 'Facebook', 'LinkedIn', 'Other'];
 const CURRENCIES = ['IDR', 'USD', 'SGD', 'MYR'];
@@ -55,23 +56,32 @@ export default function RateCardEditor({ card, onChange }: Props) {
     patchContent({ services: content.services.filter((_, i) => i !== index) });
   };
 
-  const run = async (fn: () => Promise<unknown>) => {
+  // Returns whether the update succeeded, so callers can react (e.g. the
+  // publish funnel event must only fire on a real publish).
+  const run = async (fn: () => Promise<unknown>): Promise<boolean> => {
     setBusy(true);
     setMessage('');
     try {
       await fn();
       setMessage(t('rateCards.saved'));
       onChange();
+      return true;
     } catch (err: unknown) {
       const msg = (err as { response?: { data?: { error?: string } } })?.response?.data?.error;
       setMessage(msg || t('common.error'));
+      return false;
     } finally {
       setBusy(false);
     }
   };
 
   const save = () => run(() => updateRateCard(card.id, { title, currency, content }));
-  const publish = () => run(() => updateRateCard(card.id, { title, currency, content, status: 'published' }));
+  const publish = async () => {
+    const ok = await run(() =>
+      updateRateCard(card.id, { title, currency, content, status: 'published' }),
+    );
+    if (ok) trackFunnelEvent('rate_card_published', { currency });
+  };
 
   const statusClass =
     card.status === 'published'

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Suspense } from 'react';
 import { Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 
@@ -7,6 +8,7 @@ import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import Navbar from '@/components/Navbar';
 import Providers from '@/components/providers';
+import SignupCompletedTracker from '@/components/SignupCompletedTracker';
 import { BRAND, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, SITE_URL } from '@/lib/seo';
 
 import './globals.css';
@@ -151,6 +153,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             <ErrorBoundary>{children}</ErrorBoundary>
           </main>
           <Footer />
+          {/* Fires `signup_completed` once when /auth/callback marks a new
+              account (?new_account=1). Suspense is required: the tracker
+              reads search params, and the rest of the page must prerender. */}
+          <Suspense fallback={null}>
+            <SignupCompletedTracker />
+          </Suspense>
         </Providers>
         <JsonLd data={siteJsonLd} />
         <Analytics />

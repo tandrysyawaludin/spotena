@@ -8,6 +8,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import api, { ApiError } from '@/api/client';
 import { useAuth } from '@/components/auth-provider';
 import GoogleSignInButton, { isGoogleSignInConfigured } from '@/components/GoogleSignInButton';
+import { trackFunnelEvent } from '@/lib/analytics';
 import RoleToggle from '@/components/RoleToggle';
 import {
   defaultHomeForRole,
@@ -61,6 +62,7 @@ export default function RegisterForm() {
       return;
     }
     await refreshUser();
+    trackFunnelEvent('signup_completed', { role, method: 'email' });
     router.replace(next);
   };
 
@@ -69,6 +71,7 @@ export default function RegisterForm() {
     password: string,
     metadata: Record<string, string>,
   ) => {
+    trackFunnelEvent('signup_started', { role, method: 'email' });
     const { data, error: signUpError } = await getSupabaseBrowserClient().auth.signUp({
       email,
       password,
@@ -140,7 +143,11 @@ export default function RegisterForm() {
         <p className="text-center text-sm text-red-600">{t('auth.googleNotConfigured')}</p>
       ) : (
         <div className={loading ? 'opacity-50 pointer-events-none' : ''}>
-          <GoogleSignInButton role={role} next={next} />
+          <GoogleSignInButton
+            role={role}
+            next={next}
+            onSignInStart={() => trackFunnelEvent('signup_started', { role, method: 'google' })}
+          />
         </div>
       )}
       <div className="relative">

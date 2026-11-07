@@ -44,7 +44,11 @@ export const GET = handle(async (request: Request) => {
     const profile = await ensureProfile(data.user, role);
     if (!existing) notifyNewUser(profile);
 
-    return NextResponse.redirect(new URL(next, url.origin));
+    // New accounts only: the client-side SignupCompletedTracker consumes
+    // this marker to fire the `signup_completed` funnel event once.
+    const target = new URL(next, url.origin);
+    if (!existing) target.searchParams.set('new_account', '1');
+    return NextResponse.redirect(target);
   } catch (error) {
     console.error('[auth/callback] provisioning failed', error);
     return redirectTo(url, '/login', 'callback_failed');

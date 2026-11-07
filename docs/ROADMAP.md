@@ -34,9 +34,18 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       as promise chains so no setState runs synchronously in an effect.
       Lint now 0 errors, 17 warnings (unchanged warning count); lint job
       added to CI.
-- [ ] Day 3: Funnel events — track `signup_started`, `signup_completed`,
+- [x] Day 3: Funnel events — track `signup_started`, `signup_completed`,
       `rate_card_published`, `channel_shared` (Vercel Analytics custom
-      events) so activation, not just visits, is visible.
+      events) so activation, not just visits, is visible. Done 2026-11-07:
+      `src/lib/analytics.ts` typed `trackFunnelEvent` wrapper; register form
+      fires `signup_started` (email + Google) and `signup_completed` for the
+      immediate-session email flow; `/auth/callback` appends `?new_account=1`
+      for genuinely new users and `SignupCompletedTracker` (root layout,
+      Suspense) fires `signup_completed` once and strips the marker for the
+      OAuth/email-confirmation path; `RateCardEditor` publish fires
+      `rate_card_published` only on success; profile copy-link fires
+      `channel_shared`. Login-page Google button passes no callback, so
+      logins are not counted as signup starts.
 
 ## Phase 1 — Activation wedge (Days 4–10)
 

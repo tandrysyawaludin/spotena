@@ -19,6 +19,9 @@ type Props = {
   next?: string;
   className?: string;
   disabled?: boolean;
+  /** Fired when the user starts the OAuth flow (register page passes this
+      to track `signup_started`; the login page leaves it unset). */
+  onSignInStart?: () => void;
 };
 
 export default function GoogleSignInButton({
@@ -26,6 +29,7 @@ export default function GoogleSignInButton({
   next,
   className = '',
   disabled,
+  onSignInStart,
 }: Props) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
@@ -34,6 +38,7 @@ export default function GoogleSignInButton({
   const signIn = async () => {
     setBusy(true);
     setError('');
+    onSignInStart?.();
 
     const params = new URLSearchParams({ role });
     if (next) params.set('next', next);
