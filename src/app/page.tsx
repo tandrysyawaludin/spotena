@@ -28,7 +28,7 @@ export const metadata: Metadata = buildMetadata({
   title: 'Spotena — Private rate cards and moderated YouTube live chat',
   titleAsIs: true,
   description:
-    'Influencers share private rate cards with verified brands, and host scam-blocked chat next to YouTube live streams. Free.',
+    'Claim your name, publish a private rate card in 2 minutes, and share one link — brands request access, you approve. Free, with moderated YouTube live chat.',
   canonicalPath: '/',
 });
 

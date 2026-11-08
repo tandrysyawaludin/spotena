@@ -9,6 +9,7 @@ import api, { ApiError } from '@/api/client';
 import { useAuth } from '@/components/auth-provider';
 import GoogleSignInButton, { isGoogleSignInConfigured } from '@/components/GoogleSignInButton';
 import { trackFunnelEvent } from '@/lib/analytics';
+import { sanitizeUsernameCandidate } from '@/lib/username';
 import RoleToggle from '@/components/RoleToggle';
 import {
   defaultHomeForRole,
@@ -34,8 +35,12 @@ export default function RegisterForm() {
   const [loading, setLoading] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
 
+  // Pre-filled from the homepage claim box (?username=...); sanitized to the
+  // server username shape. Empty when absent or invalid — the field stays
+  // optional and provision falls back to auto-allocation.
   const [influencerForm, setInfluencerForm] = useState({
-    full_name: '', email: '', password: '', username: '',
+    full_name: '', email: '', password: '',
+    username: sanitizeUsernameCandidate(params.get('username') ?? ''),
   });
   const [brandForm, setBrandForm] = useState({
     full_name: '', email: '', password: '', company_name: '', company_type: '',

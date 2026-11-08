@@ -49,9 +49,16 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
 
 ## Phase 1 — Activation wedge (Days 4–10)
 
-- [ ] Claim-your-name landing: homepage hero leads with rate cards + a
+- [x] Claim-your-name landing: homepage hero leads with rate cards + a
       username claim box (`spotena.com/[name]` preview → register with the
-      name pre-filled). Live chat moves below the fold.
+      name pre-filled). Live chat moves below the fold. Done 2026-11-08:
+      `ClaimUsernameBox` (client-safe `sanitizeUsernameCandidate` in
+      `src/lib/username.ts` mirroring the server shape, 3–32 chars
+      `[a-z0-9_-]`; availability still decided server-side at provision),
+      hero copy re-led with the rate card in EN/ID/JA, claim box replaces
+      the streaming CTA, `/register?username=` pre-fills the username field.
+      Typecheck + lint (0 errors, 17 warnings, baseline unchanged) + build
+      all pass.
 - [ ] Onboarding checklist on the channel page (avatar → bio → first rate
       card → copy share link), dismissible, progress persisted.
 - [ ] One-click rate-card template pre-filled with 3 example packages the

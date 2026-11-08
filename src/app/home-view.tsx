@@ -17,6 +17,7 @@ import {
   FileText,
 } from 'lucide-react';
 import FeatureGuide from '@/components/FeatureGuide';
+import ClaimUsernameBox from '@/components/ClaimUsernameBox';
 import CuteMascotIllustration from '@/components/illustrations/CuteMascotIllustration';
 import ScamBlockDemo from '@/components/ScamBlockDemo';
 import type { LucideIcon } from 'lucide-react';
@@ -85,21 +86,12 @@ export default function Home() {
               <p className="mt-5 md:mt-6 text-lg md:text-xl text-primary-100 max-w-xl mx-auto md:mx-0">
                 {t('home.subtitle')}
               </p>
-              <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                <Link
-                  href="/login"
-                  className="inline-flex items-center justify-center gap-2 bg-white text-primary-700 font-semibold px-6 py-3.5 rounded-xl hover:bg-primary-50 transition-colors shadow-lg"
-                >
-                  {t('home.startStreaming')}
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-                <Link
-                  href="/live"
-                  className="inline-flex items-center justify-center gap-2 bg-primary-800 hover:bg-primary-900 border border-primary-500 text-white font-semibold px-6 py-3.5 rounded-xl transition-colors"
-                >
+              <ClaimUsernameBox />
+              <p className="mt-4 text-sm text-primary-100">
+                <Link href="/live" className="underline underline-offset-2 hover:text-white">
                   {t('home.browseLive')}
                 </Link>
-              </div>
+              </p>
             </div>
             <div className="w-full flex justify-center md:justify-end">
               <div className="w-full max-w-[380px] md:max-w-[420px] drop-shadow-2xl">
