@@ -77,8 +77,12 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
 
 - [ ] Launch post drafts (Product Hunt, Indie Hackers, r/NewTubers,
       Indonesian creator communities) — drafts only, posting needs owner OK.
-- [ ] Free tool spin-off for SEO: a public "rate card template" page that
-      funnels into claiming a channel.
+- [x] Free tool spin-off for SEO: a public "rate card template" page that
+      funnels into claiming a channel. Done 2026-11-09 (Day 5, shipped as the
+      SEO content day instead of a Phase 1 item): `/rate-card-template` with
+      EN/ID copy-paste template, copy button, example price table, FAQ +
+      BreadcrumbList JSON-LD, footer link, sitemap entry, reserved-username
+      guard in both reserved-path lists.
 - [ ] Creator directory page listing published channels (only once ≥5 real
       channels exist) so brands have something to browse.
 

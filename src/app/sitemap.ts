@@ -36,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ['/', 1.0, 'daily'],
       ['/live', 0.9, 'hourly'],
       ['/about', 0.7, 'monthly'],
+      ['/rate-card-template', 0.8, 'monthly'],
       ['/help', 0.7, 'monthly'],
       ['/legal/user-agreement', 0.3, 'yearly'],
       ['/legal/privacy', 0.3, 'yearly'],

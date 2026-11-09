@@ -25,6 +25,7 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="/live" className="text-gray-700 hover:text-primary-700">{t('footer.browseLive')}</Link></li>
               <li><Link href="/about" className="text-gray-700 hover:text-primary-700">{t('footer.about')}</Link></li>
+              <li><Link href="/rate-card-template" className="text-gray-700 hover:text-primary-700">{t('footer.rateCardTemplate')}</Link></li>
               <li><Link href="/help" className="text-gray-700 hover:text-primary-700">{t('footer.helpCenter')}</Link></li>
             </ul>
           </div>
