@@ -6,7 +6,7 @@ import { buildMetadata } from '@/lib/seo';
 import VerificationView from './verification-view';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Brand Verification — Spotena',
+  title: 'Brand Verification',
   canonicalPath: '/brand/verification',
   index: false,
 });

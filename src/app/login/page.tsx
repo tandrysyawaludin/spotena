@@ -15,7 +15,7 @@ export async function generateMetadata({
   const { role: raw } = await searchParams;
   const role = parseAccountRole(raw);
   return buildMetadata({
-    title: role === 'brand' ? 'Log in — Spotena for Brands' : 'Welcome to Spotena',
+    title: role === 'brand' ? 'Log in for Brands' : 'Welcome',
     description:
       role === 'brand'
         ? 'Sign in to your Spotena brand account to request influencer rate cards privately.'

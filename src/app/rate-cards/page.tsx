@@ -6,7 +6,7 @@ import { buildMetadata } from '@/lib/seo';
 import RateCardsView from './rate-cards-view';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Rate Cards — Spotena',
+  title: 'Rate Cards',
   description: 'Create and manage private influencer rate cards on Spotena.',
   canonicalPath: '/rate-cards',
   index: false,

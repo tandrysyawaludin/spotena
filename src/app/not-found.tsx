@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Page not found — Spotena',
+  title: 'Page not found',
   description: 'The page you requested does not exist on Spotena.',
   index: false,
 });

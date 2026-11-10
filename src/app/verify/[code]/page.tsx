@@ -11,7 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { code } = await params;
   return buildMetadata({
-    title: `Verify ${code} — Spotena`,
+    title: `Verify ${code}`,
     description: 'Verify the authenticity of a Spotena digital contract.',
     canonicalPath: `/verify/${code}`,
     index: false,

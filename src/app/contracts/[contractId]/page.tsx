@@ -12,7 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { contractId } = await params;
   return buildMetadata({
-    title: 'Collaboration contract — Spotena',
+    title: 'Collaboration contract',
     canonicalPath: `/contracts/${contractId}`,
     index: false,
   });

@@ -6,7 +6,7 @@ import { buildMetadata } from '@/lib/seo';
 import SignatureHistoryView from './signature-history-view';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Signature history — Spotena',
+  title: 'Signature history',
   canonicalPath: '/signatures',
   index: false,
 });

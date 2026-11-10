@@ -6,7 +6,7 @@ import { listLiveStreams } from '@/server/live/streams';
 import LiveBrowseView from './live-browse-view';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Live channels — Spotena',
+  title: 'Live channels',
   titleAsIs: true,
   description:
     'Discover YouTube live streams running on Spotena moderated chat. Free for streamers and viewers, AI plus community scam blocking built in.',

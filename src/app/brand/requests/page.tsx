@@ -6,7 +6,7 @@ import { buildMetadata } from '@/lib/seo';
 import RequestsView from './requests-view';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Rate Card Requests — Spotena',
+  title: 'Rate Card Requests',
   canonicalPath: '/brand/requests',
   index: false,
 });

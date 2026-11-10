@@ -6,7 +6,7 @@ import { buildMetadata } from '@/lib/seo';
 import BrandProfileView from './profile-view';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Brand Profile — Spotena',
+  title: 'Brand Profile',
   canonicalPath: '/brand/profile',
   index: false,
 });

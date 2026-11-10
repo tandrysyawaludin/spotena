@@ -6,7 +6,7 @@ import { buildMetadata } from '@/lib/seo';
 import DashboardView from './dashboard-view';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Brand Dashboard — Spotena',
+  title: 'Brand Dashboard',
   canonicalPath: '/brand/dashboard',
   index: false,
 });
