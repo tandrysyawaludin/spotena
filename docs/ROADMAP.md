@@ -59,8 +59,15 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       the streaming CTA, `/register?username=` pre-fills the username field.
       Typecheck + lint (0 errors, 17 warnings, baseline unchanged) + build
       all pass.
-- [ ] Onboarding checklist on the channel page (avatar → bio → first rate
-      card → copy share link), dismissible, progress persisted.
+- [x] Onboarding checklist on the channel page (avatar → bio → first rate
+      card → copy share link), dismissible, progress persisted. Done
+      2026-11-10 (Day 6): `OnboardingChecklist` (owner-only, above the
+      channel card in `channel-view.tsx`); avatar/bio derived from the
+      profile, rate-card step from `listRateCards()` (non-archived counts),
+      share step copies the link + fires `channel_shared`; dismissal and
+      the share step persist in localStorage per channel, progress bar
+      counts done steps, hides when dismissed or all 4 done. EN/ID/JA copy
+      in `src/i18n/*.json`.
 - [ ] One-click rate-card template pre-filled with 3 example packages the
       creator edits instead of starting blank.
 - [ ] Share kit after publishing: copy-link button, pre-written bio line for

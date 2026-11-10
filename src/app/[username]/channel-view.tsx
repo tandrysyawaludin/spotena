@@ -14,6 +14,7 @@ import { parseChannelTheme } from '@/lib/channel-theme';
 import { themeButtonClass, themePageClass, themePageStyle } from '@/lib/channel-theme-render';
 import ChannelThemedCard from '@/components/ChannelThemedCard';
 import ChannelThemedButton from '@/components/ChannelThemedButton';
+import OnboardingChecklist from '@/components/OnboardingChecklist';
 import RateCardRequestModal from '@/components/RateCardRequestModal';
 import ChannelLiveView from '@/components/channel/ChannelLiveView';
 
@@ -97,6 +98,13 @@ export default function ChannelView({
   return (
     <div className={`min-h-[70vh] rounded-3xl overflow-hidden ${themePageClass(theme)}`} style={themePageStyle(theme)}>
       <div className="max-w-3xl mx-auto px-4 py-10">
+        {isOwnProfile && (
+          <OnboardingChecklist
+            username={profile.username}
+            hasAvatar={Boolean(profile.avatar_url)}
+            hasBio={Boolean(profile.bio)}
+          />
+        )}
         <ChannelThemedCard theme={theme} className="p-8">
           <div className="flex flex-col sm:flex-row gap-6 items-start">
             {profile.avatar_url ? (

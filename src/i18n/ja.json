@@ -465,6 +465,24 @@
     "invalidImage": "画像ファイルを選択してください",
     "fileTooLarge": "ファイルが大きすぎます（最大 5MB）"
   },
+  "onboarding": {
+    "title": "チャンネルをセットアップ",
+    "subtitle": "ブランドに見つけてもらい、依頼してもらうための4つのステップ。",
+    "stepsDone": "{{total}}件中{{done}}件完了",
+    "dismiss": "チェックリストを閉じる",
+    "addPhoto": "プロフィール写真を追加",
+    "addPhotoHint": "ブランドはイニシャルより顔を信頼します。",
+    "writeBio": "自己紹介を書く",
+    "writeBioHint": "作っているコンテンツを1〜2行で。",
+    "createRateCard": "最初のレートカードを作成",
+    "createRateCardHint": "ブランドが得られるものと料金を書きましょう。",
+    "sharePage": "ページをシェア",
+    "sharePageHint": "リンクをコピーしてプロフィールに貼りましょう。",
+    "goToProfile": "プロフィールを編集",
+    "create": "レートカードを作成",
+    "copyLink": "リンクをコピー",
+    "linkCopied": "コピーしました!"
+  },
   "channel": {
     "notLive": "@{{username}} は現在配信していません",
     "notLiveSubtitle": "配信が始まるのをお待ちいただくか、他の配信を覗いてみてください。"

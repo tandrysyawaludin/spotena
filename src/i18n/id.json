@@ -465,6 +465,24 @@
     "invalidImage": "Mohon pilih file gambar",
     "fileTooLarge": "Ukuran file terlalu besar (maks 5MB)"
   },
+  "onboarding": {
+    "title": "Siapkan channel kamu",
+    "subtitle": "Empat langkah cepat supaya brand bisa menemukan dan memesan kamu.",
+    "stepsDone": "{{done}} dari {{total}} selesai",
+    "dismiss": "Tutup checklist",
+    "addPhoto": "Tambah foto profil",
+    "addPhotoHint": "Brand lebih percaya wajah asli daripada inisial.",
+    "writeBio": "Tulis bio kamu",
+    "writeBioHint": "Satu-dua kalimat tentang konten yang kamu buat.",
+    "createRateCard": "Buat rate card pertamamu",
+    "createRateCardHint": "Tulis apa yang didapat brand dan berapa harganya.",
+    "sharePage": "Bagikan halamanmu",
+    "sharePageHint": "Salin link kamu dan taruh di bio.",
+    "goToProfile": "Edit profil",
+    "create": "Buat rate card",
+    "copyLink": "Salin link",
+    "linkCopied": "Link disalin!"
+  },
   "channel": {
     "notLive": "@{{username}} sedang tidak live",
     "notLiveSubtitle": "Cek lagi nanti saat mereka mulai live, atau jelajahi streamer lain yang sedang aktif."

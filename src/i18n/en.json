@@ -491,6 +491,24 @@
     "invalidImage": "Please select an image file",
     "fileTooLarge": "File too large (max 5MB)"
   },
+  "onboarding": {
+    "title": "Set up your channel",
+    "subtitle": "Four quick steps so brands can find you and book you.",
+    "stepsDone": "{{done}} of {{total}} done",
+    "dismiss": "Dismiss checklist",
+    "addPhoto": "Add a profile photo",
+    "addPhotoHint": "Brands trust a face, not an initial.",
+    "writeBio": "Write your bio",
+    "writeBioHint": "One or two lines about what you create.",
+    "createRateCard": "Create your first rate card",
+    "createRateCardHint": "List what a brand gets and what it costs.",
+    "sharePage": "Share your page",
+    "sharePageHint": "Copy your link and put it in your bio.",
+    "goToProfile": "Edit profile",
+    "create": "Create rate card",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied!"
+  },
   "channel": {
     "notLive": "@{{username}} is not live right now",
     "notLiveSubtitle": "Check back when they go live, or browse other streams happening now."
