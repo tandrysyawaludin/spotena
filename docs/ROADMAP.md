@@ -89,7 +89,10 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       SEO content day instead of a Phase 1 item): `/rate-card-template` with
       EN/ID copy-paste template, copy button, example price table, FAQ +
       BreadcrumbList JSON-LD, footer link, sitemap entry, reserved-username
-      guard in both reserved-path lists.
+      guard in both reserved-path lists. Second tool shipped 2026-11-11
+      (Day 7, SEO content day): `/rate-calculator` — interactive followers +
+      platform + engagement → suggested price range (USD/IDR), per-format
+      table, copy-my-rates, same SEO wiring.
 - [ ] Creator directory page listing published channels (only once ≥5 real
       channels exist) so brands have something to browse.
 
