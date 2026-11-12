@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Archive, Copy, Package, Plus, Save, Send, Trash2 } from 'lucide-react';
+import { Archive, Copy, Package, Plus, Save, Send, Sparkles, Trash2 } from 'lucide-react';
 import {
   archiveRateCard,
   deleteRateCard,
@@ -11,6 +11,7 @@ import {
 } from '@/api/rateCards';
 import type { RateCard, RateCardContent, RateCardService } from '@/types';
 import { parseRateCardContent } from '@/lib/rateCardContent';
+import { rateCardTemplateContent } from '@/lib/rateCardTemplate';
 import { formatMoney } from '@/lib/formatMoney';
 import { trackFunnelEvent } from '@/lib/analytics';
 
@@ -51,6 +52,20 @@ export default function RateCardEditor({ card, onChange }: Props) {
   };
 
   const addService = () => patchContent({ services: [...content.services, emptyService()] });
+
+  // One-click template for a blank card: fills the 3 example packages and
+  // fills intro/terms/notes only where the creator has not typed anything,
+  // so nothing they already wrote is overwritten.
+  const loadTemplate = () => {
+    const template = rateCardTemplateContent();
+    setContent((c) => ({
+      ...c,
+      introduction: c.introduction ? c.introduction : template.introduction,
+      services: template.services,
+      terms: c.terms ?? template.terms,
+      additional_notes: c.additional_notes ? c.additional_notes : template.additional_notes,
+    }));
+  };
 
   const removeService = (index: number) => {
     patchContent({ services: content.services.filter((_, i) => i !== index) });
@@ -162,9 +177,19 @@ export default function RateCardEditor({ card, onChange }: Props) {
 
           <div className="mt-4 space-y-4">
             {content.services.length === 0 && (
-              <p className="text-sm text-gray-500 rounded-xl border border-dashed border-gray-200 p-6 text-center">
-                {t('rateCards.noPackages')}
-              </p>
+              <div className="rounded-xl border border-dashed border-gray-200 p-6 text-center">
+                <p className="text-sm text-gray-500">{t('rateCards.noPackages')}</p>
+                {!isArchived && (
+                  <button
+                    type="button"
+                    onClick={loadTemplate}
+                    className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-50 text-sm font-semibold text-primary-700 hover:bg-primary-100"
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    {t('rateCards.loadTemplate')}
+                  </button>
+                )}
+              </div>
             )}
             {content.services.map((service, index) => (
               <div key={index} className="rounded-xl border border-gray-200 bg-gray-50/50 p-4">

@@ -91,6 +91,7 @@
     "packagesHint": "Tambahkan setiap deliverable yang Anda tawarkan beserta harganya — seperti media kit.",
     "addPackage": "Tambah paket",
     "noPackages": "Belum ada paket. Tambahkan deliverable pertama Anda di atas.",
+    "loadTemplate": "Mulai dari template",
     "packageName": "Nama paket",
     "platform": "Platform",
     "description": "Yang termasuk",

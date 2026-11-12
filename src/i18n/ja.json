@@ -91,6 +91,7 @@
     "packagesHint": "提供する各デリバラブルと価格を追加 — メディアキットのように。",
     "addPackage": "パッケージを追加",
     "noPackages": "パッケージがありません。上から最初のデリバラブルを追加してください。",
+    "loadTemplate": "テンプレートから作成",
     "packageName": "パッケージ名",
     "platform": "プラットフォーム",
     "description": "内容",

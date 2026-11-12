@@ -1,7 +1,7 @@
 import { requireRole } from '@/server/auth/session';
 import { handle, json, parseBody } from '@/server/http';
 import { insertRateCard, listRateCards } from '@/server/rate-cards/cards';
-import { defaultRateCardContent } from '@/server/rate-cards/content';
+import { defaultRateCardContent, emptyRateCardContent } from '@/server/rate-cards/content';
 import { rateCardBodySchema } from '@/server/rate-cards/schemas';
 import { toRateCard } from '@/server/serialize';
 
@@ -24,7 +24,11 @@ export const POST = handle(async (request: Request) => {
     // New cards always start as drafts; `status` in the body is ignored here
     // and only honoured by PUT, which gates the publish transition.
     status: 'draft',
-    content: body.use_template || !body.content ? defaultRateCardContent() : body.content,
+    // `use_template` fills the 3-package starter template; otherwise the
+    // caller-supplied content wins, and a blank create stays genuinely
+    // blank (previously the `!body.content` fallback silently templated
+    // blank cards too, so both buttons produced the same card).
+    content: body.use_template ? defaultRateCardContent() : body.content ?? emptyRateCardContent(),
     coverImageUrl: body.cover_image_url ?? '',
   });
 

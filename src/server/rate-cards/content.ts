@@ -1,6 +1,9 @@
 import { z } from 'zod';
 
 import type { RateCardContent } from '@/types';
+import { rateCardTemplateContent } from '@/lib/rateCardTemplate';
+
+export { emptyRateCardContent } from '@/lib/rateCardTemplate';
 
 /**
  * Rate card domain rules, ported from internal/domain/rate_card.go.
@@ -59,25 +62,5 @@ export function validForPublish(content: RateCardContent): boolean {
 
 /** Port of domain.DefaultRateCardContent — the starter card a new influencer edits. */
 export function defaultRateCardContent(): RateCardContent {
-  return {
-    introduction: 'Brief intro about your audience, niche, and collaboration style.',
-    services: [
-      {
-        name: 'Instagram Reel',
-        platform: 'Instagram',
-        description: 'Example: 1 Instagram Reel, up to 60 seconds',
-        deliverables: '1 reel + 1 revision',
-        quantity: 1,
-        price: 0,
-        estimated_days: 7,
-      },
-    ],
-    terms: {
-      revision_limit: '1 revision included',
-      payment_terms: '50% upfront, 50% on delivery',
-      usage_rights: 'Organic social use for 30 days',
-      turnaround_time: '7–14 business days',
-    },
-    additional_notes: 'Replace placeholder examples before publishing.',
-  };
+  return rateCardTemplateContent();
 }

@@ -68,8 +68,18 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       the share step persist in localStorage per channel, progress bar
       counts done steps, hides when dismissed or all 4 done. EN/ID/JA copy
       in `src/i18n/*.json`.
-- [ ] One-click rate-card template pre-filled with 3 example packages the
-      creator edits instead of starting blank.
+- [x] One-click rate-card template pre-filled with 3 example packages the
+      creator edits instead of starting blank. Done 2026-11-12 (Day 8):
+      `src/lib/rateCardTemplate.ts` holds the shared template (Instagram
+      Reel Rp2.5jt, TikTok Video Rp2.5jt, YouTube Dedicated Video Rp8jt —
+      all priced > 0 so a templated card can publish — plus intro, terms,
+      notes); `defaultRateCardContent()` delegates to it; the create route
+      now sends a genuinely blank card for "Start from Blank" (the old
+      `!body.content` fallback silently templated blank cards too, so both
+      buttons made the same card); `RateCardEditor` gains a "Start from
+      template" button in the empty-packages state that fills the 3
+      packages without overwriting anything the creator already typed.
+      EN/ID/JA copy for the new button.
 - [ ] Share kit after publishing: copy-link button, pre-written bio line for
       IG/TikTok/YouTube, and an OG image that shows the creator's name.
 - [ ] Demo channel: a seeded example creator page + example rate-card

@@ -91,6 +91,7 @@
     "packagesHint": "Add each deliverable you offer with a clear price — like a media kit.",
     "addPackage": "Add package",
     "noPackages": "No packages yet. Add your first deliverable above.",
+    "loadTemplate": "Start from template",
     "packageName": "Package name",
     "platform": "Platform",
     "description": "What's included",
