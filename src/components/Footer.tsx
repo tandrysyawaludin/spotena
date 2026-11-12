@@ -9,7 +9,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-gray-100 bg-white mt-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
           <div className="col-span-2">
             <div className="flex items-center gap-2">
               <SpotenaLogo size={28} />
@@ -25,9 +25,15 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="/live" className="text-gray-700 hover:text-primary-700">{t('footer.browseLive')}</Link></li>
               <li><Link href="/about" className="text-gray-700 hover:text-primary-700">{t('footer.about')}</Link></li>
+              <li><Link href="/help" className="text-gray-700 hover:text-primary-700">{t('footer.helpCenter')}</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500">{t('footer.resources')}</h4>
+            <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="/rate-card-template" className="text-gray-700 hover:text-primary-700">{t('footer.rateCardTemplate')}</Link></li>
               <li><Link href="/rate-calculator" className="text-gray-700 hover:text-primary-700">{t('footer.rateCardCalculator')}</Link></li>
-              <li><Link href="/help" className="text-gray-700 hover:text-primary-700">{t('footer.helpCenter')}</Link></li>
             </ul>
           </div>
 
