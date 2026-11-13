@@ -4,6 +4,7 @@ export const RESERVED_USERNAMES = new Set([
   'rate-card-requests',
   'rate-card-template',
   'rate-calculator',
+  'rate-card-guide',
   'brand',
   'admin',
   'login',
