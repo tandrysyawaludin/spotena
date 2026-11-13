@@ -1,0 +1,141 @@
+'use client';
+
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import Image from 'next/image';
+import { useTranslation } from 'react-i18next';
+import { Check, Copy, Link2, Share2 } from 'lucide-react';
+import { listRateCards } from '@/api/rateCards';
+import { trackFunnelEvent } from '@/lib/analytics';
+
+/**
+ * Owner-only share kit on the channel page, shown once the creator has a
+ * published rate card — the moment the page is worth sharing.
+ *
+ * Three things in one card: the page link with a copy button, a
+ * ready-to-paste bio line per platform (Instagram / TikTok / YouTube),
+ * and a preview of the share card (the per-channel OG image) so the
+ * creator sees exactly what a brand sees when the link is shared.
+ *
+ * Browser-only values (origin) are read through useSyncExternalStore so
+ * the server render and hydration agree — the same pattern the onboarding
+ * checklist and profile view use.
+ */
+
+type CopyTarget = 'link' | 'instagram' | 'tiktok' | 'youtube';
+
+export default function ShareKit({ username }: { username: string }) {
+  const { t } = useTranslation();
+  const [hasPublishedCard, setHasPublishedCard] = useState(false);
+  const [copied, setCopied] = useState<CopyTarget | null>(null);
+
+  const origin = useSyncExternalStore(
+    () => () => {},
+    () => window.location.origin,
+    () => '',
+  );
+  const profileUrl = `${origin}/${username}`;
+
+  // The kit only makes sense after publishing: a draft card has nothing
+  // a brand can request yet. Promise chain, not a sync setState in the
+  // effect — the pattern the codebase uses for the same lint rule.
+  useEffect(() => {
+    let cancelled = false;
+    listRateCards()
+      .then(({ data }) => {
+        if (!cancelled) setHasPublishedCard(data.rate_cards.some((card) => card.status === 'published'));
+      })
+      .catch(() => {
+        // Keep the kit hidden on failure; the checklist share step still works.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!hasPublishedCard) return null;
+
+  async function copyText(text: string, target: CopyTarget, eventSource: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const input = document.createElement('input');
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+    }
+    setCopied(target);
+    window.setTimeout(() => setCopied((current) => (current === target ? null : current)), 2000);
+    trackFunnelEvent('channel_shared', { method: 'copy_link', source: eventSource });
+  }
+
+  const bioLines: Array<{ key: 'instagram' | 'tiktok' | 'youtube'; label: string; text: string }> = [
+    { key: 'instagram', label: t('shareKit.instagram'), text: t('shareKit.bioInstagram', { url: profileUrl }) },
+    { key: 'tiktok', label: t('shareKit.tiktok'), text: t('shareKit.bioTiktok', { url: profileUrl }) },
+    { key: 'youtube', label: t('shareKit.youtube'), text: t('shareKit.bioYoutube', { url: profileUrl }) },
+  ];
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-6">
+      <div className="flex items-center gap-2">
+        <Share2 className="w-5 h-5 text-primary-600" />
+        <h2 className="text-lg font-semibold text-gray-900">{t('shareKit.title')}</h2>
+      </div>
+      <p className="mt-1 text-sm text-gray-600">{t('shareKit.subtitle')}</p>
+
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2 bg-gray-50 rounded-lg px-3 py-3 border border-gray-200">
+        <div className="flex items-center gap-2 min-w-0 sm:flex-1">
+          <Link2 className="w-4 h-4 text-gray-400 shrink-0" />
+          <span className="text-sm text-gray-600 truncate">{profileUrl}</span>
+        </div>
+        <button
+          type="button"
+          onClick={() => copyText(profileUrl, 'link', 'share_kit')}
+          className={`flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            copied === 'link' ? 'bg-green-100 text-green-700' : 'bg-primary-50 text-primary-700 hover:bg-primary-100'
+          }`}
+        >
+          {copied === 'link' ? <Check className="w-4 h-4 sm:w-3.5 sm:h-3.5" /> : <Copy className="w-4 h-4 sm:w-3.5 sm:h-3.5" />}
+          {copied === 'link' ? t('shareKit.linkCopied') : t('shareKit.copyLink')}
+        </button>
+      </div>
+
+      <h3 className="mt-6 text-sm font-semibold text-gray-900">{t('shareKit.bioLinesTitle')}</h3>
+      <p className="mt-1 text-xs text-gray-500 leading-relaxed">{t('shareKit.bioLinesHint')}</p>
+      <ul className="mt-3 space-y-2">
+        {bioLines.map((line) => (
+          <li
+            key={line.key}
+            className="flex items-center gap-3 rounded-xl border border-gray-100 bg-gray-50 px-3 py-2.5"
+          >
+            <span className="w-20 shrink-0 text-xs font-semibold text-gray-500">{line.label}</span>
+            <span className="flex-1 min-w-0 text-sm text-gray-700 truncate">{line.text}</span>
+            <button
+              type="button"
+              onClick={() => copyText(line.text, line.key, `share_kit_bio_${line.key}`)}
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 ${
+                copied === line.key ? 'bg-green-100 text-green-700' : 'bg-white text-primary-700 hover:bg-primary-50 border border-gray-200'
+              }`}
+            >
+              {copied === line.key ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied === line.key ? t('shareKit.copied') : t('shareKit.copy')}
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="mt-6 text-sm font-semibold text-gray-900">{t('shareKit.previewTitle')}</h3>
+      <p className="mt-1 text-xs text-gray-500 leading-relaxed">{t('shareKit.previewHint')}</p>
+      {/* The per-channel OG image: 1200x630, rendered at the image's natural
+          aspect ratio so the preview matches what a chat app unfurls. */}
+      <Image
+        src={`/${username}/opengraph-image`}
+        alt=""
+        width={1200}
+        height={630}
+        className="mt-3 w-full rounded-xl border border-gray-100"
+      />
+    </div>
+  );
+}

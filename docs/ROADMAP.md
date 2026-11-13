@@ -80,8 +80,17 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       template" button in the empty-packages state that fills the 3
       packages without overwriting anything the creator already typed.
       EN/ID/JA copy for the new button.
-- [ ] Share kit after publishing: copy-link button, pre-written bio line for
-      IG/TikTok/YouTube, and an OG image that shows the creator's name.
+- [x] Share kit after publishing: copy-link button, pre-written bio line for
+      IG/TikTok/YouTube, and an OG image that shows the creator's name. Done
+      2026-11-13 (Day 9): `ShareKit` (owner-only on the channel page, shown
+      only with a published rate card — copy-link row firing `channel_shared`,
+      one copyable bio line per platform, and a preview of the share card);
+      `src/app/[username]/opengraph-image.tsx` renders a 1200x630
+      ImageResponse card with @username, bio/tagline, and spotena.com URL
+      (Node runtime, DB lookup, Satori-safe: no emoji/fonts/external images);
+      channel metadata now points offline channels at
+      `/<username>/opengraph-image` instead of the avatar. EN/ID/JA copy in
+      `shareKit` i18n keys.
 - [ ] Demo channel: a seeded example creator page + example rate-card
       preview a brand can open without an account (read-only), linked from
       the homepage — kills the empty-product first impression.

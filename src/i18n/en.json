@@ -512,6 +512,24 @@
     "copyLink": "Copy link",
     "linkCopied": "Link copied!"
   },
+  "shareKit": {
+    "title": "Share your page",
+    "subtitle": "Your rate card is published — put one link in your bio and brands will come to you.",
+    "copyLink": "Copy page link",
+    "linkCopied": "Link copied!",
+    "bioLinesTitle": "Ready-to-paste bio lines",
+    "bioLinesHint": "Copy one, paste it into your bio. Your link stays the same even when your rates change.",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "youtube": "YouTube",
+    "bioInstagram": "Collabs & rates → {{url}}",
+    "bioTiktok": "Brand collabs? My rates are here → {{url}}",
+    "bioYoutube": "Business inquiries & rates: {{url}}",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "previewTitle": "What brands see when you share it",
+    "previewHint": "This card shows your name on every share — in DMs, bios, and group chats."
+  },
   "channel": {
     "notLive": "@{{username}} is not live right now",
     "notLiveSubtitle": "Check back when they go live, or browse other streams happening now."

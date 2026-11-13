@@ -486,6 +486,24 @@
     "copyLink": "Salin link",
     "linkCopied": "Link disalin!"
   },
+  "shareKit": {
+    "title": "Bagikan halamanmu",
+    "subtitle": "Rate card kamu sudah terbit — taruh satu link di bio dan brand akan datang sendiri.",
+    "copyLink": "Salin link halaman",
+    "linkCopied": "Link disalin!",
+    "bioLinesTitle": "Baris bio siap tempel",
+    "bioLinesHint": "Salin salah satu, tempel ke bio kamu. Link-nya tetap sama walau harga berubah.",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "youtube": "YouTube",
+    "bioInstagram": "Kerja sama & rate → {{url}}",
+    "bioTiktok": "Mau collab? Cek rate-ku di sini → {{url}}",
+    "bioYoutube": "Untuk kerja sama bisnis & rate: {{url}}",
+    "copy": "Salin",
+    "copied": "Disalin!",
+    "previewTitle": "Yang dilihat brand saat kamu membagikannya",
+    "previewHint": "Kartu ini menampilkan namamu di setiap bagikan — di DM, bio, dan grup chat."
+  },
   "channel": {
     "notLive": "@{{username}} sedang tidak live",
     "notLiveSubtitle": "Cek lagi nanti saat mereka mulai live, atau jelajahi streamer lain yang sedang aktif."

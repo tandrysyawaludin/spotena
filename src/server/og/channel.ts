@@ -98,7 +98,9 @@ export async function buildChannelMetadata(username: string): Promise<ChannelOg>
     user.bio.trim() ||
     `@${user.username} on Spotena — private rate cards for verified brands, ` +
       `and moderated live chat when they go live on YouTube.`;
-  const image = user.avatarUrl.trim() || DEFAULT_OG_IMAGE;
+  // The per-channel share card (opengraph-image.tsx) shows the creator's
+  // name; the avatar alone does not. It renders from the same profile row.
+  const image = `${canonical}/opengraph-image`;
 
   return {
     metadata: {

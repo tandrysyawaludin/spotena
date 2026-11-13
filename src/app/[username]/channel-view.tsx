@@ -15,6 +15,7 @@ import { themeButtonClass, themePageClass, themePageStyle } from '@/lib/channel-
 import ChannelThemedCard from '@/components/ChannelThemedCard';
 import ChannelThemedButton from '@/components/ChannelThemedButton';
 import OnboardingChecklist from '@/components/OnboardingChecklist';
+import ShareKit from '@/components/ShareKit';
 import RateCardRequestModal from '@/components/RateCardRequestModal';
 import ChannelLiveView from '@/components/channel/ChannelLiveView';
 
@@ -105,6 +106,7 @@ export default function ChannelView({
             hasBio={Boolean(profile.bio)}
           />
         )}
+        {isOwnProfile && <ShareKit username={profile.username} />}
         <ChannelThemedCard theme={theme} className="p-8">
           <div className="flex flex-col sm:flex-row gap-6 items-start">
             {profile.avatar_url ? (

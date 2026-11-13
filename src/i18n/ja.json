@@ -486,6 +486,24 @@
     "copyLink": "リンクをコピー",
     "linkCopied": "コピーしました!"
   },
+  "shareKit": {
+    "title": "ページをシェア",
+    "subtitle": "レートカードを公開しました — プロフィールにリンクを1つ貼れば、ブランドがあなたを見つけます。",
+    "copyLink": "ページのリンクをコピー",
+    "linkCopied": "コピーしました!",
+    "bioLinesTitle": "そのまま貼れるプロフィール文",
+    "bioLinesHint": "コピーしてプロフィールに貼るだけ。料金が変わってもリンクは同じままです。",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "youtube": "YouTube",
+    "bioInstagram": "コラボ・料金はこちら → {{url}}",
+    "bioTiktok": "コラボ依頼は料金ページへ → {{url}}",
+    "bioYoutube": "ビジネス・料金のお問い合わせ: {{url}}",
+    "copy": "コピー",
+    "copied": "コピーしました!",
+    "previewTitle": "シェアしたときにブランドに見えるカード",
+    "previewHint": "このカードにはあなたの名前が表示されます — DMでも、プロフィールでも、グループチャットでも。"
+  },
   "channel": {
     "notLive": "@{{username}} は現在配信していません",
     "notLiveSubtitle": "配信が始まるのをお待ちいただくか、他の配信を覗いてみてください。"
