@@ -11,6 +11,7 @@ export const metadata: Metadata = buildMetadata({
     'Free influencer rate calculator — enter followers, platform and engagement to get a suggested price range for Reels, TikToks and YouTube videos.',
   canonicalPath: '/rate-calculator',
   ogType: 'article',
+  image: `${SITE_URL}/rate-calculator/opengraph-image`,
 });
 
 const faqJsonLd = {

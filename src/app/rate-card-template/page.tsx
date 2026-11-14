@@ -11,6 +11,7 @@ export const metadata: Metadata = buildMetadata({
     'Copy-paste influencer rate card template for Instagram, TikTok and YouTube — example prices, usage rights, and a free private page on Spotena.',
   canonicalPath: '/rate-card-template',
   ogType: 'article',
+  image: `${SITE_URL}/rate-card-template/opengraph-image`,
 });
 
 const faqJsonLd = {
