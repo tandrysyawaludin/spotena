@@ -91,9 +91,18 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       channel metadata now points offline channels at
       `/<username>/opengraph-image` instead of the avatar. EN/ID/JA copy in
       `shareKit` i18n keys.
-- [ ] Demo channel: a seeded example creator page + example rate-card
+- [x] Demo channel: a seeded example creator page + example rate-card
       preview a brand can open without an account (read-only), linked from
-      the homepage — kills the empty-product first impression.
+      the homepage — kills the empty-product first impression. Done
+      2026-11-14 (Day 10): `/demo` — static fictional creator "Aisha Rahma"
+      (@aisha_creates, Jakarta lifestyle & beauty, 52K IG / 38K TikTok) with
+      an openly shown example rate card (same Rp2.5jt / Rp2.5jt / Rp8jt
+      prices as the one-click template) via `RateCardSnapshotDisplay`;
+      read-only by design (no DB row, no request modal — production data
+      changes are out of scope), banner + copy state clearly that Aisha is
+      fictional and real channels keep prices hidden until approval;
+      homepage hero links "See an example channel"; `demo` added to both
+      reserved-username lists; `/demo` added to the sitemap.
 - [ ] `/live` empty state links to the demo channel + "claim your page"
       instead of only "sign in to go live".
 - [ ] Register flow QA: Google sign-up end-to-end on production, error

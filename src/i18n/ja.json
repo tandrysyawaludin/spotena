@@ -306,6 +306,7 @@
     "claimHint": "3〜32文字：小文字、数字、_、- が使えます。",
     "claimTooShort": "名前は3文字以上にしてください。",
     "browseLive": "ライブを見る",
+    "viewDemoChannel": "サンプルチャンネルを見る",
     "startStreaming": "無料で始める",
     "learnMore": "仕組みを見る",
     "platformTitle": "公開ページ。非公開の料金。",
@@ -508,6 +509,19 @@
   "channel": {
     "notLive": "@{{username}} は現在配信していません",
     "notLiveSubtitle": "配信が始まるのをお待ちいただくか、他の配信を覗いてみてください。"
+  },
+  "demo": {
+    "bannerTitle": "サンプルチャンネルです",
+    "bannerBody": "Aishaは架空のクリエイターです。このページはSpotenaチャンネルの見本です — 公開プロフィールと、その裏にある非公開レートカード。",
+    "rateCardHeading": "レートカードの例",
+    "rateCardTitle": "レートカード — Aisha",
+    "rateCardNote": "レートカードの中身が分かるよう、ここでは例の料金を公開しています。実際のチャンネルでは、クリエイターが承認したブランドだけが料金を見られます。",
+    "collaborateTitle": "非公開でコラボする",
+    "collaborateBody": "実際のチャンネルでは、認証済みブランドがここからキャンペーン概要付きでリクエストを送り、クリエイターが承認して初めて上記の料金が見られます。",
+    "claimCta": "自分のページを作る",
+    "claimHint": "無料 — あなたの名前、あなたの料金、あなたのルールで。",
+    "footerNote": "架空のクリエイターによるデモです。",
+    "backHome": "ホームに戻る"
   },
   "funding": {
     "nav": "動画",

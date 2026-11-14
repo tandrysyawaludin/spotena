@@ -332,6 +332,7 @@
     "claimHint": "3–32 characters: lowercase letters, numbers, _ and -.",
     "claimTooShort": "Pick at least 3 characters for your name.",
     "browseLive": "Browse live now",
+    "viewDemoChannel": "See an example channel",
     "startStreaming": "Get started free",
     "learnMore": "Learn how it works",
     "platformTitle": "A public page. Private prices.",
@@ -534,6 +535,19 @@
   "channel": {
     "notLive": "@{{username}} is not live right now",
     "notLiveSubtitle": "Check back when they go live, or browse other streams happening now."
+  },
+  "demo": {
+    "bannerTitle": "This is an example channel",
+    "bannerBody": "Aisha is a fictional creator. This page shows what your Spotena channel can look like — a public profile with a private rate card behind it.",
+    "rateCardHeading": "Example rate card",
+    "rateCardTitle": "Rate Card — Aisha",
+    "rateCardNote": "These example prices are shown openly here so you can see what a rate card looks like. On a real channel, brands see the prices only after the creator approves their request.",
+    "collaborateTitle": "Collaborate privately",
+    "collaborateBody": "On a real channel, a verified brand sends a request with a campaign brief from this spot — and only sees the prices above after the creator approves it.",
+    "claimCta": "Claim your own page",
+    "claimHint": "Free — your name, your prices, your rules.",
+    "footerNote": "This is a demo with a fictional creator.",
+    "backHome": "Back to home"
   },
   "funding": {
     "nav": "Videos",

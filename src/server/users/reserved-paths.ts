@@ -8,6 +8,7 @@
  * username lookup the moment someone registered that name.
  */
 export const RESERVED_USERNAMES = new Set([
+  'demo',
   'rate-cards',
   'rate-card-requests',
   'rate-card-template',

@@ -306,6 +306,7 @@
     "claimHint": "3–32 karakter: huruf kecil, angka, _ dan -.",
     "claimTooShort": "Nama minimal 3 karakter.",
     "browseLive": "Telusuri live",
+    "viewDemoChannel": "Lihat contoh channel",
     "startStreaming": "Mulai gratis",
     "learnMore": "Pelajari cara kerjanya",
     "platformTitle": "Halaman publik. Harga privat.",
@@ -508,6 +509,19 @@
   "channel": {
     "notLive": "@{{username}} sedang tidak live",
     "notLiveSubtitle": "Cek lagi nanti saat mereka mulai live, atau jelajahi streamer lain yang sedang aktif."
+  },
+  "demo": {
+    "bannerTitle": "Ini contoh channel",
+    "bannerBody": "Aisha adalah kreator fiktif. Halaman ini menunjukkan seperti apa channel Spotena kamu — profil publik dengan rate card privat di baliknya.",
+    "rateCardHeading": "Contoh rate card",
+    "rateCardTitle": "Rate Card — Aisha",
+    "rateCardNote": "Harga contoh ini ditampilkan terbuka agar kamu bisa melihat isi rate card. Di channel asli, brand baru melihat harga setelah kreator menyetujuinya.",
+    "collaborateTitle": "Kolaborasi privat",
+    "collaborateBody": "Di channel asli, brand terverifikasi mengirim request beserta brief campaign dari sini — dan baru melihat harga di atas setelah kreator menyetujuinya.",
+    "claimCta": "Klaim halaman kamu",
+    "claimHint": "Gratis — nama kamu, harga kamu, aturan kamu.",
+    "footerNote": "Ini demo dengan kreator fiktif.",
+    "backHome": "Kembali ke beranda"
   },
   "funding": {
     "nav": "Video",

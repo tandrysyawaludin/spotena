@@ -1,5 +1,6 @@
 /** App routes that must not be treated as influencer usernames. */
 export const RESERVED_USERNAMES = new Set([
+  'demo',
   'rate-cards',
   'rate-card-requests',
   'rate-card-template',

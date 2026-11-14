@@ -88,6 +88,10 @@ export default function Home() {
               </p>
               <ClaimUsernameBox />
               <p className="mt-4 text-sm text-primary-100">
+                <Link href="/demo" className="underline underline-offset-2 hover:text-white">
+                  {t('home.viewDemoChannel')}
+                </Link>
+                {' · '}
                 <Link href="/live" className="underline underline-offset-2 hover:text-white">
                   {t('home.browseLive')}
                 </Link>
