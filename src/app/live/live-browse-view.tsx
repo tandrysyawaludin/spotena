@@ -110,6 +110,20 @@ function EmptyState() {
       <Sparkles className="w-10 h-10 text-primary-300 mx-auto" />
       <h3 className="mt-3 text-lg font-semibold text-gray-900">{t('live.emptyTitle')}</h3>
       <p className="mt-1 text-sm text-gray-500 max-w-md mx-auto">{t('live.emptySubtitle')}</p>
+      <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <Link
+          href="/register"
+          className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm"
+        >
+          {t('live.emptyClaimPage')}
+        </Link>
+        <Link
+          href="/demo"
+          className="inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 text-sm font-semibold px-4 py-2.5 rounded-lg border border-gray-300 shadow-sm"
+        >
+          {t('home.viewDemoChannel')}
+        </Link>
+      </div>
     </div>
   );
 }

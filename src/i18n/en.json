@@ -444,6 +444,7 @@
     "moderated": "AI-moderated",
     "emptyTitle": "No live streams right now",
     "emptySubtitle": "Be the first to go live — paste a YouTube URL and start a healthier chat in seconds.",
+    "emptyClaimPage": "Claim your page",
     "errors": {
       "disallowAlphabet": "The host has disabled letters in chat.",
       "disallowNumeric": "The host has disabled numbers in chat.",

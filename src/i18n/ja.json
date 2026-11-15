@@ -418,6 +418,7 @@
     "moderated": "AI モデレーション付き",
     "emptyTitle": "現在ライブはありません",
     "emptySubtitle": "最初の配信者になりましょう — YouTube の URL を貼るだけで、健全なチャットが数秒で開きます。",
+    "emptyClaimPage": "自分のページを作る",
     "errors": {
       "disallowAlphabet": "ホストはチャットでの文字入力を無効にしています。",
       "disallowNumeric": "ホストはチャットでの数字入力を無効にしています。",

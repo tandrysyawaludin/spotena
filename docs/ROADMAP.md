@@ -103,8 +103,13 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       fictional and real channels keep prices hidden until approval;
       homepage hero links "See an example channel"; `demo` added to both
       reserved-username lists; `/demo` added to the sitemap.
-- [ ] `/live` empty state links to the demo channel + "claim your page"
-      instead of only "sign in to go live".
+- [x] `/live` empty state links to the demo channel + "claim your page"
+      instead of only "sign in to go live". Done 2026-11-15 (Day 11):
+      `EmptyState` in `live-browse-view.tsx` gains a CTA row — primary
+      "Claim your page" → `/register`, secondary "See an example channel"
+      → `/demo` (reuses the homepage `home.viewDemoChannel` copy); new
+      `live.emptyClaimPage` key in EN/ID/JA. Typecheck + lint pass
+      (0 errors, 17 warnings, baseline unchanged).
 - [ ] Register flow QA: Google sign-up end-to-end on production, error
       states, and the email-confirmation path; fix what blocks completion.
 
