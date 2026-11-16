@@ -35,6 +35,7 @@ export default function Footer() {
               <li><Link href="/rate-card-template" className="text-gray-700 hover:text-primary-700">{t('footer.rateCardTemplate')}</Link></li>
               <li><Link href="/rate-calculator" className="text-gray-700 hover:text-primary-700">{t('footer.rateCardCalculator')}</Link></li>
               <li><Link href="/rate-card-guide" className="text-gray-700 hover:text-primary-700">{t('footer.rateCardGuide')}</Link></li>
+              <li><Link href="/how-much-to-charge" className="text-gray-700 hover:text-primary-700">{t('footer.howMuchToCharge')}</Link></li>
             </ul>
           </div>
 
