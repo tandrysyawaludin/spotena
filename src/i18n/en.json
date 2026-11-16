@@ -22,7 +22,7 @@
     "loginTitle": "Welcome to Spotena",
     "loginSubtitle": "Healthier live chat for your stream.",
     "googleOnlySubtitle": "Sign in with your Google account to continue.",
-    "googleNotConfigured": "Google Sign-In is not configured. Set VITE_GOOGLE_CLIENT_ID for the web build and GOOGLE_CLIENT_ID for the API.",
+    "googleNotConfigured": "Google sign-in isn't available right now — please sign up with email instead.",
     "signInWithGoogle": "Sign in with Google",
     "loginLegalDisclaimer": "By clicking Continue to join or sign in, you agree to Spotena's <1>User Agreement</1>, <2>Privacy Policy</2>, and <3>Cookie Policy</3>.",
     "username": "Username",

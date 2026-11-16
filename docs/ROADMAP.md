@@ -112,6 +112,14 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       (0 errors, 17 warnings, baseline unchanged).
 - [ ] Register flow QA: Google sign-up end-to-end on production, error
       states, and the email-confirmation path; fix what blocks completion.
+      Audit 2026-11-16: code paths verified — callback provisions
+      idempotently and notifies once, login page surfaces callback errors
+      with fallbacks, Google button passes role/next, email-confirmation
+      path wired via /auth/callback. One defect found and fixed:
+      `auth.googleNotConfigured` copy named dead VITE_/GOOGLE_CLIENT_ID
+      env vars (old Go stack); it now tells the user to use email instead.
+      Still open: a live end-to-end Google sign-up needs a real Google
+      account — not done in a scheduled run.
 
 ## Phase 2 — Distribution assets (Days 11–14)
 

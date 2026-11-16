@@ -22,7 +22,7 @@
     "loginTitle": "Spotena へようこそ",
     "loginSubtitle": "配信のための、より健全なライブチャット。",
     "googleOnlySubtitle": "Google アカウントでサインインして続行してください。",
-    "googleNotConfigured": "Google サインインが設定されていません。Web ビルドに VITE_GOOGLE_CLIENT_ID、API に GOOGLE_CLIENT_ID を設定してください。",
+    "googleNotConfigured": "Google サインインは現在ご利用いただけません。メールアドレスでご登録ください。",
     "signInWithGoogle": "Google でサインイン",
     "loginLegalDisclaimer": "「続行」をクリックすると、Spotena の <1>利用規約</1>、<2>プライバシーポリシー</2>、<3>クッキーポリシー</3> に同意したものとみなされます。",
     "username": "ユーザー名",

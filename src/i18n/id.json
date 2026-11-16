@@ -22,7 +22,7 @@
     "loginTitle": "Selamat datang di Spotena",
     "loginSubtitle": "Live chat yang lebih sehat untuk streaming Anda.",
     "googleOnlySubtitle": "Masuk dengan akun Google Anda untuk melanjutkan.",
-    "googleNotConfigured": "Google Sign-In belum dikonfigurasi. Set VITE_GOOGLE_CLIENT_ID untuk web build dan GOOGLE_CLIENT_ID untuk API.",
+    "googleNotConfigured": "Login Google belum tersedia saat ini — silakan daftar dengan email.",
     "signInWithGoogle": "Masuk dengan Google",
     "loginLegalDisclaimer": "Dengan mengklik Lanjutkan untuk bergabung atau masuk, Anda menyetujui <1>Perjanjian Pengguna</1>, <2>Kebijakan Privasi</2>, dan <3>Kebijakan Cookie</3> Spotena.",
     "username": "Username",
