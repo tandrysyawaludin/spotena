@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Loader2, UserCircle } from 'lucide-react';
+import { Loader2, Sparkles, UserCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { getUserByUsername } from '@/api/users';
 import { getLiveStreamByUsername } from '@/api/live';
 import type { Stream } from '@/api/live';
@@ -29,6 +30,7 @@ export default function ChannelView({
   initialStream: Stream | null;
 }) {
   const router = useRouter();
+  const { t } = useTranslation();
   const { user } = useAuth();
   const [profile, setProfile] = useState<PublicUser | null>(initialProfile);
   const [stream, setStream] = useState<Stream | null>(initialStream);
@@ -169,6 +171,22 @@ export default function ChannelView({
             </div>
           )}
         </ChannelThemedCard>
+
+        {!isOwnProfile && (
+          <div className="mt-6 rounded-3xl bg-gradient-to-r from-primary-600 to-primary-800 text-white p-6 sm:p-8 text-center shadow-sm">
+            <Sparkles className="w-6 h-6 mx-auto opacity-80" />
+            <h2 className="mt-2 text-xl font-bold">{t('channelVisitor.title')}</h2>
+            <p className="mt-2 text-sm text-primary-100 max-w-md mx-auto leading-relaxed">
+              {t('channelVisitor.subtitle')}
+            </p>
+            <Link
+              href="/register?role=influencer"
+              className="inline-block mt-5 bg-white text-primary-700 font-semibold px-5 py-2.5 rounded-xl hover:bg-primary-50 transition-colors"
+            >
+              {t('channelVisitor.button')}
+            </Link>
+          </div>
+        )}
 
         <RateCardRequestModal
           open={modalOpen}

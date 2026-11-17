@@ -334,7 +334,7 @@ export default function Home() {
           <p className="mt-4 text-primary-100 text-lg max-w-xl mx-auto">{t('home.ctaSubtitle')}</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <Link
-              href="/login"
+              href="/register?role=influencer"
               className="inline-flex items-center gap-2 bg-white text-primary-700 font-semibold px-6 py-3.5 rounded-xl hover:bg-primary-50 transition-colors shadow-lg"
             >
               {t('home.startStreaming')}

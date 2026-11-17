@@ -506,11 +506,21 @@
     "copy": "コピー",
     "copied": "コピーしました!",
     "previewTitle": "シェアしたときにブランドに見えるカード",
-    "previewHint": "このカードにはあなたの名前が表示されます — DMでも、プロフィールでも、グループチャットでも。"
+    "previewHint": "このカードにはあなたの名前が表示されます — DMでも、プロフィールでも、グループチャットでも。",
+    "shareVia": "今すぐシェア",
+    "whatsapp": "WhatsApp",
+    "xPost": "Xに投稿",
+    "nativeShare": "その他の方法",
+    "shareText": "ブランドコラボと料金はこちら 👉 {{url}}"
   },
   "channel": {
     "notLive": "@{{username}} は現在配信していません",
     "notLiveSubtitle": "配信が始まるのをお待ちいただくか、他の配信を覗いてみてください。"
+  },
+  "channelVisitor": {
+    "title": "こんなページがほしいですか？",
+    "subtitle": "名前を取得して、自分の非公開レートカードを公開しましょう — 無料で、約2分でできます。",
+    "button": "名前を取得する"
   },
   "demo": {
     "bannerTitle": "サンプルチャンネルです",

@@ -506,11 +506,21 @@
     "copy": "Salin",
     "copied": "Disalin!",
     "previewTitle": "Yang dilihat brand saat kamu membagikannya",
-    "previewHint": "Kartu ini menampilkan namamu di setiap bagikan — di DM, bio, dan grup chat."
+    "previewHint": "Kartu ini menampilkan namamu di setiap bagikan — di DM, bio, dan grup chat.",
+    "shareVia": "Bagikan sekarang",
+    "whatsapp": "WhatsApp",
+    "xPost": "Posting di X",
+    "nativeShare": "Opsi lain",
+    "shareText": "Kolaborasi brand & rate card saya 👉 {{url}}"
   },
   "channel": {
     "notLive": "@{{username}} sedang tidak live",
     "notLiveSubtitle": "Cek lagi nanti saat mereka mulai live, atau jelajahi streamer lain yang sedang aktif."
+  },
+  "channelVisitor": {
+    "title": "Mau halaman seperti ini?",
+    "subtitle": "Klaim namamu dan terbitkan rate card privatmu sendiri — gratis, cuma butuh sekitar 2 menit.",
+    "button": "Klaim namamu"
   },
   "demo": {
     "bannerTitle": "Ini contoh channel",

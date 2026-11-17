@@ -137,6 +137,23 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
 - [ ] Creator directory page listing published channels (only once ≥5 real
       channels exist) so brands have something to browse.
 
+## Phase 3 — Growth loop + creator delight (added 2026-11-17, UX review)
+
+- [x] Visitor growth banner on channel pages ("Want a page like this? →
+      claim your name") so every shared channel page recruits its visitors;
+      one-tap share buttons in the share kit (WhatsApp, X, native share
+      sheet); homepage bottom CTA now points at claim/register instead of
+      login. Done 2026-11-17 (manual UX session, outside the daily run).
+- [ ] Page-view counter for owners: count channel page views server-side
+      and show "Your page was viewed N times this week" on the owner view —
+      the retention hook that brings creators back.
+- [ ] QR code for the channel page in the share kit (downloadable PNG) —
+      creators share offline at events and on printed rate cards.
+- [ ] Homepage trim: the page sells rate cards, live chat, funding, and
+      video requests at once; cut or fold the funding/video sections below
+      the rate-card story so the wedge stays the headline (needs owner OK
+      on what to demote).
+
 ## QA backlog (found 2026-11-06)
 
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.

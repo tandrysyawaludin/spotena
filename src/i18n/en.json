@@ -532,11 +532,21 @@
     "copy": "Copy",
     "copied": "Copied!",
     "previewTitle": "What brands see when you share it",
-    "previewHint": "This card shows your name on every share — in DMs, bios, and group chats."
+    "previewHint": "This card shows your name on every share — in DMs, bios, and group chats.",
+    "shareVia": "Share it now",
+    "whatsapp": "WhatsApp",
+    "xPost": "Post on X",
+    "nativeShare": "More options",
+    "shareText": "Brand collabs & my rates 👉 {{url}}"
   },
   "channel": {
     "notLive": "@{{username}} is not live right now",
     "notLiveSubtitle": "Check back when they go live, or browse other streams happening now."
+  },
+  "channelVisitor": {
+    "title": "Want a page like this?",
+    "subtitle": "Claim your name and publish your own private rate card — free, and it takes about 2 minutes.",
+    "button": "Claim your name"
   },
   "demo": {
     "bannerTitle": "This is an example channel",
