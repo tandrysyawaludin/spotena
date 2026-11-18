@@ -538,6 +538,10 @@
     "whatsapp": "WhatsApp",
     "xPost": "Post on X",
     "nativeShare": "More options",
+    "qrTitle": "Your page as a QR code",
+    "qrHint": "Download the code and print it on a business card, flyer, or event banner — anyone who scans it lands on your page.",
+    "qrDownload": "Download QR code (PNG)",
+    "qrAlt": "QR code linking to {{username}}'s Spotena page",
     "shareText": "Brand collabs & my rates 👉 {{url}}"
   },
   "channel": {

@@ -512,6 +512,10 @@
     "whatsapp": "WhatsApp",
     "xPost": "Xに投稿",
     "nativeShare": "その他の方法",
+    "qrTitle": "ページのQRコード",
+    "qrHint": "コードをダウンロードして、名刺やチラシ、イベントのバナーに印刷 — スキャンした人はあなたのページに直接アクセスできます。",
+    "qrDownload": "QRコードをダウンロード（PNG）",
+    "qrAlt": "{{username}}のSpotenaページへのQRコード",
     "shareText": "ブランドコラボと料金はこちら 👉 {{url}}"
   },
   "channel": {

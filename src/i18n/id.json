@@ -512,6 +512,10 @@
     "whatsapp": "WhatsApp",
     "xPost": "Posting di X",
     "nativeShare": "Opsi lain",
+    "qrTitle": "Halamanmu sebagai kode QR",
+    "qrHint": "Unduh kodenya dan cetak di kartu nama, flyer, atau banner acara — siapa pun yang memindainya langsung sampai ke halamanmu.",
+    "qrDownload": "Unduh kode QR (PNG)",
+    "qrAlt": "Kode QR menuju halaman Spotena {{username}}",
     "shareText": "Kolaborasi brand & rate card saya 👉 {{url}}"
   },
   "channel": {

@@ -147,8 +147,14 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
 - [ ] Page-view counter for owners: count channel page views server-side
       and show "Your page was viewed N times this week" on the owner view —
       the retention hook that brings creators back.
-- [ ] QR code for the channel page in the share kit (downloadable PNG) —
-      creators share offline at events and on printed rate cards.
+- [x] QR code for the channel page in the share kit (downloadable PNG) —
+      creators share offline at events and on printed rate cards. Done
+      2026-11-18 (Day 14): `qrcode` generates the code client-side from
+      the channel URL (origin known only after hydration, so generation
+      runs in an effect and skips the server render); the share kit shows
+      the 128px code with a download link (`<username>-spotena-qr.png`)
+      firing `channel_shared` (method `qr_download`). EN/ID/JA copy in
+      the `shareKit` i18n keys. Typecheck + lint + build pass.
 - [ ] Homepage trim: the page sells rate cards, live chat, funding, and
       video requests at once; cut or fold the funding/video sections below
       the rate-card story so the wedge stays the headline (needs owner OK

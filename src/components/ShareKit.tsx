@@ -3,7 +3,8 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
-import { Check, Copy, Link2, MessageCircle, Share2 } from 'lucide-react';
+import QRCode from 'qrcode';
+import { Check, Copy, Download, Link2, MessageCircle, Share2 } from 'lucide-react';
 import { listRateCards } from '@/api/rateCards';
 import { trackFunnelEvent } from '@/lib/analytics';
 
@@ -27,6 +28,7 @@ export default function ShareKit({ username }: { username: string }) {
   const { t } = useTranslation();
   const [hasPublishedCard, setHasPublishedCard] = useState(false);
   const [copied, setCopied] = useState<CopyTarget | null>(null);
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
 
   const origin = useSyncExternalStore(
     () => () => {},
@@ -69,6 +71,27 @@ export default function ShareKit({ username }: { username: string }) {
       cancelled = true;
     };
   }, []);
+
+  // QR code for the channel page, generated on the client: the URL only
+  // exists once the origin is known after hydration, and the `qrcode`
+  // encoder is pure JS with nothing to fetch. Promise chain, not a sync
+  // setState in the effect — the pattern the codebase uses for the same
+  // lint rule. A relative URL would scan as garbage, so skip generation
+  // until the origin is set.
+  useEffect(() => {
+    if (!origin) return;
+    let cancelled = false;
+    QRCode.toDataURL(profileUrl, { width: 256, margin: 1 })
+      .then((dataUrl) => {
+        if (!cancelled) setQrDataUrl(dataUrl);
+      })
+      .catch(() => {
+        // Keep the rest of the kit working; the link and bio lines still share.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [origin, profileUrl]);
 
   if (!hasPublishedCard) return null;
 
@@ -151,6 +174,34 @@ export default function ShareKit({ username }: { username: string }) {
           </button>
         )}
       </div>
+
+      {qrDataUrl && (
+        <>
+          <h3 className="mt-6 text-sm font-semibold text-gray-900">{t('shareKit.qrTitle')}</h3>
+          <p className="mt-1 text-xs text-gray-500 leading-relaxed">{t('shareKit.qrHint')}</p>
+          <div className="mt-3 flex items-center gap-4">
+            {/* next/image with `unoptimized`: the QR is a data URL, not a
+                remote asset, so there is nothing to optimize or fetch. */}
+            <Image
+              unoptimized
+              src={qrDataUrl}
+              alt={t('shareKit.qrAlt', { username })}
+              width={128}
+              height={128}
+              className="w-32 h-32 rounded-xl border border-gray-100 bg-white shrink-0"
+            />
+            <a
+              href={qrDataUrl}
+              download={`${username}-spotena-qr.png`}
+              onClick={() => trackFunnelEvent('channel_shared', { method: 'qr_download', source: 'share_kit' })}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-primary-50 text-primary-700 hover:bg-primary-100 transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              {t('shareKit.qrDownload')}
+            </a>
+          </div>
+        </>
+      )}
 
       <h3 className="mt-6 text-sm font-semibold text-gray-900">{t('shareKit.bioLinesTitle')}</h3>
       <p className="mt-1 text-xs text-gray-500 leading-relaxed">{t('shareKit.bioLinesHint')}</p>
