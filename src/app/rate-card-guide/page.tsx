@@ -11,6 +11,7 @@ export const metadata: Metadata = buildMetadata({
     'How to make a rate card that wins brand deals: what to include, how to price a Reel, TikTok, Story set or YouTube video, and the usage-rights terms creators forget.',
   canonicalPath: '/rate-card-guide',
   ogType: 'article',
+  image: `${SITE_URL}/rate-card-guide/opengraph-image`,
 });
 
 const faqJsonLd = {

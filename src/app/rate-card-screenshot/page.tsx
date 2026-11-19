@@ -11,6 +11,7 @@ export const metadata: Metadata = buildMetadata({
     'A screenshot rate card gets forwarded, goes stale, and tells brands you are easy to lowball. Here is what goes wrong — and how a private rate card page fixes it in two minutes.',
   canonicalPath: '/rate-card-screenshot',
   ogType: 'article',
+  image: `${SITE_URL}/rate-card-screenshot/opengraph-image`,
 });
 
 const faqJsonLd = {

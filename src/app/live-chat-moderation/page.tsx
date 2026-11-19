@@ -11,6 +11,7 @@ export const metadata: Metadata = buildMetadata({
     'Fake giveaway links, impersonator mods, and "you won" bots flood live chat the moment a stream gets viewers. Here is how pattern-based moderation catches them — and how your own viewers help block them.',
   canonicalPath: '/live-chat-moderation',
   ogType: 'article',
+  image: `${SITE_URL}/live-chat-moderation/opengraph-image`,
 });
 
 const faqJsonLd = {

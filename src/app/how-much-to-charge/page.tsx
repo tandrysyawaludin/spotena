@@ -11,6 +11,7 @@ export const metadata: Metadata = buildMetadata({
     'What to charge for a TikTok video, an Instagram Reel, or a YouTube live mention: benchmark price ranges, what moves your rate up or down, and how to quote a live mention without undercharging.',
   canonicalPath: '/how-much-to-charge',
   ogType: 'article',
+  image: `${SITE_URL}/how-much-to-charge/opengraph-image`,
 });
 
 const faqJsonLd = {
