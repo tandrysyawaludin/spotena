@@ -123,8 +123,15 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
 
 ## Phase 2 — Distribution assets (Days 11–14)
 
-- [ ] Launch post drafts (Product Hunt, Indie Hackers, r/NewTubers,
+- [x] Launch post drafts (Product Hunt, Indie Hackers, r/NewTubers,
       Indonesian creator communities) — drafts only, posting needs owner OK.
+      Done 2026-11-19 (Day 15, verified): the drafts already exist in
+      `~/workspace/goals/spotena-get-first-real-users/files/LAUNCH_DRAFTS.md`
+      since 2026-11-07 (X launch thread, Product Hunt listing + maker comment,
+      r/NewTubers helpful-post outline, Indie Hackers post sketch, EN/ID
+      outreach DM templates, 3 short-video scripts, directory list) — this
+      item was never checked off in the roadmap. Posting/sending still needs
+      owner OK per item.
 - [x] Free tool spin-off for SEO: a public "rate card template" page that
       funnels into claiming a channel. Done 2026-11-09 (Day 5, shipped as the
       SEO content day instead of a Phase 1 item): `/rate-card-template` with
@@ -160,11 +167,35 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       the rate-card story so the wedge stays the headline (needs owner OK
       on what to demote).
 
+## Phase 4 — Quality & trust (added 2026-11-19)
+
+The remaining Phase 1–3 items are blocked on things a scheduled run cannot
+do: live Google sign-up needs a real Google account, the creator directory
+needs ≥5 real channels, the page-view counter needs owner OK for a production
+migration, the homepage trim needs owner OK on what to demote. Until those
+unblock, the highest-leverage work is protecting what already ships.
+
+- [x] First unit tests: live-chat moderation logic (`src/server/live/moderation.ts`)
+      — normalizeForBlock / matchAnyBlockPattern, preflightCheck, compileWordRegex,
+      disallowedCategory, extractYouTubeId, newStreamId. Done 2026-11-19 (Day 15):
+      28 tests on Node's built-in runner via tsx (`npm test`), zero new
+      dependencies — installing Vitest was tried first (per the Next.js testing
+      guide) but npm failed twice: vitest 5 wants @types/node ^22/>=24 while the
+      repo pins ^20, then npm's arborist crashed resolving the peer graph.
+      The target is pure synchronous logic with no DOM, so the built-in runner
+      is the right-sized tool; revisit Vitest if component tests are wanted.
+      `toxicCheck` (needs the HuggingFace API) and `block-patterns.ts` (needs a
+      live DB) are excluded from unit tests by design.
+- [ ] Next test target: rate-card template / calculator pricing math (pure logic,
+      user-facing prices).
+
 ## QA backlog (found 2026-11-06)
 
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
   (`src/server/live/block-patterns.ts`) — pure logic, highest-risk feature.
+  Done 2026-11-19 (Day 15, Phase 4): 28 tests for the pure logic in
+  `src/server/live/moderation.ts` (`npm test`, Node built-in runner via tsx).
 - Sitemap capped at 5000 users and queries the DB per request (revalidate
   3600) — fine at current scale, revisit after 100 users.
