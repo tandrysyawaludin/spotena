@@ -186,8 +186,19 @@ unblock, the highest-leverage work is protecting what already ships.
       is the right-sized tool; revisit Vitest if component tests are wanted.
       `toxicCheck` (needs the HuggingFace API) and `block-patterns.ts` (needs a
       live DB) are excluded from unit tests by design.
-- [ ] Next test target: rate-card template / calculator pricing math (pure logic,
-      user-facing prices).
+- [x] Next test target: rate-card template / calculator pricing math (pure logic,
+      user-facing prices). Done 2026-11-20 (Day 16): pricing math extracted
+      from `rate-calculator-view.tsx` into `src/lib/rateCalculator.ts`
+      (FORMATS, engagementMultiplier, roundUsd/roundIdr, formatMoney, clamp,
+      calculateRateRange — view now imports it, behaviour unchanged) with
+      20 tests in `rateCalculator.test.ts` (multiplier boundaries, rounding
+      floors/steps, USD/IDR formatting, the 50k-follower $150–$400 Reel
+      benchmark matching the /how-much-to-charge guide, FORMATS invariants);
+      `src/lib/rateCardTemplate.test.ts` adds 8 tests (3 example packages at
+      Rp2.5jt / Rp2.5jt / Rp8jt, all named and priced > 0, template passes
+      `validForPublish`, blank card does not, fresh object per call).
+      `npm test` now 55 tests total (28 moderation + 27 new). No new
+      dependencies — same Node built-in runner via tsx as Day 15.
 
 ## QA backlog (found 2026-11-06)
 

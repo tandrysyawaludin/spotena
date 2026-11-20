@@ -5,85 +5,28 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Calculator, Check, Copy, ShieldCheck, Sparkles } from 'lucide-react';
 
+import {
+  FORMATS,
+  PLATFORM_LABELS,
+  calculateRateRange,
+  clamp,
+  formatMoney,
+  type Currency,
+  type FormatDef,
+  type PlatformId,
+} from '@/lib/rateCalculator';
+
 /**
  * Free influencer rate calculator. One URL serves every locale, so the copy
  * follows the About / template page pattern: EN + ID inline, chosen from
  * the active i18n language.
  *
- * Pricing model (shown on the page, not hidden): each format has a base
- * rate per 1,000 followers, anchored to the example ranges on
- * /rate-card-template at 50k followers, multiplied by an engagement
- * multiplier. The result is a range, not a promise — niche, audience
- * quality, and usage rights move the real price.
+ * Pricing math lives in src/lib/rateCalculator.ts (unit-tested there):
+ * each format has a base rate per 1,000 followers, anchored to the
+ * example ranges on /rate-card-template at 50k followers, multiplied by
+ * an engagement multiplier. The result is a range, not a promise — niche,
+ * audience quality, and usage rights move the real price.
  */
-
-type PlatformId = 'instagram' | 'tiktok' | 'youtube';
-type Currency = 'usd' | 'idr';
-
-interface FormatDef {
-  id: string;
-  labelEN: string;
-  labelID: string;
-  /** Base USD rate per 1,000 followers, low end of the range. */
-  lowPerK: number;
-  /** Base USD rate per 1,000 followers, high end of the range. */
-  highPerK: number;
-}
-
-const FORMATS: Record<PlatformId, FormatDef[]> = {
-  instagram: [
-    { id: 'feed', labelEN: 'Instagram feed post', labelID: 'Post feed Instagram', lowPerK: 2, highPerK: 6 },
-    { id: 'reel', labelEN: 'Instagram Reel', labelID: 'Reel Instagram', lowPerK: 3, highPerK: 8 },
-    { id: 'story', labelEN: 'Instagram Story set (3 frames)', labelID: 'Story Instagram (3 frame)', lowPerK: 1.6, highPerK: 5 },
-  ],
-  tiktok: [
-    { id: 'video', labelEN: 'TikTok video', labelID: 'Video TikTok', lowPerK: 3, highPerK: 10 },
-    { id: 'live', labelEN: 'TikTok live mention', labelID: 'Sebutan live TikTok', lowPerK: 2, highPerK: 6 },
-  ],
-  youtube: [
-    { id: 'dedicated', labelEN: 'YouTube dedicated video', labelID: 'Video khusus YouTube', lowPerK: 10, highPerK: 40 },
-    { id: 'live', labelEN: 'YouTube live mention', labelID: 'Sebutan live YouTube', lowPerK: 2, highPerK: 6 },
-  ],
-};
-
-const PLATFORM_LABELS: Record<PlatformId, { en: string; id: string }> = {
-  instagram: { en: 'Instagram', id: 'Instagram' },
-  tiktok: { en: 'TikTok', id: 'TikTok' },
-  youtube: { en: 'YouTube', id: 'YouTube' },
-};
-
-/** Rough USD→IDR rate used for the estimate; shown on the page as approximate. */
-const IDR_PER_USD = 16500;
-
-function engagementMultiplier(rate: number): number {
-  if (rate < 1) return 0.7;
-  if (rate < 3) return 1;
-  if (rate < 6) return 1.3;
-  return 1.6;
-}
-
-function roundUsd(value: number): number {
-  if (value < 100) return Math.max(5, Math.round(value / 5) * 5);
-  if (value < 1000) return Math.round(value / 10) * 10;
-  return Math.round(value / 50) * 50;
-}
-
-function roundIdr(value: number): number {
-  if (value < 1000000) return Math.max(10000, Math.round(value / 10000) * 10000);
-  return Math.round(value / 50000) * 50000;
-}
-
-function formatMoney(valueUsd: number, currency: Currency): string {
-  if (currency === 'idr') {
-    return `Rp${roundIdr(valueUsd * IDR_PER_USD).toLocaleString('id-ID')}`;
-  }
-  return `$${roundUsd(valueUsd).toLocaleString('en-US')}`;
-}
-
-function clamp(value: number, min: number, max: number): number {
-  if (Number.isNaN(value)) return min;
-  return Math.min(max, Math.max(min, value));
-}
 
 export default function RateCalculatorView() {
   const { t, i18n } = useTranslation();
@@ -99,15 +42,10 @@ export default function RateCalculatorView() {
 
   const formats = FORMATS[platform];
   const format = formats.find((f) => f.id === formatId) ?? formats[0];
-  const multiplier = engagementMultiplier(engagement);
-  const perK = followers / 1000;
 
   const range = useMemo(
-    () => ({
-      low: format.lowPerK * perK * multiplier,
-      high: format.highPerK * perK * multiplier,
-    }),
-    [format, perK, multiplier],
+    () => calculateRateRange(format, followers, engagement),
+    [format, followers, engagement],
   );
 
   const resultText = useMemo(() => {
@@ -115,14 +53,14 @@ export default function RateCalculatorView() {
       `${copy.resultTextTitle}`,
       `${formatLabel(format, lang)}: ${formatMoney(range.low, currency)} – ${formatMoney(range.high, currency)}`,
       `${copy.resultTextInputs}: ${followers.toLocaleString('en-US')} ${copy.resultTextFollowers}, ${engagement}% ${copy.resultTextEngagement}, ${PLATFORM_LABELS[platform][lang]}`,
-      ...formats.map(
-        (f) =>
-          `- ${formatLabel(f, lang)}: ${formatMoney(f.lowPerK * perK * multiplier, currency)} – ${formatMoney(f.highPerK * perK * multiplier, currency)}`,
-      ),
+      ...formats.map((f) => {
+        const r = calculateRateRange(f, followers, engagement);
+        return `- ${formatLabel(f, lang)}: ${formatMoney(r.low, currency)} – ${formatMoney(r.high, currency)}`;
+      }),
       copy.resultTextSource,
     ];
     return lines.join('\n');
-  }, [copy, format, formats, lang, range, followers, engagement, platform, perK, multiplier, currency]);
+  }, [copy, format, formats, lang, range, followers, engagement, platform, currency]);
 
   async function copyResult() {
     try {
@@ -286,15 +224,17 @@ export default function RateCalculatorView() {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100 text-gray-700">
-            {formats.map((f) => (
-              <tr key={f.id} className={f.id === format.id ? 'bg-primary-50/50' : undefined}>
-                <td className="px-4 py-2.5">{formatLabel(f, lang)}</td>
-                <td className="px-4 py-2.5 font-medium text-gray-900">
-                  {formatMoney(f.lowPerK * perK * multiplier, currency)} –{' '}
-                  {formatMoney(f.highPerK * perK * multiplier, currency)}
-                </td>
-              </tr>
-            ))}
+            {formats.map((f) => {
+              const r = calculateRateRange(f, followers, engagement);
+              return (
+                <tr key={f.id} className={f.id === format.id ? 'bg-primary-50/50' : undefined}>
+                  <td className="px-4 py-2.5">{formatLabel(f, lang)}</td>
+                  <td className="px-4 py-2.5 font-medium text-gray-900">
+                    {formatMoney(r.low, currency)} – {formatMoney(r.high, currency)}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
