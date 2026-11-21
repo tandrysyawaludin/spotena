@@ -199,6 +199,19 @@ unblock, the highest-leverage work is protecting what already ships.
       `validForPublish`, blank card does not, fresh object per call).
       `npm test` now 55 tests total (28 moderation + 27 new). No new
       dependencies — same Node built-in runner via tsx as Day 15.
+- [x] Next test target: username claim flow — sanitize/validate
+      (`src/lib/username.ts`) + reserved-username guard (pure logic, the
+      wedge's front door). Done 2026-11-21 (Day 17): `username.test.ts`
+      (10 tests: sanitize lowercases/strips/caps at 32, validate 3–32
+      `[a-z0-9_-]`, claim-box sanitize-then-validate agreement, regex
+      source pinned to the server shape) and `reservedPaths.test.ts`
+      (7 tests: client/server reserved sets identical — the drift guard
+      for the 2026-11-16 `how-much-to-charge` miss — every SEO slug +
+      demo reserved, redirect keys reserved with internal targets,
+      `isReservedUsername` case/whitespace handling). `npm test` now
+      72 tests total (55 + 17 new). `deriveUsernameBase` (server auth
+      module) excluded by design — importing it drags in the DB client,
+      same as Day 15's exclusions. No new dependencies.
 
 ## QA backlog (found 2026-11-06)
 
