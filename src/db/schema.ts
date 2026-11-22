@@ -340,6 +340,19 @@ export const emailNotifications = pgTable(
   (t) => [index('idx_email_notifications_created_at').on(t.createdAt.desc())],
 );
 
+/** One row per real browser visit to a channel page (ROADMAP Phase 3). */
+export const channelPageViews = pgTable(
+  'channel_page_views',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    viewedAt: timestamp('viewed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('channel_page_views_user_viewed_idx').on(t.userId, t.viewedAt.desc())],
+);
+
 export type UserRow = typeof users.$inferSelect;
 export type BrandProfileRow = typeof brandProfiles.$inferSelect;
 export type BrandVerificationRow = typeof brandVerifications.$inferSelect;

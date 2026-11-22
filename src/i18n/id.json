@@ -521,7 +521,8 @@
   },
   "channel": {
     "notLive": "@{{username}} sedang tidak live",
-    "notLiveSubtitle": "Cek lagi nanti saat mereka mulai live, atau jelajahi streamer lain yang sedang aktif."
+    "notLiveSubtitle": "Cek lagi nanti saat mereka mulai live, atau jelajahi streamer lain yang sedang aktif.",
+    "pageViewsThisWeek": "Halamanmu dilihat {{count}} kali minggu ini"
   },
   "channelVisitor": {
     "title": "Mau halaman seperti ini?",

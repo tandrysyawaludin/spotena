@@ -547,7 +547,8 @@
   },
   "channel": {
     "notLive": "@{{username}} is not live right now",
-    "notLiveSubtitle": "Check back when they go live, or browse other streams happening now."
+    "notLiveSubtitle": "Check back when they go live, or browse other streams happening now.",
+    "pageViewsThisWeek": "Your page was viewed {{count}} times this week"
   },
   "channelVisitor": {
     "title": "Want a page like this?",

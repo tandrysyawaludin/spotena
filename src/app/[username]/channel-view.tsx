@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Loader2, Sparkles, UserCircle } from 'lucide-react';
+import { Eye, Loader2, Sparkles, UserCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getUserByUsername } from '@/api/users';
 import { getLiveStreamByUsername } from '@/api/live';
@@ -24,10 +24,13 @@ export default function ChannelView({
   username,
   initialProfile,
   initialStream,
+  initialWeeklyViews,
 }: {
   username: string;
   initialProfile: PublicUser;
   initialStream: Stream | null;
+  /** Trailing-7-day view count for the owner; null when unknown or not the owner. */
+  initialWeeklyViews: number | null;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -70,6 +73,22 @@ export default function ChannelView({
     };
   }, [username, router, initialProfile]);
 
+  // Record one page view per real browser visit. The server counts it
+  // (POST /api/v1/channel-views) so RSC prefetches and bots that never run
+  // this effect don't inflate the number; the ref guard keeps client-side
+  // navigation to another channel from double-counting this one. A failed
+  // count is silent — it must never surface to the visitor.
+  const recordedFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (recordedFor.current === username) return;
+    recordedFor.current = username;
+    fetch('/api/v1/channel-views', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username }),
+      keepalive: true,
+    }).catch(() => {});
+  }, [username]);
 
   if (loading) {
     return (
@@ -109,6 +128,12 @@ export default function ChannelView({
           />
         )}
         {isOwnProfile && <ShareKit username={profile.username} />}
+        {isOwnProfile && initialWeeklyViews !== null && (
+          <div className="mb-4 flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm text-gray-700 shadow-sm">
+            <Eye className="h-4 w-4 shrink-0 text-primary-600" />
+            <span>{t('channel.pageViewsThisWeek', { count: initialWeeklyViews })}</span>
+          </div>
+        )}
         <ChannelThemedCard theme={theme} className="p-8">
           <div className="flex flex-col sm:flex-row gap-6 items-start">
             {profile.avatar_url ? (

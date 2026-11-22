@@ -521,7 +521,8 @@
   },
   "channel": {
     "notLive": "@{{username}} は現在配信していません",
-    "notLiveSubtitle": "配信が始まるのをお待ちいただくか、他の配信を覗いてみてください。"
+    "notLiveSubtitle": "配信が始まるのをお待ちいただくか、他の配信を覗いてみてください。",
+    "pageViewsThisWeek": "あなたのページは今週{{count}}回閲覧されました"
   },
   "channelVisitor": {
     "title": "こんなページがほしいですか？",

@@ -151,9 +151,26 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       one-tap share buttons in the share kit (WhatsApp, X, native share
       sheet); homepage bottom CTA now points at claim/register instead of
       login. Done 2026-11-17 (manual UX session, outside the daily run).
-- [ ] Page-view counter for owners: count channel page views server-side
+- [x] Page-view counter for owners: count channel page views server-side
       and show "Your page was viewed N times this week" on the owner view —
-      the retention hook that brings creators back.
+      the retention hook that brings creators back. Done 2026-11-22 (Day 18):
+      `channel_page_views` table (migration
+      `supabase/migrations/20261122134100_channel_page_views.sql`, RLS
+      deny-all baseline like the other tables) + `channelPageViews` Drizzle
+      mirror; `POST /api/v1/channel-views` records one row per real browser
+      visit (client effect in `channel-view.tsx`, so RSC prefetches don't
+      count; owner's own visits excluded server-side; always 204, never
+      breaks the page); owner-only trailing-7-day count on the channel page
+      via `getWeeklyChannelViews` (EN/ID/JA copy in the `channel` i18n
+      group); `src/lib/channelViews.ts` pure logic + 7 tests (`npm test`
+      now 79 total). No fingerprint/IP stored. Typecheck + lint (0 errors,
+      17 warnings, baseline unchanged) + build pass. **Production migration
+      NOT yet applied** — no Supabase credentials are connected in the
+      run environment (no CLI link, no DB password, Vercel connector not
+      connected), so it needs one paste of the migration file into the
+      Supabase dashboard SQL editor, or `supabase db push`. Until then the
+      code degrades gracefully: recording no-ops and the owner stat stays
+      hidden instead of showing a wrong zero.
 - [x] QR code for the channel page in the share kit (downloadable PNG) —
       creators share offline at events and on printed rate cards. Done
       2026-11-18 (Day 14): `qrcode` generates the code client-side from
