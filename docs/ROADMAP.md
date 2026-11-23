@@ -179,10 +179,21 @@ the sitemap (`/sitemap.xml`) channel count as the ground-truth user metric.
       the 128px code with a download link (`<username>-spotena-qr.png`)
       firing `channel_shared` (method `qr_download`). EN/ID/JA copy in
       the `shareKit` i18n keys. Typecheck + lint + build pass.
-- [ ] Homepage trim: the page sells rate cards, live chat, funding, and
+- [x] Homepage trim: the page sells rate cards, live chat, funding, and
       video requests at once; cut or fold the funding/video sections below
       the rate-card story so the wedge stays the headline (needs owner OK
-      on what to demote).
+      on what to demote). Done 2026-11-23 (Day 19): homepage now leads
+      with the wedge only — overview grid cut from 4 cards to 2 (channel
+      page + private rate cards; live-chat and brand-request cards removed
+      from the prime grid, both keep their dedicated sections below) and
+      the rate-card (`fundingDetail`) + brand-request (`videoDetail`)
+      FeatureDetail blocks folded into one compact two-card
+      "More ways Spotena works for you" section after the Quickstart,
+      reusing the same i18n copy in EN/ID/JA (+2 new heading keys).
+      Note: the `funding*` keys render the rate-card explainer, so the
+      "funding section" IS part of the rate-card story — it is folded,
+      not deleted, and the wedge headline (hero claim box + overview +
+      channel detail) is untouched.
 
 ## Phase 4 — Quality & trust (added 2026-11-19)
 

@@ -11,9 +11,7 @@ import {
   Filter,
   Users,
   AlertTriangle,
-  Radio,
   UserCircle,
-  BadgeCheck,
   FileText,
 } from 'lucide-react';
 import FeatureGuide from '@/components/FeatureGuide';
@@ -61,6 +59,38 @@ function FeatureDetail({
         </ul>
       </div>
       <div className={`rounded-2xl border ${accent.border} bg-white p-6 shadow-sm`}>{preview}</div>
+    </div>
+  );
+}
+
+function MoreFeatureCard({
+  icon: Icon,
+  title,
+  subtitle,
+  points,
+  accent,
+}: {
+  icon: LucideIcon;
+  title: string;
+  subtitle: string;
+  points: string[];
+  accent: { bg: string; icon: string; border: string };
+}) {
+  return (
+    <div className={`rounded-2xl border ${accent.border} bg-white p-6 shadow-sm`}>
+      <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${accent.bg} mb-4`}>
+        <Icon className={`w-6 h-6 ${accent.icon}`} />
+      </div>
+      <h3 className="text-xl font-bold text-gray-900">{title}</h3>
+      <p className="mt-2 text-gray-600 leading-relaxed">{subtitle}</p>
+      <ul className="mt-4 space-y-2.5">
+        {points.map((point) => (
+          <li key={point} className="flex gap-3 text-sm text-gray-600 leading-relaxed">
+            <span className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${accent.icon.replace('text-', 'bg-')}`} />
+            {point}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -113,12 +143,10 @@ export default function Home() {
           <p className="mt-3 text-gray-500 max-w-2xl mx-auto">{t('home.platformSubtitle')}</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
           {([
-            { icon: Radio, titleKey: 'home.platformLiveTitle', descKey: 'home.platformLiveDesc', bg: 'bg-primary-100', color: 'text-primary-700' },
             { icon: UserCircle, titleKey: 'home.platformChannelTitle', descKey: 'home.platformChannelDesc', bg: 'bg-violet-100', color: 'text-violet-700' },
             { icon: FileText, titleKey: 'home.platformFundingTitle', descKey: 'home.platformFundingDesc', bg: 'bg-rose-100', color: 'text-rose-700' },
-            { icon: BadgeCheck, titleKey: 'home.platformVideoTitle', descKey: 'home.platformVideoDesc', bg: 'bg-amber-100', color: 'text-amber-700' },
           ] as const).map(({ icon: Icon, titleKey, descKey, bg, color }) => (
             <div key={titleKey} className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-md transition-shadow">
               <div className={`w-12 h-12 rounded-xl ${bg} flex items-center justify-center mb-4`}>
@@ -131,14 +159,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Channel, fan support, video requests — explained */}
+      {/* Channel page — explained (the rate-card story stays the headline;
+          the rate-card and brand-request details are folded into the compact
+          section near the bottom of the page) */}
       <section className="bg-gray-50 border-y border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-gray-900">{t('home.moreFeaturesTitle')}</h2>
-            <p className="mt-3 text-gray-500 max-w-2xl mx-auto">{t('home.moreFeaturesSubtitle')}</p>
-          </div>
-
           <div className="space-y-20 md:space-y-24">
             <FeatureDetail
               icon={UserCircle}
@@ -163,35 +188,6 @@ export default function Home() {
                 </div>
               }
               accent={{ bg: 'bg-violet-100', icon: 'text-violet-700', border: 'border-violet-100' }}
-            />
-            <FeatureDetail
-              icon={FileText}
-              title={t('home.fundingDetailTitle')}
-              subtitle={t('home.fundingDetailSubtitle')}
-              points={[t('home.fundingPoint1'), t('home.fundingPoint2'), t('home.fundingPoint3')]}
-              preview={
-                <div className="space-y-3">
-                  <p className="font-semibold text-gray-900">{t('home.fundingPreviewTitle')}</p>
-                  <p className="text-sm text-gray-600">{t('home.fundingPreviewCopy')}</p>
-                  <p className="text-xs text-rose-700 bg-rose-50 px-3 py-2 rounded-lg">{t('home.videoPreviewProof')}</p>
-                </div>
-              }
-              reverse
-              accent={{ bg: 'bg-rose-100', icon: 'text-rose-700', border: 'border-rose-100' }}
-            />
-            <FeatureDetail
-              icon={BadgeCheck}
-              title={t('home.videoDetailTitle')}
-              subtitle={t('home.videoDetailSubtitle')}
-              points={[t('home.videoPoint1'), t('home.videoPoint2'), t('home.videoPoint3')]}
-              preview={
-                <div className="space-y-3">
-                  <p className="font-semibold text-gray-900">{t('home.videoPreviewTitle')}</p>
-                  <p className="text-sm text-gray-600">{t('home.videoPreviewOccasion')}</p>
-                  <p className="text-xs text-gray-500">{t('home.videoPreviewMin')}</p>
-                </div>
-              }
-              accent={{ bg: 'bg-amber-100', icon: 'text-amber-700', border: 'border-amber-100' }}
             />
           </div>
         </div>
@@ -304,6 +300,31 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Rate-card + brand-request details, folded down below the
+          rate-card story (homepage trim) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-bold text-gray-900">{t('home.moreWaysTitle')}</h2>
+          <p className="mt-3 text-gray-500 max-w-2xl mx-auto">{t('home.moreWaysSubtitle')}</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <MoreFeatureCard
+            icon={FileText}
+            title={t('home.fundingDetailTitle')}
+            subtitle={t('home.fundingDetailSubtitle')}
+            points={[t('home.fundingPoint1'), t('home.fundingPoint2'), t('home.fundingPoint3')]}
+            accent={{ bg: 'bg-rose-100', icon: 'text-rose-700', border: 'border-rose-100' }}
+          />
+          <MoreFeatureCard
+            icon={ShieldCheck}
+            title={t('home.videoDetailTitle')}
+            subtitle={t('home.videoDetailSubtitle')}
+            points={[t('home.videoPoint1'), t('home.videoPoint2'), t('home.videoPoint3')]}
+            accent={{ bg: 'bg-amber-100', icon: 'text-amber-700', border: 'border-amber-100' }}
+          />
         </div>
       </section>
 
