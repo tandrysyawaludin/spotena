@@ -241,7 +241,28 @@ unblock, the highest-leverage work is protecting what already ships.
       module) excluded by design — importing it drags in the DB client,
       same as Day 15's exclusions. No new dependencies.
 
-## QA backlog (found 2026-11-06)
+## Phase 5 — Quality & trust, continued (added 2026-11-24)
+
+Phase 4 covered the three highest-risk pure-logic areas. The remaining
+Phase 1–3 items are still blocked (live Google sign-up needs a real Google
+account; creator directory needs ≥5 real channels), so the daily work keeps
+protecting what ships, one pure-logic target at a time.
+
+- [x] Next test target: page titles/descriptions — `src/lib/seo.ts`
+      `buildTitle` / `buildMetadata` / `ogLocaleFor` / `breadcrumbListLD`
+      (pure logic, every public page's head tags; the 2026-11-10 audit
+      found the brand suffix doubled on 14 routes). Done 2026-11-24
+      (Day 20): `seo.test.ts` with 19 tests (suffix exactly once in
+      title/OG/Twitter, titleAsIs passthrough, canonical joining,
+      index/noindex robots, OG image + alt, locale mapping, BreadcrumbList
+      positions/URLs); `buildTitle` is now idempotent — a title that
+      already ends with " — Spotena" keeps exactly one copy, so a future
+      call site cannot re-create the Day 6 duplication (verified no
+      current call site passes an already-suffixed title, so live output
+      is unchanged). `npm test` now 98 tests total (79 + 19 new). No new
+      dependencies — same Node built-in runner via tsx as Days 15–17.
+- [ ] Next test target: money formatting — `src/lib/formatMoney.ts`
+      (pure logic, every price a creator or brand sees on a rate card).
 
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.

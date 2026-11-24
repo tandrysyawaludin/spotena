@@ -48,7 +48,13 @@ export function ogLocaleFor(locale: SeoLocale | undefined): string {
 
 export function buildTitle(title: string, titleAsIs = false): string {
   if (titleAsIs || title === BRAND) return title;
-  return `${title} — ${BRAND}`;
+  // Idempotent: a title that already ends with the suffix keeps exactly one
+  // copy. The 2026-11-10 audit found 14 routes rendering "— Spotena" twice
+  // because the suffix was applied to titles that already contained it;
+  // the call sites were fixed then, this guard keeps it from coming back.
+  const suffix = ` — ${BRAND}`;
+  const base = title.endsWith(suffix) ? title.slice(0, -suffix.length) : title;
+  return `${base}${suffix}`;
 }
 
 export function buildMetadata(opts: PageSeoOptions): Metadata {
