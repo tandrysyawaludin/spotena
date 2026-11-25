@@ -17,6 +17,7 @@ export const RESERVED_USERNAMES = new Set([
   'how-much-to-charge',
   'rate-card-screenshot',
   'live-chat-moderation',
+  'harga-endorsement-instagram',
   'brand',
   'admin',
   'login',

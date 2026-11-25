@@ -38,6 +38,7 @@ export default function Footer() {
               <li><Link href="/how-much-to-charge" className="text-gray-700 hover:text-primary-700">{t('footer.howMuchToCharge')}</Link></li>
               <li><Link href="/rate-card-screenshot" className="text-gray-700 hover:text-primary-700">{t('footer.rateCardScreenshot')}</Link></li>
               <li><Link href="/live-chat-moderation" className="text-gray-700 hover:text-primary-700">{t('footer.liveChatModeration')}</Link></li>
+              <li><Link href="/harga-endorsement-instagram" className="text-gray-700 hover:text-primary-700">{t('footer.hargaEndorsementInstagram')}</Link></li>
             </ul>
           </div>
 
