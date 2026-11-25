@@ -261,8 +261,17 @@ protecting what ships, one pure-logic target at a time.
       current call site passes an already-suffixed title, so live output
       is unchanged). `npm test` now 98 tests total (79 + 19 new). No new
       dependencies — same Node built-in runner via tsx as Days 15–17.
-- [ ] Next test target: money formatting — `src/lib/formatMoney.ts`
+- [x] Next test target: money formatting — `src/lib/formatMoney.ts`
       (pure logic, every price a creator or brand sees on a rate card).
+      Done 2026-11-25 (Day 21): `formatMoney.test.ts` with 10 tests
+      (IDR template prices Rp2.5jt / Rp8jt, zero, large amounts, rounding
+      to whole units, USD/EUR/JPY spacing, negatives, invalid-currency
+      fallback "INVALID 100", XXX code, NaN quirk pinned as "RpNaN").
+      One correction while writing the tests: JPY formats with no space
+      after the symbol ("JP¥2.500.000") while IDR/XXX use a non-breaking
+      space — the spacing is per-currency, pinned explicitly per case.
+      `npm test` now 108 tests total (98 + 10 new). No new dependencies —
+      same Node built-in runner via tsx as Days 15–20.
 
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
