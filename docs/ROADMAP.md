@@ -273,6 +273,28 @@ protecting what ships, one pure-logic target at a time.
       `npm test` now 108 tests total (98 + 10 new). No new dependencies —
       same Node built-in runner via tsx as Days 15–20.
 
+## Phase 6 — Quality & trust, continued (added 2026-11-26)
+
+Phase 5 covered the next pure-logic targets. The remaining Phase 1–3 items
+are still blocked (live Google sign-up needs a real Google account; creator
+directory needs ≥5 real channels), so the daily work keeps protecting what
+ships, one pure-logic target at a time.
+
+- [x] Next test target: contract workflow phase machine —
+      `src/lib/contractWorkflow.ts` (`getContractPhase` / `getDeliveryPhase` /
+      `phaseNeedsAttention` / `brandSigned` / `influencerSigned`) + badge
+      mapping in `src/lib/contractBadges.ts` (pure logic, the trust core of
+      the rate-card flow: a wrong phase shows a creator "sign" when they
+      should wait, or asks a brand to pay before work is reviewed). Done
+      2026-11-26 (Day 22): `contractWorkflow.test.ts` with 33 tests (request
+      gate, review/signing/delivery transitions per role, attention matrix,
+      badge keys/classes, action labels, unified request badge); pins the
+      quirks — both-signed-but-not-executed reports the 'executed' phase,
+      voided wins over declined, missing review_status counts as
+      pending_review, `no_contract` falls through to the waiting-release
+      badge. `npm test` now 141 tests total (108 + 33 new). No new
+      dependencies — same Node built-in runner via tsx as Days 15–21.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
