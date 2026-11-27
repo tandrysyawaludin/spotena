@@ -295,6 +295,30 @@ ships, one pure-logic target at a time.
       badge. `npm test` now 141 tests total (108 + 33 new). No new
       dependencies — same Node built-in runner via tsx as Days 15–21.
 
+## Phase 7 — Quality & trust, continued (added 2026-11-27)
+
+Phase 6 covered the contract workflow. The remaining Phase 1–3 items are
+still blocked (live Google sign-up needs a real Google account; creator
+directory needs ≥5 real channels), so the daily work keeps protecting what
+ships, one pure-logic target at a time.
+
+- [x] Next test target: channel theme parsing — `src/lib/channel-theme.ts`
+      (`parseChannelTheme` / `mergeChannelTheme`) + the style/animation
+      constants (pure logic, every channel page's look: the serializer runs
+      `parseChannelTheme` on every channel render, and the theme-save API
+      runs it plus `mergeChannelTheme` — a wrong fallback breaks a creator's
+      page styling, and a bad merge silently clears their uploaded
+      background image). Done 2026-11-27 (Day 23): `channel-theme.test.ts`
+      with 23 tests (default theme, non-object/empty input, full-theme
+      passthrough, partial fill, empty-colour fallback, no hex validation,
+      the 4 retired-name aliases, literal style names, unknown style/animation
+      fallbacks, every exported style/animation valid, merge keeps/replaces
+      background, no mutation); pins the quirks — unknown card animation
+      falls back to 'fade-in' while unknown button animation falls back to
+      'none', and a new image URL without a public id clears the stored one.
+      `npm test` now 164 tests total (141 + 23 new). No new dependencies —
+      same Node built-in runner via tsx as Days 15–22.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
