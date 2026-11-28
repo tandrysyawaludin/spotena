@@ -319,6 +319,32 @@ ships, one pure-logic target at a time.
       `npm test` now 164 tests total (141 + 23 new). No new dependencies —
       same Node built-in runner via tsx as Days 15–22.
 
+## Phase 8 — Quality & trust, continued (added 2026-11-28)
+
+Phase 7 covered the channel theme. The remaining Phase 1–3 items are
+still blocked (live Google sign-up needs a real Google account; creator
+directory needs ≥5 real channels), so the daily work keeps protecting what
+ships, one pure-logic target at a time.
+
+- [x] Next test target: rate-card content rules —
+      `src/server/rate-cards/content.ts` (`rateCardContentSchema` /
+      `validForPublish` / `defaultRateCardContent`) + `RATE_CARD_STATUSES`
+      (pure logic, the publish gate: the schema gives the jsonb column its
+      shape and the gate decides whether a creator's card can go live — a
+      schema that silently drops a service name or zeroes a price blocks
+      publishing, a gate that lets a nameless or free service through
+      publishes a broken card). Done 2026-11-28 (Day 24):
+      `content.test.ts` with 13 tests (status list, empty-card defaults,
+      service/addon defaults, every documented field kept, looseObject
+      pass-through of unknown keys like the old Go JSON blob, terms/links/
+      notes preserved, non-array services and string price rejected, gate
+      accepts all-named-and-priced, rejects empty/missing services,
+      negative price, and any one bad service, template is publishable
+      as-is and fresh per call); pins the quirks — unknown keys survive
+      parsing by design, and a string price throws instead of coercing.
+      `npm test` now 177 tests total (164 + 13 new). No new dependencies —
+      same Node built-in runner via tsx as Days 15–23.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
