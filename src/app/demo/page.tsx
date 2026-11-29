@@ -12,6 +12,7 @@ export const metadata: Metadata = buildMetadata({
     'An example Spotena channel: a public creator page with a private rate card. See what brands see — and what stays hidden until the creator approves them.',
   canonicalPath: '/demo',
   ogType: 'profile',
+  image: `${SITE_URL}/demo/opengraph-image`,
 });
 
 export default function DemoPage() {
