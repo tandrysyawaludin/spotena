@@ -345,6 +345,30 @@ ships, one pure-logic target at a time.
       `npm test` now 177 tests total (164 + 13 new). No new dependencies —
       same Node built-in runner via tsx as Days 15–23.
 
+## Phase 9 — Quality & trust, continued (added 2026-11-29)
+
+Phase 8 covered the rate-card content rules. The remaining Phase 1–3 items
+are still blocked (live Google sign-up needs a real Google account; creator
+directory needs ≥5 real channels), so the daily work keeps protecting what
+ships, one pure-logic target at a time.
+
+- [x] Next test target: account roles — `src/lib/accountRole.ts`
+      (`parseAccountRole` / `defaultHomeForRole` / `userHasRole` /
+      `userRoles` / `getActiveRole` / `loginPath` / `homeForUser`) (pure
+      logic, the wedge's front door for brands vs creators: the role
+      decides which dashboard a user lands on and which role-gated UI they
+      see — a wrong default sends a brand to the creator profile, or a
+      creator into brand flows). Done 2026-11-29 (Day 25):
+      `accountRole.test.ts` with 26 tests (parse defaults + case-sensitive
+      exact-match quirk, brand/creator home routes, roles-array precedence
+      over account_type, unknown-role filtering, server-path active role,
+      stored-role honoured/ignored via a window localStorage stub,
+      loginPath params, homeForUser routing); pins the quirks — stored
+      role wins unconditionally when the roles list is empty, and
+      `parseAccountRole` treats 'BRAND'/'Brand'/'brand ' as influencer.
+      `npm test` now 203 tests total (177 + 26 new). No new dependencies —
+      same Node built-in runner via tsx as Days 15–24.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
