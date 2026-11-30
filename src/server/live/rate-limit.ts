@@ -4,6 +4,7 @@ import { and, asc, eq, gte } from 'drizzle-orm';
 
 import { db } from '@/db';
 import { liveMessages } from '@/db/schema';
+import { rateLimitWindowMs, wouldBeRateLimited } from '@/lib/rateLimit';
 import { RATE_CAPACITY, RATE_REFILL_PER_SECOND } from '@/server/live/moderation';
 
 /**
@@ -30,8 +31,11 @@ import { RATE_CAPACITY, RATE_REFILL_PER_SECOND } from '@/server/live/moderation'
  *
  * All three err toward letting a message through, which is the right direction
  * for a false positive here.
+ *
+ * The replay itself lives in @/lib/rateLimit (pure, unit-tested); this module
+ * only fetches the rows inside the window and passes them in.
  */
-const WINDOW_MS = (RATE_CAPACITY / RATE_REFILL_PER_SECOND) * 1000;
+const WINDOW_MS = rateLimitWindowMs(RATE_CAPACITY, RATE_REFILL_PER_SECOND);
 
 export async function isRateLimited(
   streamId: string,
@@ -52,24 +56,11 @@ export async function isRateLimited(
     )
     .orderBy(asc(liveMessages.createdAt));
 
-  if (rows.length === 0) return false;
-
-  let tokens = RATE_CAPACITY;
-  let last = windowStart.getTime();
-
-  for (const row of rows) {
-    const at = row.createdAt.getTime();
-    tokens = Math.min(RATE_CAPACITY, tokens + ((at - last) / 1000) * RATE_REFILL_PER_SECOND);
-    last = at;
-    // A row only exists because the bucket allowed it, so it always spends a
-    // token even if the replay has drifted below one.
-    tokens = Math.max(0, tokens - 1);
-  }
-
-  tokens = Math.min(
+  // The replay decides: no rows means a full bucket, so it returns false.
+  return wouldBeRateLimited(
+    rows.map((row) => row.createdAt.getTime()),
+    now.getTime(),
     RATE_CAPACITY,
-    tokens + ((now.getTime() - last) / 1000) * RATE_REFILL_PER_SECOND,
+    RATE_REFILL_PER_SECOND,
   );
-
-  return tokens < 1;
 }

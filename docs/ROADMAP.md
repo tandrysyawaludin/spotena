@@ -369,6 +369,34 @@ ships, one pure-logic target at a time.
       `npm test` now 203 tests total (177 + 26 new). No new dependencies —
       same Node built-in runner via tsx as Days 15–24.
 
+## Phase 10 — Quality & trust, continued (added 2026-11-30)
+
+Phase 9 covered the account roles. The remaining Phase 1–3 items are
+still blocked (live Google sign-up needs a real Google account; creator
+directory needs ≥5 real channels), so the daily work keeps protecting what
+ships, one pure-logic target at a time.
+
+- [x] Next test target: live-chat rate-limit token-bucket replay —
+      `src/lib/rateLimit.ts` (`rateLimitWindowMs` / `remainingTokens` /
+      `wouldBeRateLimited`), extracted from `src/server/live/rate-limit.ts`
+      (pure logic, the spam guard for live chat: the server only ever sees
+      the boolean, so the replay is where the allow/refuse decision lives —
+      a too-generous bucket lets a flood through, a too-strict one mutes a
+      normal chatter). Done 2026-11-30 (Day 26):
+      `rateLimit.test.ts` with 16 tests (window 7.5s for the production
+      5-token / 1-per-1.5s bucket, empty/single/four/five/six-message
+      bursts, 1.4s vs 1.6s refill either side of the one-token boundary,
+      spread-out sends leaving 14/3 tokens, unsorted input, stale rows
+      ignored, messages exactly at the window start, the future-dated
+      clock-skew quirk); pins the quirks — the exact 1.5s boundary is
+      float-sensitive (1.5 * (1/1.5) rounds to 0.9999999999999999) so the
+      tests sit at 1.4s/1.6s, and a future-dated row still spends its
+      token with the final refill running backwards. `isRateLimited` now
+      calls the extracted replay (behaviour unchanged — same inputs, same
+      decision, including the empty-rows case). `npm test` now 219 tests
+      total (203 + 16 new). No new dependencies — same Node built-in
+      runner via tsx as Days 15–25.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
