@@ -397,6 +397,31 @@ ships, one pure-logic target at a time.
       total (203 + 16 new). No new dependencies — same Node built-in
       runner via tsx as Days 15–25.
 
+## Phase 11 — Quality & trust, continued (added 2026-12-01)
+
+Phase 10 covered the live-chat rate-limit replay. The remaining Phase 1–3
+items are still blocked (live Google sign-up needs a real Google account;
+creator directory needs ≥5 real channels), so the daily work keeps
+protecting what ships, one pure-logic target at a time.
+
+- [x] Next test target: channel theme rendering —
+      `src/lib/channel-theme-render.ts` (`themeCssVars` / `themePageClass` /
+      `themePageStyle` / `themeButtonClass` / `themeCardClass`) + the
+      BUTTON_ANIMATIONS / CARD_ANIMATIONS lists (pure logic, every channel
+      page's classes: a wrong class name renders an unstyled button or card,
+      and a style/animation with no matching rule in channel-theme.css
+      silently does nothing). Done 2026-12-01 (Day 27):
+      `channel-theme-render.test.ts` with 24 tests (CSS vars passthrough,
+      page class/style incl. quoted url() only with an image, button/card
+      class for every style and non-none animation, default card carries
+      the fade-in class while the default button carries none, plus a
+      CSS-coverage guard that reads channel-theme.css and asserts a rule
+      exists for every style/animation the lists offer); pins the quirks
+      — `themePageStyle` always sets cover/center/no-repeat even with no
+      image, and an empty-string image URL counts as no image. `npm test`
+      now 243 tests total (219 + 24 new). No new dependencies — same Node
+      built-in runner via tsx as Days 15–26.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
