@@ -422,6 +422,27 @@ protecting what ships, one pure-logic target at a time.
       now 243 tests total (219 + 24 new). No new dependencies — same Node
       built-in runner via tsx as Days 15–26.
 
+## Phase 12 — Quality & trust, continued (added 2026-12-02)
+
+Phase 11 covered channel theme rendering. The remaining Phase 1–3 items
+are still blocked (live Google sign-up needs a real Google account;
+creator directory needs ≥5 real channels), so the daily work keeps
+protecting what ships, one pure-logic target at a time.
+
+- [x] Next test target: demo channel — `src/lib/demoChannel.ts`
+      (`DEMO_PROFILE` / `demoRateCardContent`) + consistency with the
+      one-click template (pure logic, the demo is the first thing a brand
+      sees: a demo card whose prices drift from the template, or a demo
+      persona that stops looking like a real channel, breaks the trust
+      story the homepage sells). Done 2026-12-02 (Day 28):
+      `demoChannel.test.ts` with 7 tests (demo username + profile/constant
+      sync, valid username shape, Jakarta bio + platform follower counts,
+      package-for-package match with the one-click template at
+      Rp2.5jt / Rp2.5jt / Rp8jt, publish gate + schema parse, intro/terms/
+      example-prices note, fresh object per call). `npm test` now 250
+      tests total (243 + 7 new). No new dependencies — same Node built-in
+      runner via tsx as Days 15–27.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
