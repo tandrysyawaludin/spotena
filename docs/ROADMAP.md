@@ -443,6 +443,38 @@ protecting what ships, one pure-logic target at a time.
       tests total (243 + 7 new). No new dependencies — same Node built-in
       runner via tsx as Days 15–27.
 
+## Phase 13 — Quality & trust, continued (added 2026-12-03)
+
+Phase 12 covered the demo channel. The remaining Phase 1–3 items are
+still blocked (live Google sign-up needs a real Google account; creator
+directory needs ≥5 real channels), so the daily work keeps protecting what
+ships, one pure-logic target at a time.
+
+- [x] Next test target: rate-card API data contract —
+      `src/lib/rateCardContent.ts` (`parseRateCardContent`) + the
+      request-body schemas in `src/server/rate-cards/schemas.ts`
+      (`rateCardBodySchema` / `createRateCardRequestSchema` /
+      `updateRateCardRequestSchema` / `approveRateCardRequestSchema`)
+      (pure logic, the publish path's data contract: the client parse is
+      what the editor and the snapshot display render from — a parse that
+      drops services shows a creator an empty card — and the server
+      schemas are what every rate-card and request endpoint accepts — a
+      schema that lets a bad body through breaks the publish gate, one
+      that rejects a good body blocks publishing). Done 2026-12-03
+      (Day 29): `rateCardContent.test.ts` with 11 tests (null/undefined/
+      scalar/array input → empty card, object passthrough, non-array
+      services → [], JSON-string parsing, invalid JSON, never throws) and
+      `schemas.test.ts` with 14 tests (empty body, full body, three
+      statuses only, validity_date string/null/missing, string price
+      rejected, empty content → services [], unknown content keys kept,
+      unknown top-level keys stripped, brief/id required, message
+      defaults ''); pins the quirks — a JSON string scalar or an array
+      input spreads its elements into indexed keys but services stays
+      [], and the 'null' string's throw inside normalizeContent is
+      swallowed by the string branch's try/catch so the render never
+      crashes. `npm test` now 275 tests total (250 + 25 new). No new
+      dependencies — same Node built-in runner via tsx as Days 15–28.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
