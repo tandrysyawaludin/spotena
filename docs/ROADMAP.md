@@ -475,6 +475,44 @@ ships, one pure-logic target at a time.
       crashes. `npm test` now 275 tests total (250 + 25 new). No new
       dependencies — same Node built-in runner via tsx as Days 15–28.
 
+## Phase 14 — Quality & trust, continued (added 2026-12-04)
+
+Phase 13 covered the rate-card API data contract. The remaining Phase 1–3
+items are still blocked (live Google sign-up needs a real Google account;
+creator directory needs ≥5 real channels), so the daily work keeps
+protecting what ships, one pure-logic target at a time.
+
+- [x] Next test target: API error layer — `src/server/http.ts`
+      (`ApiError` / the status factories / `handle` / `json` / `parseBody` /
+      `parseQuery` / `requestMeta`) + `src/server/rate-cards/ids.ts`
+      (`parseId`) (pure logic, every /api/v1 route's failure surface: the
+      factories decide the status a client sees, `handle` decides whether a
+      bad id is a 400 or a 500, and `parseId` is the guard that keeps a
+      malformed UUID out of Postgres — a factory with the wrong status or a
+      guard that lets a bad id through turns a client mistake into a
+      server error). Done 2026-12-04 (Day 30): `http.test.ts` with 26
+      tests (ApiError shape, all six factories' statuses/defaults/codes,
+      `handle` mapping ApiError/ZodError/no-issue ZodError/unknown error
+      to 200/400/500 with the detail kept server-side, `json` statuses,
+      `parseBody` empty/invalid/schema-failing bodies, `parseQuery`,
+      `requestMeta` forwarded/real-ip fallbacks) and `ids.test.ts` with
+      12 tests (lower/upper/mixed-case UUIDs pass through unchanged,
+      braces/short/long/missing-dash/non-hex rejected as 400s, custom
+      message honoured); pins the quirks — version/variant nibbles are
+      not enforced (any hex passes, matching Postgres), and the
+      rate-cards `parseId` preserves case while the contracts copy
+      lowercases. `npm test` now 313 tests total (275 + 38 new). No new
+      dependencies — same Node built-in runner via tsx as Days 15–29.
+      Excluded by design: `src/server/live/pg-errors.ts`
+      (`isUniqueViolation`) and `src/server/contracts/access.ts` (a second
+      `parseId` + `signerRoleFor`) — both import `server-only`, which is not
+      resolvable by the tsx test runner (the package is not installed in
+      node_modules; Next.js resolves it at build time), so they cannot be
+      imported by a test. Known divergence pinned by the tests: the
+      contracts `parseId` lowercases the id, the rate-cards one returns it
+      unchanged — Postgres uuid comparison is case-insensitive, so both
+      work, but the two copies should one day be one function.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
