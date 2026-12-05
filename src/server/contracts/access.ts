@@ -1,32 +1,18 @@
 import 'server-only';
 
 import type { SessionUser } from '@/server/auth/session';
-import { badRequest, forbidden, notFound } from '@/server/http';
+import { forbidden, notFound } from '@/server/http';
 import type { SignerRole } from '@/types';
+
+import { parseId } from '@/lib/parseId';
+import { signerRoleFor } from '@/lib/signerRole';
 
 import { findContractById, type ContractContext } from './repository';
 
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/**
- * Stands in for Go's `uuid.Parse` guard. Without it a malformed path segment
- * would reach Postgres and fail as a 500 instead of the 400 the Go handlers
- * returned.
- */
-export function parseId(raw: string, message = 'invalid id'): string {
-  if (!UUID_PATTERN.test(raw)) throw badRequest(message);
-  return raw.toLowerCase();
-}
-
-/** Which side of the agreement a user is on, or null if neither. */
-export function signerRoleFor(
-  context: Pick<ContractContext, 'brandId' | 'influencerId'>,
-  userId: string,
-): SignerRole | null {
-  if (context.brandId === userId) return 'brand';
-  if (context.influencerId === userId) return 'influencer';
-  return null;
-}
+// Re-exported so existing importers (the contract route, which takes both
+// from here) keep working; the implementations live in src/lib, where the
+// tsx test runner can reach them without `server-only` in the way.
+export { parseId, signerRoleFor };
 
 /** Port of ContractHandler.loadAuthorizedContract. */
 export async function loadAuthorizedContract(

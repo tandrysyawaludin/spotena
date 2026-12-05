@@ -513,6 +513,37 @@ protecting what ships, one pure-logic target at a time.
       unchanged — Postgres uuid comparison is case-insensitive, so both
       work, but the two copies should one day be one function.
 
+## Phase 15 — Quality & trust, continued (added 2026-12-05)
+
+Phase 14 covered the API error layer and left two explicit loose ends:
+the two `parseId` copies should become one function, and the two
+`server-only` modules it excluded (`isUniqueViolation`,
+`signerRoleFor`) were untested. This phase closes both.
+
+- [x] Next test target: unify the two `parseId` implementations into one
+      canonical function in `src/lib/parseId.ts` (lowercase, the contracts
+      behaviour — Postgres compares uuids case-insensitively, so the
+      rate-cards callers are unaffected) with the rate-cards and contracts
+      modules re-exporting it, and cover the two excluded pure helpers by
+      extraction: `signerRoleFor` → `src/lib/signerRole.ts`,
+      `isUniqueViolation` → `src/lib/pgErrors.ts` (pure logic, the trust
+      core of contract access and the live-chat uniqueness races: a wrong
+      signer role lets the wrong side sign, a missed unique violation
+      turns a lost race into a 500). The old pinned divergence is
+      resolved, not re-pinned — the rate-cards tests move to the shared
+      module with lowercase expectations. Done 2026-12-05 (Day 31):
+      `parseId.test.ts` with 13 tests (lowercase canonical form, all
+      rejection cases, custom message, ApiError 400), `signerRole.test.ts`
+      with 6 tests (brand/influencer/neither/empty, brand-wins tie,
+      no substring or case-insensitive match), `pgErrors.test.ts` with
+      12 tests (direct + 1- and 2-level cause-chain matches, constraint
+      match/mismatch, non-23505, primitive-cause stop, null/primitive
+      inputs); pins the quirks — a bare 23505 with a constraint filter
+      and no name does NOT match, and the brand check runs first on a
+      same-id tie. `npm test` now 332 tests total (313 + 31 new − 12
+      moved from the deleted rate-cards `ids.test.ts`). No new
+      dependencies — same Node built-in runner via tsx as Days 15–30.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
