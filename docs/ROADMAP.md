@@ -544,6 +544,30 @@ the two `parseId` copies should become one function, and the two
       moved from the deleted rate-cards `ids.test.ts`). No new
       dependencies — same Node built-in runner via tsx as Days 15–30.
 
+## Phase 16 — Quality & trust, continued (added 2026-12-06)
+
+Phase 15 closed the parseId loose ends. The remaining Phase 1–3 items are
+still blocked (live Google sign-up needs a real Google account; creator
+directory needs ≥5 real channels), so the daily work keeps protecting what
+ships, one pure-logic target at a time.
+
+- [x] Next test target: row → wire mappers — `src/server/serialize.ts`
+      (every /api/v1 response passes through one of these; they are the
+      privacy boundary — the public-user projection must not carry
+      email/admin/status, the delivery mapper must not carry the
+      un-watermarked master URL, the non-admin verification view must not
+      carry reviewer notes, and a signature must not carry ip/user-agent).
+      Done 2026-12-06 (Day 32): `serialize.test.ts` with 18 tests (user /
+      public-user projections, brand profile + completion thresholds at
+      2/3/7 filled fields + summary defaults, verification admin vs
+      non-admin views, rate card DATE passthrough, request/contract
+      null→undefined, delivery master-URL omission, blocked-word /
+      stream / allow-policy / email-notification mapping); pins the
+      quirks — empty strings become `undefined` for optional fields while
+      nullable timestamps become `null`, and null jsonb arrays default
+      to `[]`. `npm test` now 350 tests total (332 + 18 new). No new
+      dependencies — same Node built-in runner via tsx as Days 15–31.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
