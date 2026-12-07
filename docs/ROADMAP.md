@@ -568,6 +568,32 @@ ships, one pure-logic target at a time.
       to `[]`. `npm test` now 350 tests total (332 + 18 new). No new
       dependencies — same Node built-in runner via tsx as Days 15–31.
 
+## Phase 17 — Quality & trust, continued (added 2026-12-07)
+
+Phase 16 covered the row → wire mappers. The remaining Phase 1–3 items
+are still blocked (live Google sign-up needs a real Google account;
+creator directory needs ≥5 real channels), so the daily work keeps
+protecting what ships, one pure-logic target at a time.
+
+- [x] Next test target: contract document hash encoding — the Go
+      `encoding/json` encoder (`goMarshal` / `goCompact` / `goTime` /
+      `RawJson`), extracted from `src/server/contracts/go-json.ts` to
+      `src/lib/goJson.ts` with the server module re-exporting it (pure
+      logic, the trust core of contract verification: its output is
+      SHA-256'd into `contracts.document_hash`, so one different escape
+      or reordered key changes every digest and breaks verification of
+      already-issued contracts). Done 2026-12-07 (Day 33):
+      `goJson.test.ts` with 24 tests (scalars, Go number forms +
+      non-finite throw, HTML/U+2028/U+2029 escaping, control-character
+      forms, unpaired-surrogate replacement, key-order preservation,
+      undefined-member dropping as the omitempty stand-in, RFC3339Nano
+      fraction trimming, RawMessage compaction preserving `1.0` and
+      in-string whitespace, and the exact bytes of a
+      contract-document-shaped payload); pins the quirks — DEL passes
+      through unescaped, and `-0` marshals as `0`. `npm test` now 374
+      tests total (350 + 24 new). No new dependencies — same Node
+      built-in runner via tsx as Days 15–32.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
