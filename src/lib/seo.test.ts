@@ -10,6 +10,7 @@ import {
   buildMetadata,
   buildTitle,
   ogLocaleFor,
+  profilePageLD,
 } from './seo';
 
 /**
@@ -190,6 +191,48 @@ describe('buildMetadata', () => {
   it('maps the locale to the Open Graph locale', () => {
     const meta = buildMetadata({ title: 'Page', locale: 'id' });
     assert.equal((meta.openGraph as { locale?: string }).locale, 'id_ID');
+  });
+});
+
+describe('profilePageLD', () => {
+  it('links the ProfilePage and Person with stable fragment IDs', () => {
+    const ld = profilePageLD({
+      username: 'aisha_creates',
+      url: `${SITE_URL}/aisha_creates`,
+      description: '  Jakarta lifestyle creator  ',
+      image: 'https://example.com/avatar.png',
+      dateCreated: '2026-12-08T00:00:00.000Z',
+    }) as {
+      '@id'?: string;
+      url?: string;
+      dateCreated?: string;
+      mainEntity?: Record<string, unknown>;
+    };
+    assert.equal(ld['@id'], `${SITE_URL}/aisha_creates#profile`);
+    assert.equal(ld.url, `${SITE_URL}/aisha_creates`);
+    assert.equal(ld.dateCreated, '2026-12-08T00:00:00.000Z');
+    assert.deepEqual(ld.mainEntity, {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/aisha_creates#person`,
+      name: '@aisha_creates',
+      alternateName: 'aisha_creates',
+      identifier: 'aisha_creates',
+      url: `${SITE_URL}/aisha_creates`,
+      mainEntityOfPage: { '@id': `${SITE_URL}/aisha_creates#profile` },
+      description: 'Jakarta lifestyle creator',
+      image: 'https://example.com/avatar.png',
+    });
+  });
+
+  it('omits empty optional fields instead of emitting blanks', () => {
+    const ld = profilePageLD({
+      username: 'aisha_creates',
+      url: `${SITE_URL}/aisha_creates`,
+      description: '   ',
+    }) as { dateCreated?: string; mainEntity?: Record<string, unknown> };
+    assert.equal('dateCreated' in ld, false);
+    assert.equal('description' in (ld.mainEntity ?? {}), false);
+    assert.equal('image' in (ld.mainEntity ?? {}), false);
   });
 });
 

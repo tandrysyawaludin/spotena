@@ -113,6 +113,45 @@ export function buildMetadata(opts: PageSeoOptions): Metadata {
  * `{ name, path }` items; we resolve to absolute URLs and emit the
  * proper schema.org wrapper.
  */
+export interface ProfilePageOptions {
+  username: string;
+  /** Absolute canonical channel URL, using the stored username. */
+  url: string;
+  description?: string;
+  image?: string;
+  dateCreated?: string;
+}
+
+/**
+ * ProfilePage JSON-LD for a creator channel. The page and Person get stable
+ * fragment IDs so search engines can tell the profile document from the
+ * creator it describes; optional fields are omitted rather than emptied.
+ */
+export function profilePageLD(opts: ProfilePageOptions): object {
+  const description = opts.description?.trim();
+  const mainEntity: Record<string, unknown> = {
+    '@type': 'Person',
+    '@id': `${opts.url}#person`,
+    name: `@${opts.username}`,
+    alternateName: opts.username,
+    identifier: opts.username,
+    url: opts.url,
+    mainEntityOfPage: { '@id': `${opts.url}#profile` },
+  };
+  if (description) mainEntity.description = description;
+  if (opts.image) mainEntity.image = opts.image;
+
+  const profilePage: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${opts.url}#profile`,
+    url: opts.url,
+    mainEntity,
+  };
+  if (opts.dateCreated) profilePage.dateCreated = opts.dateCreated;
+  return profilePage;
+}
+
 export function breadcrumbListLD(
   items: Array<{ name: string; path: string }>,
 ): object {

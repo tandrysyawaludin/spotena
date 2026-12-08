@@ -6,6 +6,7 @@ import { and, eq, sql } from 'drizzle-orm';
 import { db } from '@/db';
 import { liveStreams, users } from '@/db/schema';
 import { env } from '@/lib/env';
+import { profilePageLD } from '@/lib/seo';
 import { findLiveStreamByUsername } from '@/server/live/streams';
 import { toPublicUser } from '@/server/serialize';
 import type { PublicUser, Stream } from '@/types';
@@ -37,7 +38,7 @@ export interface ChannelOg {
 }
 
 export async function buildChannelMetadata(username: string): Promise<ChannelOg> {
-  const canonical = `${env.canonicalUrl}/${username}`;
+  const requestedCanonical = `${env.canonicalUrl}/${username}`;
 
   const [user] = await db
     .select()
@@ -47,8 +48,11 @@ export async function buildChannelMetadata(username: string): Promise<ChannelOg>
 
   // Unknown usernames must not be indexed. A soft 200 with the brand card
   // would create an infinite set of duplicate pages.
-  if (!user) return fallback(canonical);
+  if (!user) return fallback(requestedCanonical);
 
+  // Canonicalize to the stored username: /Aisha_Creates and
+  // /aisha_creates are the same channel and must not split indexing.
+  const canonical = `${env.canonicalUrl}/${user.username}`;
   const profile = toPublicUser(user);
 
   const [stream] = await db
@@ -111,7 +115,13 @@ export async function buildChannelMetadata(username: string): Promise<ChannelOg>
       openGraph: { type: 'profile', url: canonical, title, description, images: [image] },
       twitter: { card: 'summary_large_image', title, description, images: [image] },
     },
-    jsonLd: profilePageJsonLd(user.username, user.bio, image, canonical),
+    jsonLd: profilePageLD({
+      username: user.username,
+      url: canonical,
+      description: user.bio,
+      image: user.avatarUrl || image,
+      dateCreated: user.createdAt.toISOString(),
+    }) as Record<string, unknown>,
     profile,
     stream: null,
   };
@@ -172,22 +182,4 @@ function broadcastEventJsonLd(
       location: { '@type': 'VirtualLocation', url: canonical },
     },
   };
-}
-
-function profilePageJsonLd(
-  username: string,
-  bio: string,
-  image: string,
-  canonical: string,
-): Record<string, unknown> {
-  const mainEntity: Record<string, unknown> = {
-    '@type': 'Person',
-    name: `@${username}`,
-    alternateName: username,
-    url: canonical,
-  };
-  if (bio.trim()) mainEntity.description = bio.trim();
-  if (image && image !== DEFAULT_OG_IMAGE) mainEntity.image = image;
-
-  return { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity };
 }
