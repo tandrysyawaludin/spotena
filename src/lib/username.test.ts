@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 
 import {
   USERNAME_REGEX,
+  canonicalizeUsernameCandidate,
   isValidUsernameCandidate,
   sanitizeUsernameCandidate,
+  usernameCandidateError,
 } from './username';
 
 /**
@@ -68,6 +70,30 @@ describe('isValidUsernameCandidate', () => {
     for (const raw of ['Aisha Rahma', 'tandry_syawaludin', 'ab', '!!!']) {
       const sanitized = sanitizeUsernameCandidate(raw);
       assert.equal(isValidUsernameCandidate(sanitized), sanitized.length >= 3);
+    }
+  });
+});
+
+describe('canonicalizeUsernameCandidate / usernameCandidateError', () => {
+  it('canonicalizes the way the server stores usernames', () => {
+    assert.equal(canonicalizeUsernameCandidate('  Aisha_Creates '), 'aisha_creates');
+    assert.equal(canonicalizeUsernameCandidate(''), '');
+  });
+
+  it('accepts an ordinary claimable name', () => {
+    assert.equal(usernameCandidateError('aisha_creates'), null);
+    assert.equal(usernameCandidateError('user-1'), null);
+  });
+
+  it('rejects reserved app routes before signup starts', () => {
+    for (const reserved of ['demo', 'live', 'register', 'rate-calculator']) {
+      assert.equal(usernameCandidateError(reserved), 'reserved');
+    }
+  });
+
+  it('rejects invalid shapes instead of silently allocating another name', () => {
+    for (const invalid of ['', 'ab', 'a'.repeat(33), 'Aisha', 'creator.one']) {
+      assert.equal(usernameCandidateError(invalid), 'invalid');
     }
   });
 });

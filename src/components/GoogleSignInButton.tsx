@@ -17,6 +17,10 @@ type Props = {
   role?: AccountRole;
   /** Path to land on once the session is established. */
   next?: string;
+  /** Creator username claimed before OAuth; carried through the callback. */
+  username?: string;
+  /** Return false to stop OAuth before it starts (e.g. invalid username). */
+  onBeforeSignIn?: () => boolean;
   className?: string;
   disabled?: boolean;
   /** Fired when the user starts the OAuth flow (register page passes this
@@ -27,6 +31,8 @@ type Props = {
 export default function GoogleSignInButton({
   role = 'influencer',
   next,
+  username,
+  onBeforeSignIn,
   className = '',
   disabled,
   onSignInStart,
@@ -36,12 +42,14 @@ export default function GoogleSignInButton({
   const [error, setError] = useState('');
 
   const signIn = async () => {
+    if (onBeforeSignIn && !onBeforeSignIn()) return;
     setBusy(true);
     setError('');
     onSignInStart?.();
 
     const params = new URLSearchParams({ role });
     if (next) params.set('next', next);
+    if (username) params.set('username', username);
 
     const { error: oauthError } = await getSupabaseBrowserClient().auth.signInWithOAuth({
       provider: 'google',

@@ -1,7 +1,11 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { RESERVED_REDIRECTS, RESERVED_USERNAMES } from './reservedPaths';
+import {
+  RESERVED_REDIRECTS,
+  RESERVED_USERNAMES,
+  isReservedUsername as isClientReservedUsername,
+} from './reservedPaths';
 import {
   RESERVED_REDIRECTS as SERVER_RESERVED_REDIRECTS,
   RESERVED_USERNAMES as SERVER_RESERVED_USERNAMES,
@@ -87,5 +91,11 @@ describe('isReservedUsername', () => {
     assert.equal(isReservedUsername('aisha_creates'), false);
     assert.equal(isReservedUsername('tandry_syawaludin'), false);
     assert.equal(isReservedUsername(''), false);
+  });
+
+  it('client helper agrees with the server helper', () => {
+    for (const name of ['demo', ' Admin ', 'aisha_creates', '']) {
+      assert.equal(isClientReservedUsername(name), isReservedUsername(name));
+    }
   });
 });

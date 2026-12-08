@@ -24,6 +24,8 @@ export const GET = handle(async (request: Request) => {
   const code = url.searchParams.get('code');
   const role: AccountType = url.searchParams.get('role') === 'brand' ? 'brand' : 'influencer';
   const next = safeNext(url.searchParams.get('next'));
+  const requestedUsername =
+    role === 'influencer' ? (url.searchParams.get('username') ?? undefined) : undefined;
 
   if (!code) return redirectTo(url, '/login', 'missing_code');
 
@@ -41,7 +43,7 @@ export const GET = handle(async (request: Request) => {
       .where(eq(users.id, data.user.id))
       .limit(1);
 
-    const profile = await ensureProfile(data.user, role);
+    const profile = await ensureProfile(data.user, role, requestedUsername);
     if (!existing) notifyNewUser(profile);
 
     // New accounts only: the client-side SignupCompletedTracker consumes

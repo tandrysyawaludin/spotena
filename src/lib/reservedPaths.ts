@@ -30,6 +30,11 @@ export const RESERVED_USERNAMES = new Set([
   'for-influencers',
 ]);
 
+/** Client-side mirror of the server reserved-name check. */
+export function isReservedUsername(username: string): boolean {
+  return RESERVED_USERNAMES.has(username.trim().toLowerCase());
+}
+
 export const RESERVED_REDIRECTS: Record<string, string> = {
   'rate-cards': '/rate-cards',
   'rate-card-requests': '/rate-card-requests',

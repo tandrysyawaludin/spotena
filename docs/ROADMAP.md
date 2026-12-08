@@ -594,6 +594,33 @@ protecting what ships, one pure-logic target at a time.
       tests total (350 + 24 new). No new dependencies — same Node
       built-in runner via tsx as Days 15–32.
 
+## Phase 18 — Activation front door (added 2026-12-08)
+
+The remaining Phase 1–2 items are still blocked (live Google sign-up needs
+a real Google account; creator directory needs ≥5 real channels), so the
+daily work returns to the wedge's front door: a creator who claims a name
+must not lose it — or discover it was never claimable — during signup.
+
+- [x] Claimed-name integrity: reject reserved/invalid usernames before
+      signup and preserve the claimed name through Google OAuth. Done
+      2026-12-08 (Day 34): the homepage claim box previously accepted
+      reserved routes (`demo`, `live`, `register`, …) and registration only
+      failed after the auth account existed; a manually typed invalid
+      username silently fell back to an allocated name; and choosing Google
+      on /register dropped the claimed username entirely, so provisioning
+      derived a different one. Now `usernameCandidateError` (shape +
+      reserved check, client mirror of the server list) gates the claim box
+      and both email + Google registration before any auth call, with
+      EN/ID/JA copy; the Google button carries the validated username
+      through the OAuth callback into `ensureProfile`, which claims it for
+      new creators and falls back to allocation only if it was taken while
+      the user was away at Google (email signup keeps its explicit
+      conflict). Existing accounts are untouched. 5 new tests; `npm test`
+      now 379 total (374 + 5 new). Typecheck + lint (0 errors, 17 warnings,
+      baseline unchanged) + build pass. Live Google sign-up itself remains
+      the blocked Phase 1 QA item — this change is verified by tests,
+      typecheck, build, and CI, not by a real Google account.
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching

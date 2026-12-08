@@ -7,7 +7,7 @@ import { db } from '@/db';
 import { brandProfiles, userRoles, users, type UserRow } from '@/db/schema';
 import type { AccountType } from '@/types';
 
-import { allocateUsername, claimUsername } from './username';
+import { allocateUsername, claimUsername, UsernameTakenError } from './username';
 
 /**
  * Bridges Supabase Auth identities to the application's own user row.
@@ -22,6 +22,7 @@ import { allocateUsername, claimUsername } from './username';
 export async function ensureProfile(
   authUser: AuthUser,
   requestedRole: AccountType = 'influencer',
+  requestedUsernameOverride?: string,
 ): Promise<UserRow> {
   const email = authUser.email;
   if (!email) throw new Error('auth user has no email address');
@@ -53,11 +54,27 @@ export async function ensureProfile(
     return updated;
   }
 
-  const requestedUsername = typeof metadata.username === 'string' ? metadata.username : '';
-  const username = requestedUsername.trim()
-    ? ((await claimUsername(requestedUsername)) ??
-      (await allocateUsername(email, displayName, requestedRole)))
-    : await allocateUsername(email, displayName, requestedRole);
+  const metadataUsername = typeof metadata.username === 'string' ? metadata.username : '';
+  const overrideUsername = requestedUsernameOverride?.trim() ? requestedUsernameOverride : '';
+  const requestedUsername = overrideUsername || metadataUsername;
+  let username: string;
+  if (requestedUsername.trim()) {
+    let claimed: string | null;
+    try {
+      claimed = await claimUsername(requestedUsername);
+    } catch (error) {
+      // A name claimed before Google OAuth can be taken while the user is
+      // away at Google. Activation wins over failing provisioning outright:
+      // allocate a usable name (editable later in profile settings). Email
+      // signup keeps the explicit conflict so the form can surface it.
+      if (!overrideUsername || !(error instanceof UsernameTakenError)) throw error;
+      claimed = null;
+    }
+    username =
+      claimed ?? (await allocateUsername(email, displayName, requestedRole));
+  } else {
+    username = await allocateUsername(email, displayName, requestedRole);
+  }
 
   const [created] = await db
     .insert(users)

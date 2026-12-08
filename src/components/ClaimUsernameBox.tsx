@@ -5,21 +5,23 @@ import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 
-import { isValidUsernameCandidate, sanitizeUsernameCandidate } from '@/lib/username';
+import { sanitizeUsernameCandidate, usernameCandidateError } from '@/lib/username';
 
 /**
  * Homepage hero claim box (Phase 1 wedge): type a name, see the live
  * `spotena.com/[name]` preview in the input itself, and land on
  * /register with the name pre-filled. Availability is checked server-side
- * when the account is created — this box only enforces the username shape.
+ * when the account is created — this box enforces the username shape and
+ * rejects reserved app routes before signup starts.
  */
 export default function ClaimUsernameBox() {
   const { t } = useTranslation();
   const router = useRouter();
   const [name, setName] = useState('');
   const sanitized = sanitizeUsernameCandidate(name);
-  const isValid = isValidUsernameCandidate(sanitized);
-  const showTooShort = name.length > 0 && !isValid;
+  const candidateError = usernameCandidateError(sanitized);
+  const isValid = candidateError === null;
+  const showError = name.length > 0 && !isValid;
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,7 +43,7 @@ export default function ClaimUsernameBox() {
             onChange={(e) => setName(e.target.value)}
             placeholder={t('home.claimPlaceholder')}
             aria-label={t('home.claimLabel')}
-            aria-invalid={showTooShort}
+            aria-invalid={showError}
             maxLength={32}
             autoCapitalize="none"
             autoCorrect="off"
@@ -63,7 +65,9 @@ export default function ClaimUsernameBox() {
         </button>
       </form>
       <p className="mt-3 text-sm text-primary-100">
-        {showTooShort ? t('home.claimTooShort') : t('home.claimHint')}
+        {showError
+          ? t(candidateError === 'reserved' ? 'home.claimReserved' : 'home.claimTooShort')
+          : t('home.claimHint')}
       </p>
     </div>
   );

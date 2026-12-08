@@ -9,7 +9,11 @@ import api, { ApiError } from '@/api/client';
 import { useAuth } from '@/components/auth-provider';
 import GoogleSignInButton, { isGoogleSignInConfigured } from '@/components/GoogleSignInButton';
 import { trackFunnelEvent } from '@/lib/analytics';
-import { sanitizeUsernameCandidate } from '@/lib/username';
+import {
+  canonicalizeUsernameCandidate,
+  sanitizeUsernameCandidate,
+  usernameCandidateError,
+} from '@/lib/username';
 import RoleToggle from '@/components/RoleToggle';
 import {
   defaultHomeForRole,
@@ -46,6 +50,23 @@ export default function RegisterForm() {
     full_name: '', email: '', password: '', company_name: '', company_type: '',
     industry: '', phone: '', website: '', description: '', company_size: '',
   });
+  const usernameCandidate = canonicalizeUsernameCandidate(influencerForm.username);
+  const usernameError =
+    role === 'influencer' && usernameCandidate
+      ? usernameCandidateError(usernameCandidate)
+      : null;
+
+  const validateUsernameForSignup = () => {
+    if (!usernameError) return true;
+    setError(
+      t(
+        usernameError === 'reserved'
+          ? 'register.usernameReserved'
+          : 'register.usernameInvalid',
+      ),
+    );
+    return false;
+  };
 
   const setRole = (nextRole: AccountRole) => {
     const nextParams = new URLSearchParams(params.toString());
@@ -98,13 +119,14 @@ export default function RegisterForm() {
 
   const submitInfluencer = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validateUsernameForSignup()) return;
     setLoading(true);
     setError('');
     setEmailSent(false);
     try {
       await signUp(influencerForm.email, influencerForm.password, {
         full_name: influencerForm.full_name,
-        username: influencerForm.username,
+        username: usernameCandidate,
       });
     } catch (err: unknown) {
       const msg = err instanceof ApiError ? err.response.data.error : undefined;
@@ -151,6 +173,12 @@ export default function RegisterForm() {
           <GoogleSignInButton
             role={role}
             next={next}
+            username={
+              role === 'influencer' && usernameCandidate && !usernameError
+                ? usernameCandidate
+                : undefined
+            }
+            onBeforeSignIn={validateUsernameForSignup}
             onSignInStart={() => trackFunnelEvent('signup_started', { role, method: 'google' })}
           />
         </div>
@@ -194,7 +222,7 @@ export default function RegisterForm() {
                 <input type="text" placeholder={t('register.fullName')} value={influencerForm.full_name} onChange={(e) => setInfluencerForm((f) => ({ ...f, full_name: e.target.value }))} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
                 <input type="email" required placeholder={t('register.email')} value={influencerForm.email} onChange={(e) => setInfluencerForm((f) => ({ ...f, email: e.target.value }))} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
                 <input type="password" required minLength={8} placeholder={t('register.password')} value={influencerForm.password} onChange={(e) => setInfluencerForm((f) => ({ ...f, password: e.target.value }))} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
-                <input type="text" placeholder={t('register.usernameOptional')} value={influencerForm.username} onChange={(e) => setInfluencerForm((f) => ({ ...f, username: e.target.value }))} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
+                <input type="text" placeholder={t('register.usernameOptional')} value={influencerForm.username} onChange={(e) => setInfluencerForm((f) => ({ ...f, username: e.target.value }))} aria-invalid={Boolean(usernameError)} autoCapitalize="none" autoCorrect="off" spellCheck={false} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
                 <button type="submit" disabled={loading} className="w-full py-2.5 rounded-lg bg-primary-600 text-white font-semibold disabled:opacity-60">
                   {loading ? t('register.creating') : t('register.createInfluencer')}
                 </button>
