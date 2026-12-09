@@ -6,6 +6,7 @@ import {
   canonicalizeUsernameCandidate,
   isValidUsernameCandidate,
   sanitizeUsernameCandidate,
+  parseUsernameAvailability,
   usernameCandidateError,
 } from './username';
 
@@ -106,5 +107,32 @@ describe('USERNAME_REGEX', () => {
     assert.equal(USERNAME_REGEX.source, '^[a-z0-9_-]+$');
     assert.equal(USERNAME_REGEX.test('aisha_creates'), true);
     assert.equal(USERNAME_REGEX.test('Aisha'), false);
+  });
+});
+
+describe('parseUsernameAvailability', () => {
+  it('accepts an available/taken answer for the asked candidate', () => {
+    assert.equal(
+      parseUsernameAvailability({ username: 'aisha_creates', available: true }, 'aisha_creates'),
+      'available',
+    );
+    assert.equal(
+      parseUsernameAvailability({ username: 'aisha_creates', available: false }, 'aisha_creates'),
+      'taken',
+    );
+  });
+
+  it('ignores a stale answer for a name already edited away from', () => {
+    assert.equal(
+      parseUsernameAvailability({ username: 'old_name', available: false }, 'new_name'),
+      null,
+    );
+  });
+
+  it('treats malformed and error payloads as unknown, never as taken', () => {
+    for (const payload of [null, undefined, 'taken', 42, {}, { error: 'boom' },
+      { username: 'aisha_creates' }, { username: 'aisha_creates', available: 'yes' }]) {
+      assert.equal(parseUsernameAvailability(payload, 'aisha_creates'), null);
+    }
   });
 });

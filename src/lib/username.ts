@@ -5,7 +5,8 @@ import { isReservedUsername } from './reservedPaths';
  * src/server/auth/username.ts). The regex is duplicated here on purpose:
  * importing the server module would drag drizzle + the DB client into the
  * browser bundle. Keep both in sync: lowercase, 3–32 chars, [a-z0-9_-] only.
- * Availability itself is only decided server-side at provision time.
+ * Availability is checked live via /api/v1/username-availability, but the
+ * server still makes the final call at provision time.
  */
 export const USERNAME_REGEX = /^[a-z0-9_-]+$/;
 
@@ -38,4 +39,26 @@ export function usernameCandidateError(
   if (!isValidUsernameCandidate(candidate)) return 'invalid';
   if (isReservedUsername(candidate)) return 'reserved';
   return null;
+}
+
+export type UsernameAvailability = 'available' | 'taken';
+
+/**
+ * Reads an availability-endpoint payload for the exact candidate that was
+ * asked about. Anything else — a stale response for a name the creator has
+ * already edited away from, a malformed body, an error shape — returns null
+ * ("unknown"), so the claim box never blocks signup on a check it cannot
+ * trust; provision remains the final arbiter.
+ */
+export function parseUsernameAvailability(
+  payload: unknown,
+  candidate: string,
+): UsernameAvailability | null {
+  if (!payload || typeof payload !== 'object') return null;
+  const { username, available } = payload as {
+    username?: unknown;
+    available?: unknown;
+  };
+  if (username !== candidate || typeof available !== 'boolean') return null;
+  return available ? 'available' : 'taken';
 }

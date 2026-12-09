@@ -621,6 +621,25 @@ must not lose it — or discover it was never claimable — during signup.
       the blocked Phase 1 QA item — this change is verified by tests,
       typecheck, build, and CI, not by a real Google account.
 
+## Phase 19 — Activation front door, continued (added 2026-12-09)
+
+Phase 18 stopped reserved/invalid names before signup, but a *taken* name
+still only failed at provision — after the auth account existed. That was
+the last claim-box failure a creator could not see coming.
+
+- [x] Live username availability in the claim box: debounced check against
+      a new `GET /api/v1/username-availability` (invalid/reserved/taken/
+      available, reusing the server shape, reserved list, and
+      `usernameTaken` query; usernames are public sitemap pages, so nothing
+      private is revealed). Done 2026-12-09 (Day 35): the box shows
+      checking / free / taken in EN/ID/JA, disables submit while checking
+      or when taken, and treats an untrusted answer (network error,
+      malformed or stale payload via the tested
+      `parseUsernameAvailability`) as unknown — signup proceeds and
+      provision remains the final arbiter, so a name claimed between check
+      and signup still fails there as before. 3 new tests; `npm test` now
+      384 total (381 + 3 new).
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
