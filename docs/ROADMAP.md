@@ -640,6 +640,24 @@ the last claim-box failure a creator could not see coming.
       and signup still fails there as before. 3 new tests; `npm test` now
       384 total (381 + 3 new).
 
+
+## Phase 20 — Activation front door, continued (added 2026-12-10)
+
+Phase 19 checked availability in the homepage claim box, but a name typed
+or edited on /register itself — or taken between the claim-box check and
+signup — still only failed at provision, after the auth account existed.
+
+- [x] Live username availability on /register: the debounced check is
+      extracted into a shared `useUsernameAvailability` hook used by both
+      the claim box and the register form. Done 2026-12-10 (Day 36): the
+      register username field shows checking / free / taken (plus the
+      existing invalid/reserved copy inline) in EN/ID/JA, email submit is
+      disabled while checking or when taken, and Google sign-up is gated
+      the same way via `validateUsernameForSignup`. Empty stays optional
+      (auto-allocation unchanged) and an untrusted answer ('unknown')
+      never blocks — provision remains the final arbiter. `npm test`
+      stays 384 total (the payload parsing was already covered Day 35).
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching

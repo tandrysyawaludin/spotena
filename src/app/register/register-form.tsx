@@ -15,6 +15,7 @@ import {
   usernameCandidateError,
 } from '@/lib/username';
 import RoleToggle from '@/components/RoleToggle';
+import { useUsernameAvailability } from '@/components/useUsernameAvailability';
 import {
   defaultHomeForRole,
   parseAccountRole,
@@ -55,17 +56,39 @@ export default function RegisterForm() {
     role === 'influencer' && usernameCandidate
       ? usernameCandidateError(usernameCandidate)
       : null;
+  // Same live check as the homepage claim box: a name typed or edited here
+  // (or taken since the claim box checked it) is caught before signup, not
+  // at provision after the auth account exists. Empty stays optional, and
+  // an untrusted answer ('unknown') never blocks — provision decides.
+  const usernameAvailability = useUsernameAvailability(
+    usernameCandidate,
+    role === 'influencer' && Boolean(usernameCandidate) && !usernameError,
+  );
+  const usernameChecking =
+    role === 'influencer' &&
+    Boolean(usernameCandidate) &&
+    !usernameError &&
+    usernameAvailability === null;
+  const usernameTaken = usernameAvailability === 'taken';
 
   const validateUsernameForSignup = () => {
-    if (!usernameError) return true;
-    setError(
-      t(
-        usernameError === 'reserved'
-          ? 'register.usernameReserved'
-          : 'register.usernameInvalid',
-      ),
-    );
-    return false;
+    if (usernameError) {
+      setError(
+        t(
+          usernameError === 'reserved'
+            ? 'register.usernameReserved'
+            : 'register.usernameInvalid',
+        ),
+      );
+      return false;
+    }
+    if (usernameTaken || usernameChecking) {
+      setError(
+        t(usernameTaken ? 'register.usernameTaken' : 'register.usernameChecking'),
+      );
+      return false;
+    }
+    return true;
   };
 
   const setRole = (nextRole: AccountRole) => {
@@ -174,7 +197,11 @@ export default function RegisterForm() {
             role={role}
             next={next}
             username={
-              role === 'influencer' && usernameCandidate && !usernameError
+              role === 'influencer' &&
+              usernameCandidate &&
+              !usernameError &&
+              !usernameTaken &&
+              !usernameChecking
                 ? usernameCandidate
                 : undefined
             }
@@ -222,8 +249,21 @@ export default function RegisterForm() {
                 <input type="text" placeholder={t('register.fullName')} value={influencerForm.full_name} onChange={(e) => setInfluencerForm((f) => ({ ...f, full_name: e.target.value }))} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
                 <input type="email" required placeholder={t('register.email')} value={influencerForm.email} onChange={(e) => setInfluencerForm((f) => ({ ...f, email: e.target.value }))} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
                 <input type="password" required minLength={8} placeholder={t('register.password')} value={influencerForm.password} onChange={(e) => setInfluencerForm((f) => ({ ...f, password: e.target.value }))} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
-                <input type="text" placeholder={t('register.usernameOptional')} value={influencerForm.username} onChange={(e) => setInfluencerForm((f) => ({ ...f, username: e.target.value }))} aria-invalid={Boolean(usernameError)} autoCapitalize="none" autoCorrect="off" spellCheck={false} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
-                <button type="submit" disabled={loading} className="w-full py-2.5 rounded-lg bg-primary-600 text-white font-semibold disabled:opacity-60">
+                <div>
+                  <input type="text" placeholder={t('register.usernameOptional')} value={influencerForm.username} onChange={(e) => setInfluencerForm((f) => ({ ...f, username: e.target.value }))} aria-invalid={Boolean(usernameError) || usernameTaken} aria-describedby="register-username-status" autoCapitalize="none" autoCorrect="off" spellCheck={false} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
+                  <p id="register-username-status" aria-live="polite" className={`mt-1 text-xs ${usernameTaken || usernameError ? 'text-red-600' : 'text-gray-500'}`}>
+                    {usernameError
+                      ? t(usernameError === 'reserved' ? 'register.usernameReserved' : 'register.usernameInvalid')
+                      : usernameTaken
+                        ? t('register.usernameTaken')
+                        : usernameAvailability === 'available'
+                          ? t('register.usernameAvailable')
+                          : usernameChecking
+                            ? t('register.usernameChecking')
+                            : ''}
+                  </p>
+                </div>
+                <button type="submit" disabled={loading || usernameTaken || usernameChecking} className="w-full py-2.5 rounded-lg bg-primary-600 text-white font-semibold disabled:opacity-60">
                   {loading ? t('register.creating') : t('register.createInfluencer')}
                 </button>
               </form>

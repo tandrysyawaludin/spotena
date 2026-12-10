@@ -1,16 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 
 import {
-  parseUsernameAvailability,
   sanitizeUsernameCandidate,
   usernameCandidateError,
-  type UsernameAvailability,
 } from '@/lib/username';
+import { useUsernameAvailability } from '@/components/useUsernameAvailability';
 
 /**
  * Homepage hero claim box (Phase 1 wedge): type a name, see the live
@@ -29,42 +28,10 @@ export default function ClaimUsernameBox() {
   const candidateError = usernameCandidateError(sanitized);
   const isValid = candidateError === null;
   const showError = name.length > 0 && !isValid;
-  // Keyed by candidate so editing the name instantly invalidates the old
-  // answer without a synchronous setState in the effect below.
-  const [checked, setChecked] = useState<{
-    candidate: string;
-    status: UsernameAvailability | 'unknown';
-  } | null>(null);
-  const availability =
-    checked && checked.candidate === sanitized ? checked.status : null;
+  const availability = useUsernameAvailability(sanitized, isValid);
   const isChecking = isValid && availability === null;
   const isTaken = availability === 'taken';
   const canSubmit = isValid && !isChecking && !isTaken;
-
-  useEffect(() => {
-    if (!isValid) return;
-    const controller = new AbortController();
-    const timer = setTimeout(() => {
-      fetch(
-        `/api/v1/username-availability?username=${encodeURIComponent(sanitized)}`,
-        { signal: controller.signal },
-      )
-        .then((res) => (res.ok ? res.json() : null))
-        .then((payload: unknown) => {
-          const status = parseUsernameAvailability(payload, sanitized);
-          setChecked({ candidate: sanitized, status: status ?? 'unknown' });
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) {
-            setChecked({ candidate: sanitized, status: 'unknown' });
-          }
-        });
-    }, 400);
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [isValid, sanitized]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
