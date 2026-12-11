@@ -62,3 +62,38 @@ export function parseUsernameAvailability(
   if (username !== candidate || typeof available !== 'boolean') return null;
   return available ? 'available' : 'taken';
 }
+
+/**
+ * Alternatives to offer when a name is taken, so the claim flow offers a
+ * next step instead of a dead end. Pure generation only — every suggestion
+ * still has to pass the live availability check before it is shown as free,
+ * and provision remains the final arbiter. Patterns mirror how creators
+ * already vary handles across platforms (`_id`, `official`, `get…`, `its…`).
+ * The base is truncated so each suggestion stays within 32 chars.
+ */
+export function usernameSuggestions(candidate: string): string[] {
+  if (!isValidUsernameCandidate(candidate)) return [];
+  const fit = (prefix: string, suffix: string): string => {
+    const room = 32 - prefix.length - suffix.length;
+    const base = candidate.slice(0, room).replace(/[_-]+$/, '');
+    return `${prefix}${base}${suffix}`;
+  };
+  const patterns: Array<[string, string]> = [
+    ['', '_id'],
+    ['', 'official'],
+    ['get', ''],
+    ['', '_official'],
+    ['its', ''],
+    ['', '_real'],
+  ];
+  const seen = new Set<string>([candidate]);
+  const suggestions: string[] = [];
+  for (const [prefix, suffix] of patterns) {
+    const suggestion = fit(prefix, suffix);
+    if (seen.has(suggestion)) continue;
+    if (usernameCandidateError(suggestion) !== null) continue;
+    seen.add(suggestion);
+    suggestions.push(suggestion);
+  }
+  return suggestions;
+}

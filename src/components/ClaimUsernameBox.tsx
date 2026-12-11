@@ -10,6 +10,7 @@ import {
   usernameCandidateError,
 } from '@/lib/username';
 import { useUsernameAvailability } from '@/components/useUsernameAvailability';
+import UsernameSuggestions from '@/components/UsernameSuggestions';
 
 /**
  * Homepage hero claim box (Phase 1 wedge): type a name, see the live
@@ -85,6 +86,14 @@ export default function ClaimUsernameBox() {
                 ? t('home.claimChecking')
                 : t('home.claimHint')}
       </p>
+      {isTaken && (
+        <UsernameSuggestions
+          candidate={sanitized}
+          label={t('home.claimSuggestions')}
+          variant="dark"
+          onPick={setName}
+        />
+      )}
     </div>
   );
 }

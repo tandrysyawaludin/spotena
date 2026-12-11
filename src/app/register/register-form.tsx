@@ -16,6 +16,7 @@ import {
 } from '@/lib/username';
 import RoleToggle from '@/components/RoleToggle';
 import { useUsernameAvailability } from '@/components/useUsernameAvailability';
+import UsernameSuggestions from '@/components/UsernameSuggestions';
 import {
   defaultHomeForRole,
   parseAccountRole,
@@ -262,6 +263,16 @@ export default function RegisterForm() {
                             ? t('register.usernameChecking')
                             : ''}
                   </p>
+                  {usernameTaken && (
+                    <UsernameSuggestions
+                      candidate={usernameCandidate}
+                      label={t('register.usernameSuggestions')}
+                      variant="light"
+                      onPick={(username) =>
+                        setInfluencerForm((f) => ({ ...f, username }))
+                      }
+                    />
+                  )}
                 </div>
                 <button type="submit" disabled={loading || usernameTaken || usernameChecking} className="w-full py-2.5 rounded-lg bg-primary-600 text-white font-semibold disabled:opacity-60">
                   {loading ? t('register.creating') : t('register.createInfluencer')}

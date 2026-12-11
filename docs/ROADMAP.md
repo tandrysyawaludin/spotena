@@ -658,6 +658,25 @@ signup — still only failed at provision, after the auth account existed.
       never blocks — provision remains the final arbiter. `npm test`
       stays 384 total (the payload parsing was already covered Day 35).
 
+## Phase 21 — Activation front door, continued (added 2026-12-11)
+
+Phases 19–20 catch a taken name before signup, but "taken" was still a
+dead end: the creator had to invent a variant and re-check it themselves.
+
+- [x] Verified username suggestions when a name is taken: the shared
+      `UsernameSuggestions` component offers creator-style variants
+      (`_id`, `official`, `get…`, `_official`, `its…`, `_real` — generated
+      by the pure, tested `usernameSuggestions`, truncated to 32 chars,
+      reserved/duplicate/self filtered) under both the homepage claim box
+      and the register form. Done 2026-12-11 (Day 37): every suggestion is
+      checked against the Phase 19 availability endpoint and only names
+      confirmed free are shown as one-tap chips (max 4, EN/ID/JA label);
+      a failed or untrusted check omits that suggestion, so nothing is
+      presented as available on a guess. Picking a chip fills the field
+      and the normal live check re-runs; provision remains the final
+      arbiter. 4 new tests; `npm test` now 388 total (384 + 4 new).
+
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching

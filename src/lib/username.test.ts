@@ -8,6 +8,7 @@ import {
   sanitizeUsernameCandidate,
   parseUsernameAvailability,
   usernameCandidateError,
+  usernameSuggestions,
 } from './username';
 
 /**
@@ -134,5 +135,43 @@ describe('parseUsernameAvailability', () => {
       { username: 'aisha_creates' }, { username: 'aisha_creates', available: 'yes' }]) {
       assert.equal(parseUsernameAvailability(payload, 'aisha_creates'), null);
     }
+  });
+});
+
+describe('usernameSuggestions', () => {
+  it('offers creator-style variants of a taken name', () => {
+    assert.deepEqual(usernameSuggestions('aisha'), [
+      'aisha_id',
+      'aishaofficial',
+      'getaisha',
+      'aisha_official',
+      'itsaisha',
+      'aisha_real',
+    ]);
+  });
+
+  it('never suggests the taken name itself, a duplicate, or a reserved route', () => {
+    for (const candidate of ['aisha', 'demo_id', 'getaisha', 'a'.repeat(32)]) {
+      const suggestions = usernameSuggestions(candidate);
+      assert.equal(suggestions.includes(candidate), false);
+      assert.equal(new Set(suggestions).size, suggestions.length);
+      for (const suggestion of suggestions) {
+        assert.equal(usernameCandidateError(suggestion), null);
+      }
+    }
+  });
+
+  it('truncates the base so long names stay within 32 chars', () => {
+    const suggestions = usernameSuggestions('a'.repeat(32));
+    assert.ok(suggestions.length > 0);
+    for (const suggestion of suggestions) {
+      assert.ok(suggestion.length <= 32, suggestion);
+    }
+  });
+
+  it('returns nothing for an invalid candidate', () => {
+    assert.deepEqual(usernameSuggestions(''), []);
+    assert.deepEqual(usernameSuggestions('ab'), []);
+    assert.deepEqual(usernameSuggestions('Aisha'), []);
   });
 });
