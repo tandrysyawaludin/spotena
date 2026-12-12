@@ -6,10 +6,12 @@ import { useTranslation } from 'react-i18next';
 import { Check, ChevronRight, Copy, Link2, X } from 'lucide-react';
 import { listRateCards } from '@/api/rateCards';
 import { trackFunnelEvent } from '@/lib/analytics';
+import { rateCardStepState, type RateCardStepState } from '@/lib/onboardingRateCard';
 
 /**
- * Owner-only setup checklist on the channel page: avatar → bio → first
- * rate card → share link. Progress is derived live (profile fields +
+ * Owner-only setup checklist on the channel page: avatar → bio →
+ * published rate card → share link. A draft rate card does not complete
+ * its step — brands cannot see it — it prompts to finish and publish. Progress is derived live (profile fields +
  * rate-card list), while dismissal and the "shared" step persist in
  * localStorage, keyed per channel.
  *
@@ -59,7 +61,7 @@ export default function OnboardingChecklist({
   const { t } = useTranslation();
   const [dismissed, setDismissed] = useLocalStorageFlag(DISMISSED_KEY(username));
   const [shared, setShared] = useLocalStorageFlag(SHARED_KEY(username));
-  const [hasRateCard, setHasRateCard] = useState(false);
+  const [rateCardState, setRateCardState] = useState<RateCardStepState>('none');
   const [copied, setCopied] = useState(false);
 
   const origin = useSyncExternalStore(
@@ -76,7 +78,7 @@ export default function OnboardingChecklist({
     let cancelled = false;
     listRateCards()
       .then(({ data }) => {
-        if (!cancelled) setHasRateCard(data.rate_cards.some((card) => card.status !== 'archived'));
+        if (!cancelled) setRateCardState(rateCardStepState(data.rate_cards));
       })
       .catch(() => {
         // Keep the step incomplete on failure; the /rate-cards link still works.
@@ -125,12 +127,18 @@ export default function OnboardingChecklist({
       ),
     },
     {
-      done: hasRateCard,
-      title: t('onboarding.createRateCard'),
-      hint: t('onboarding.createRateCardHint'),
+      done: rateCardState === 'published',
+      title:
+        rateCardState === 'draft'
+          ? t('onboarding.publishRateCard')
+          : t('onboarding.createRateCard'),
+      hint:
+        rateCardState === 'draft'
+          ? t('onboarding.publishRateCardHint')
+          : t('onboarding.createRateCardHint'),
       action: (
         <Link href="/rate-cards" className="text-sm font-medium text-primary-600 hover:text-primary-700">
-          {t('onboarding.create')}
+          {rateCardState === 'draft' ? t('onboarding.finishAndPublish') : t('onboarding.create')}
         </Link>
       ),
     },

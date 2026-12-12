@@ -677,6 +677,22 @@ dead end: the creator had to invent a variant and re-check it themselves.
       arbiter. 4 new tests; `npm test` now 388 total (384 + 4 new).
 
 
+## Phase 22 — Activation: published, not just created (added 2026-12-12)
+
+Phases 18–21 fixed the claim front door. The next activation leak is
+after signup: the onboarding checklist counted any non-archived rate
+card as done, so a creator with only a draft — invisible to brands —
+was told that step was complete. The north-star is a *published* card.
+
+- [x] Onboarding rate-card step requires published: the pure, tested
+      `rateCardStepState` (`src/lib/onboardingRateCard.ts`) returns
+      none / draft / published (published wins, archived-only counts as
+      none). Done 2026-12-12 (Day 38): the checklist step completes
+      only on a published card; a draft shows "Publish your rate card"
+      with a "Finish & publish" action in EN/ID/JA instead of a
+      struck-through "done". 6 new tests; `npm test` now 394 total
+      (388 + 6 new).
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
