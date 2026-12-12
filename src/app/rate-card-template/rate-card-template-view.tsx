@@ -111,6 +111,18 @@ export default function RateCardTemplateView() {
         ))}
       </div>
 
+      <h2 className="text-xl font-semibold text-gray-900 mt-10">{copy.relatedTitle}</h2>
+      <ul className="mt-3 space-y-2">
+        {copy.related.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="text-[15px] font-medium text-primary-700 hover:text-primary-800">
+              {item.label}
+            </Link>
+            <span className="text-[15px] text-gray-500"> — {item.desc}</span>
+          </li>
+        ))}
+      </ul>
+
       <div className="mt-12 rounded-2xl border border-primary-100 bg-primary-50 p-6 text-center">
         <ShieldCheck className="w-8 h-8 text-primary-600 mx-auto" />
         <h2 className="mt-3 text-lg font-semibold text-gray-900">{copy.ctaTitle}</h2>
@@ -202,6 +214,12 @@ TERMS
       a: 'Usage rights and exclusivity are where creators lose the most money, so spell them out: 30 days of reuse included, extra months at a percentage, and what exclusivity costs. Add payment terms (50% upfront is standard), turnaround, and how many revisions are included.',
     },
   ],
+  relatedTitle: 'Keep going',
+  related: [
+    { href: '/rate-calculator', label: 'Rate calculator', desc: 'price each format from your followers and engagement' },
+    { href: '/rate-card-guide', label: 'Creator rate card guide', desc: 'what to include and how to price each format' },
+    { href: '/how-much-to-charge', label: 'How much to charge', desc: 'benchmarks for a TikTok, Reel, or YouTube live mention' },
+  ],
   ctaTitle: 'Turn this template into a live private page',
   ctaDesc:
     'Paste it into your Spotena rate card once, claim your name, and share one link. Brands request access — you approve who sees the numbers.',
@@ -283,6 +301,12 @@ SYARAT
       q: 'Apa lagi yang harus saya cantumkan selain harga?',
       a: 'Hak pakai dan eksklusivitas adalah tempat kreator paling banyak kehilangan uang, jadi tuliskan dengan jelas: 30 hari pemakaian termasuk, bulan tambahan dengan persentase, dan berapa biaya eksklusivitas. Tambahkan syarat pembayaran (50% di muka sudah standar), waktu pengerjaan, dan berapa revisi yang termasuk.',
     },
+  ],
+  relatedTitle: 'Lanjut baca',
+  related: [
+    { href: '/rate-calculator', label: 'Kalkulator rate', desc: 'hitung harga tiap format dari followers dan engagement kamu' },
+    { href: '/harga-endorsement-instagram', label: 'Harga endorsement Instagram', desc: 'kisaran harga per tier kreator dalam Rupiah' },
+    { href: '/rate-card-guide', label: 'Panduan rate card kreator', desc: 'isi rate card dan cara menentukan harga tiap format' },
   ],
   ctaTitle: 'Ubah template ini jadi halaman privat',
   ctaDesc:
