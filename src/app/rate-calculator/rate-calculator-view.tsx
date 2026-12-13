@@ -263,6 +263,18 @@ export default function RateCalculatorView() {
         ))}
       </div>
 
+      <h2 className="text-xl font-semibold text-gray-900 mt-10">{copy.relatedTitle}</h2>
+      <ul className="mt-3 space-y-2">
+        {copy.related.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="text-[15px] font-medium text-primary-700 hover:text-primary-800">
+              {item.label}
+            </Link>
+            <span className="text-[15px] text-gray-500"> — {item.desc}</span>
+          </li>
+        ))}
+      </ul>
+
       <div className="mt-12 rounded-2xl border border-primary-100 bg-primary-50 p-6 text-center">
         <ShieldCheck className="w-8 h-8 text-primary-600 mx-auto" />
         <h2 className="mt-3 text-lg font-semibold text-gray-900">{copy.ctaTitle}</h2>
@@ -342,6 +354,12 @@ const calculatorEN = {
       a: 'Yes, and they are the most common place creators undercharge. The ranges here are for one post with 30 days of reuse included. Extra months of usage, whitelisting, and exclusivity are usually charged on top — commonly +25–50% for exclusivity and a percentage per extra month of usage.',
     },
   ],
+  relatedTitle: 'Keep going',
+  related: [
+    { href: '/rate-card-guide', label: 'Creator rate card guide', desc: 'what to include and how to price each format' },
+    { href: '/how-much-to-charge', label: 'How much to charge', desc: 'benchmarks for TikTok, Reels, and YouTube live mentions' },
+    { href: '/rate-card-screenshot', label: 'Why your rate card should not be a screenshot', desc: 'the five ways screenshot pricing leaks' },
+  ],
   ctaTitle: 'Publish these prices as a private rate card',
   ctaDesc:
     'Claim your name, paste these numbers into your Spotena rate card, and share one link. Brands request access — you approve who sees the prices.',
@@ -403,6 +421,12 @@ const calculatorID = {
       q: 'Apakah hak pakai dan eksklusivitas dikenakan biaya tambahan?',
       a: 'Ya, dan di sinilah kreator paling sering memasang harga terlalu murah. Kisaran di sini untuk satu postingan dengan 30 hari pemakaian termasuk. Bulan tambahan, whitelisting, dan eksklusivitas biasanya dihitung di atasnya — umumnya +25–50% untuk eksklusivitas dan persentase per bulan tambahan.',
     },
+  ],
+  relatedTitle: 'Lanjut baca',
+  related: [
+    { href: '/harga-endorsement-instagram', label: 'Harga endorsement Instagram', desc: 'kisaran tarif per tier kreator dalam Rupiah' },
+    { href: '/rate-card-guide', label: 'Panduan rate card kreator', desc: 'apa saja yang harus dimasukkan dan cara menentukan harga tiap format' },
+    { href: '/how-much-to-charge', label: 'Berapa tarif yang harus dipasang', desc: 'benchmark TikTok, Reel, dan mention live YouTube' },
   ],
   ctaTitle: 'Terbitkan harga ini sebagai rate card privat',
   ctaDesc:
