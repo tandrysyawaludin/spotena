@@ -693,6 +693,24 @@ was told that step was complete. The north-star is a *published* card.
       struck-through "done". 6 new tests; `npm test` now 394 total
       (388 + 6 new).
 
+## Phase 23 — Activation: published *and shared* (added 2026-12-13)
+
+Phase 22 made the checklist require a published card. The next leak was
+the publish moment itself: the editor answered a successful publish with
+the same generic "Saved successfully." as a draft save, and the share
+kit lives on the channel page — so a creator could publish and leave
+without ever sharing, and the north-star needs both.
+
+- [x] Publish-success share prompt: a successful publish now shows "Your
+      rate card is live" with the creator's page link, a copy button
+      (fires `channel_shared`, source `publish_success`), and a view-page
+      link, in EN/ID/JA. Done 2026-12-13 (Day 39): the URL builder is the
+      pure, tested `src/lib/publishShare.ts` (missing/malformed username
+      → no prompt rather than a broken link); the prompt shows only for a
+      publish in this session, and the editor's success/error message is
+      now tracked explicitly instead of comparing against the saved copy.
+      6 new tests; `npm test` now 400 total (394 + 6 new).
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching

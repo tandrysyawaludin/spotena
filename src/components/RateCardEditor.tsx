@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-import { Archive, Copy, Package, Plus, Save, Send, Sparkles, Trash2 } from 'lucide-react';
+import { Archive, Check, Copy, Link2, Package, Plus, Save, Send, Sparkles, Trash2 } from 'lucide-react';
 import {
   archiveRateCard,
   deleteRateCard,
@@ -14,6 +15,8 @@ import { parseRateCardContent } from '@/lib/rateCardContent';
 import { rateCardTemplateContent } from '@/lib/rateCardTemplate';
 import { formatMoney } from '@/lib/formatMoney';
 import { trackFunnelEvent } from '@/lib/analytics';
+import { channelSharePath, channelShareUrl } from '@/lib/publishShare';
+import { useAuth } from '@/components/auth-provider';
 
 const PLATFORMS = ['Instagram', 'TikTok', 'YouTube', 'X / Twitter', 'Facebook', 'LinkedIn', 'Other'];
 const CURRENCIES = ['IDR', 'USD', 'SGD', 'MYR'];
@@ -35,11 +38,17 @@ const emptyService = (): RateCardService => ({
 
 export default function RateCardEditor({ card, onChange }: Props) {
   const { t } = useTranslation();
+  const { user } = useAuth();
   const [title, setTitle] = useState(card.title ?? '');
   const [currency, setCurrency] = useState(card.currency ?? 'IDR');
   const [content, setContent] = useState<RateCardContent>(() => parseRateCardContent(card.content));
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [messageIsError, setMessageIsError] = useState(false);
+  // Set only by a successful publish in this session: the share prompt
+  // belongs to that moment, not to every later visit to a published card.
+  const [justPublished, setJustPublished] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
   const isArchived = card.status === 'archived';
 
   const patchContent = (patch: Partial<RateCardContent>) => setContent((c) => ({ ...c, ...patch }));
@@ -76,6 +85,8 @@ export default function RateCardEditor({ card, onChange }: Props) {
   const run = async (fn: () => Promise<unknown>): Promise<boolean> => {
     setBusy(true);
     setMessage('');
+    setMessageIsError(false);
+    setJustPublished(false);
     try {
       await fn();
       setMessage(t('rateCards.saved'));
@@ -84,6 +95,7 @@ export default function RateCardEditor({ card, onChange }: Props) {
     } catch (err: unknown) {
       const msg = (err as { response?: { data?: { error?: string } } })?.response?.data?.error;
       setMessage(msg || t('common.error'));
+      setMessageIsError(true);
       return false;
     } finally {
       setBusy(false);
@@ -95,7 +107,37 @@ export default function RateCardEditor({ card, onChange }: Props) {
     const ok = await run(() =>
       updateRateCard(card.id, { title, currency, content, status: 'published' }),
     );
-    if (ok) trackFunnelEvent('rate_card_published', { currency });
+    if (ok) {
+      trackFunnelEvent('rate_card_published', { currency });
+      // Publishing is not a save: say the card is live and prompt the
+      // share, instead of the generic saved message.
+      setMessage('');
+      setJustPublished(true);
+    }
+  };
+
+  // justPublished only becomes true after a browser interaction, so
+  // window is available whenever the prompt renders.
+  const sharePath = channelSharePath(user?.username);
+  const shareUrl = justPublished
+    ? channelShareUrl(window.location.origin, user?.username)
+    : null;
+
+  const copyPageLink = async () => {
+    if (!shareUrl) return;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const input = document.createElement('input');
+      input.value = shareUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+    }
+    setLinkCopied(true);
+    setTimeout(() => setLinkCopied(false), 2000);
+    trackFunnelEvent('channel_shared', { method: 'copy_link', source: 'publish_success' });
   };
 
   const statusClass =
@@ -306,7 +348,34 @@ export default function RateCardEditor({ card, onChange }: Props) {
         </section>
 
         {message && (
-          <p className={`text-sm ${message === t('rateCards.saved') ? 'text-green-700' : 'text-red-600'}`}>{message}</p>
+          <p className={`text-sm ${messageIsError ? 'text-red-600' : 'text-green-700'}`}>{message}</p>
+        )}
+
+        {justPublished && shareUrl && sharePath && (
+          <div className="rounded-xl border border-green-200 bg-green-50 p-4">
+            <p className="text-sm font-semibold text-green-900">{t('rateCards.publishedTitle')}</p>
+            <p className="mt-1 text-sm text-green-800">{t('rateCards.publishedHint')}</p>
+            <p className="mt-2 flex items-center gap-1.5 text-xs text-green-700">
+              <Link2 className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{shareUrl}</span>
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={copyPageLink}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700"
+              >
+                {linkCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                {linkCopied ? t('rateCards.pageLinkCopied') : t('rateCards.copyPageLink')}
+              </button>
+              <Link
+                href={sharePath}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-green-300 text-sm font-semibold text-green-800 hover:bg-green-100"
+              >
+                {t('rateCards.viewYourPage')}
+              </Link>
+            </div>
+          </div>
         )}
 
         {!isArchived && (
