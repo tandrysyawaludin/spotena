@@ -7,6 +7,7 @@ import QRCode from 'qrcode';
 import { Check, Copy, Download, Link2, MessageCircle, Share2 } from 'lucide-react';
 import { listRateCards } from '@/api/rateCards';
 import { trackFunnelEvent } from '@/lib/analytics';
+import { markChannelShared } from '@/lib/onboardingShared';
 
 /**
  * Owner-only share kit on the channel page, shown once the creator has a
@@ -49,6 +50,7 @@ export default function ShareKit({ username }: { username: string }) {
   async function nativeShare() {
     try {
       await navigator.share({ title: document.title, text: shareText, url: profileUrl });
+      markChannelShared(username);
       trackFunnelEvent('channel_shared', { method: 'native', source: 'share_kit' });
     } catch {
       // User closed the share sheet — nothing to do.
@@ -108,6 +110,7 @@ export default function ShareKit({ username }: { username: string }) {
     }
     setCopied(target);
     window.setTimeout(() => setCopied((current) => (current === target ? null : current)), 2000);
+    markChannelShared(username);
     trackFunnelEvent('channel_shared', { method: 'copy_link', source: eventSource });
   }
 
@@ -148,7 +151,7 @@ export default function ShareKit({ username }: { username: string }) {
           href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
           target="_blank"
           rel="noreferrer"
-          onClick={() => trackFunnelEvent('channel_shared', { method: 'whatsapp', source: 'share_kit' })}
+          onClick={() => { markChannelShared(username); trackFunnelEvent('channel_shared', { method: 'whatsapp', source: 'share_kit' }); }}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-green-50 text-green-700 border border-green-200 hover:bg-green-100 transition-colors"
         >
           <MessageCircle className="w-4 h-4" />
@@ -158,7 +161,7 @@ export default function ShareKit({ username }: { username: string }) {
           href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`}
           target="_blank"
           rel="noreferrer"
-          onClick={() => trackFunnelEvent('channel_shared', { method: 'x', source: 'share_kit' })}
+          onClick={() => { markChannelShared(username); trackFunnelEvent('channel_shared', { method: 'x', source: 'share_kit' }); }}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-gray-900 text-white hover:bg-gray-800 transition-colors"
         >
           {t('shareKit.xPost')}
@@ -193,7 +196,7 @@ export default function ShareKit({ username }: { username: string }) {
             <a
               href={qrDataUrl}
               download={`${username}-spotena-qr.png`}
-              onClick={() => trackFunnelEvent('channel_shared', { method: 'qr_download', source: 'share_kit' })}
+              onClick={() => { markChannelShared(username); trackFunnelEvent('channel_shared', { method: 'qr_download', source: 'share_kit' }); }}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-primary-50 text-primary-700 hover:bg-primary-100 transition-colors"
             >
               <Download className="w-4 h-4" />

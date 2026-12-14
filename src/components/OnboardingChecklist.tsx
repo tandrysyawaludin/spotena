@@ -7,6 +7,11 @@ import { Check, ChevronRight, Copy, Link2, X } from 'lucide-react';
 import { listRateCards } from '@/api/rateCards';
 import { trackFunnelEvent } from '@/lib/analytics';
 import { rateCardStepState, type RateCardStepState } from '@/lib/onboardingRateCard';
+import {
+  ONBOARDING_CHANGE_EVENT,
+  onboardingDismissedKey,
+  onboardingSharedKey,
+} from '@/lib/onboardingShared';
 
 /**
  * Owner-only setup checklist on the channel page: avatar → bio →
@@ -20,10 +25,10 @@ import { rateCardStepState, type RateCardStepState } from '@/lib/onboardingRateC
  * same pattern profile-view uses for window.location.origin.
  */
 
-const DISMISSED_KEY = (username: string) => `spotena:onboarding:dismissed:${username}`;
-const SHARED_KEY = (username: string) => `spotena:onboarding:shared:${username}`;
-/** Same-tab writes don't fire the 'storage' event, so we broadcast our own. */
-const STORAGE_EVENT = 'spotena:onboarding-change';
+const DISMISSED_KEY = onboardingDismissedKey;
+const SHARED_KEY = onboardingSharedKey;
+/** Same-tab writes don't fire the 'storage' event, so writers broadcast this. */
+const STORAGE_EVENT = ONBOARDING_CHANGE_EVENT;
 
 function useLocalStorageFlag(key: string): [boolean, (value: boolean) => void] {
   const value = useSyncExternalStore(

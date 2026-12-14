@@ -16,6 +16,7 @@ import { rateCardTemplateContent } from '@/lib/rateCardTemplate';
 import { formatMoney } from '@/lib/formatMoney';
 import { trackFunnelEvent } from '@/lib/analytics';
 import { channelSharePath, channelShareUrl } from '@/lib/publishShare';
+import { markChannelShared } from '@/lib/onboardingShared';
 import { useAuth } from '@/components/auth-provider';
 
 const PLATFORMS = ['Instagram', 'TikTok', 'YouTube', 'X / Twitter', 'Facebook', 'LinkedIn', 'Other'];
@@ -137,6 +138,7 @@ export default function RateCardEditor({ card, onChange }: Props) {
     }
     setLinkCopied(true);
     setTimeout(() => setLinkCopied(false), 2000);
+    markChannelShared(user?.username);
     trackFunnelEvent('channel_shared', { method: 'copy_link', source: 'publish_success' });
   };
 

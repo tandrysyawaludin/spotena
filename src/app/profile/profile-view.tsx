@@ -10,6 +10,7 @@ import InfluencerBlockedWords from '@/components/InfluencerBlockedWords';
 import ChannelThemeEditor from '@/components/ChannelThemeEditor';
 import { userHasRole } from '@/lib/accountRole';
 import { trackFunnelEvent } from '@/lib/analytics';
+import { markChannelShared } from '@/lib/onboardingShared';
 
 export default function Profile() {
   const { t } = useTranslation();
@@ -46,6 +47,7 @@ export default function Profile() {
       await navigator.clipboard.writeText(profileUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      markChannelShared(user?.username);
       trackFunnelEvent('channel_shared', { method: 'copy_link' });
     } catch {
       const input = document.createElement('input');
@@ -56,6 +58,7 @@ export default function Profile() {
       document.body.removeChild(input);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      markChannelShared(user?.username);
       trackFunnelEvent('channel_shared', { method: 'copy_link' });
     }
   };

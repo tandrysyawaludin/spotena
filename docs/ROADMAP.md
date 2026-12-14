@@ -711,6 +711,24 @@ without ever sharing, and the north-star needs both.
       now tracked explicitly instead of comparing against the saved copy.
       6 new tests; `npm test` now 400 total (394 + 6 new).
 
+## Phase 24 — Activation: sharing counts wherever it happens (added 2026-12-14)
+
+Phase 23 prompts the share at publish, but the onboarding checklist's
+share step only completed when the link was copied from the checklist
+itself — a creator who shared from the publish prompt or the share kit
+was still nagged to share, and could dismiss the checklist unfinished.
+
+- [x] One shared flag for every share surface: `src/lib/onboardingShared.ts`
+      owns the checklist's dismissed/shared localStorage keys (format
+      unchanged, existing progress carries over) and `markChannelShared`,
+      which every share action now calls — publish-success copy, share-kit
+      copy/bio lines/WhatsApp/X/native/QR, and profile copy-link — so the
+      checklist step completes wherever the creator actually shared.
+      Done 2026-12-14 (Day 40): malformed username or unavailable storage
+      is a silent no-op (sharing never breaks on bookkeeping), same-tab
+      writes broadcast the checklist's change event. 6 new tests;
+      `npm test` now 406 total (400 + 6 new).
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
