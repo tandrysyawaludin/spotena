@@ -99,6 +99,18 @@ export default function RateCardGuideView() {
         ))}
       </div>
 
+      <h2 className="text-xl font-semibold text-gray-900 mt-10">{copy.relatedTitle}</h2>
+      <ul className="mt-3 space-y-2">
+        {copy.related.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="text-[15px] font-medium text-primary-700 hover:text-primary-800">
+              {item.label}
+            </Link>
+            <span className="text-[15px] text-gray-500"> — {item.desc}</span>
+          </li>
+        ))}
+      </ul>
+
       <div className="mt-12 rounded-2xl border border-primary-100 bg-primary-50 p-6 text-center">
         <ShieldCheck className="w-8 h-8 text-primary-600 mx-auto" />
         <h2 className="mt-3 text-lg font-semibold text-gray-900">{copy.ctaTitle}</h2>
@@ -189,6 +201,12 @@ const guideEN = {
       a: 'Revisit it whenever your audience grows by about 25%, after a post goes viral, or every three months — whichever comes first. Raise the price when brands accept without negotiating, when you add a new format, or when a brand asks for usage rights or exclusivity. A rate card that never changes is a rate card that is too cheap.',
     },
   ],
+  relatedTitle: 'Keep going',
+  related: [
+    { href: '/how-much-to-charge', label: 'How much to charge', desc: 'benchmarks for TikTok, Reels, and YouTube live mentions' },
+    { href: '/rate-card-screenshot', label: 'Why your rate card should not be a screenshot', desc: 'the five ways screenshot pricing leaks' },
+    { href: '/rate-card-template', label: 'Free rate card template', desc: 'copy-paste packages and terms to start from' },
+  ],
   ctaTitle: 'Turn this guide into a live private page',
   ctaDesc:
     'Claim your name, fill in your rates once, and share one link. Brands request access — you approve who sees the numbers.',
@@ -262,6 +280,12 @@ const guideID = {
       q: 'Seberapa sering saya harus memperbarui rate card?',
       a: 'Tinjau lagi setiap kali audiens Anda tumbuh sekitar 25%, setelah sebuah postingan viral, atau setiap tiga bulan — mana yang lebih dulu. Naikkan harga saat brand menerima tanpa menawar, saat Anda menambah format baru, atau saat brand meminta hak pakai atau eksklusivitas. Rate card yang tidak pernah berubah adalah rate card yang terlalu murah.',
     },
+  ],
+  relatedTitle: 'Lanjut baca',
+  related: [
+    { href: '/harga-endorsement-instagram', label: 'Harga endorsement Instagram', desc: 'kisaran tarif per tier kreator dalam Rupiah' },
+    { href: '/how-much-to-charge', label: 'Berapa tarif yang harus dipasang', desc: 'benchmark TikTok, Reel, dan mention live YouTube' },
+    { href: '/rate-card-screenshot', label: 'Kenapa rate card jangan berupa screenshot', desc: 'lima cara harga screenshot bocor dan kedaluwarsa' },
   ],
   ctaTitle: 'Ubah panduan ini jadi halaman privat',
   ctaDesc:
