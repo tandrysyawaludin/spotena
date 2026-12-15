@@ -17,6 +17,7 @@ import { formatMoney } from '@/lib/formatMoney';
 import { trackFunnelEvent } from '@/lib/analytics';
 import { channelSharePath, channelShareUrl } from '@/lib/publishShare';
 import { markChannelShared } from '@/lib/onboardingShared';
+import { publishReadiness } from '@/lib/publishReadiness';
 import { useAuth } from '@/components/auth-provider';
 
 const PLATFORMS = ['Instagram', 'TikTok', 'YouTube', 'X / Twitter', 'Facebook', 'LinkedIn', 'Other'];
@@ -141,6 +142,10 @@ export default function RateCardEditor({ card, onChange }: Props) {
     markChannelShared(user?.username);
     trackFunnelEvent('channel_shared', { method: 'copy_link', source: 'publish_success' });
   };
+
+  // Mirror of the server publish gate, so a draft says what is still
+  // missing instead of failing with a generic error after the click.
+  const readiness = publishReadiness(content.services);
 
   const statusClass =
     card.status === 'published'
@@ -353,6 +358,31 @@ export default function RateCardEditor({ card, onChange }: Props) {
           <p className={`text-sm ${messageIsError ? 'text-red-600' : 'text-green-700'}`}>{message}</p>
         )}
 
+        {card.status === 'draft' && (
+          <div
+            className={`rounded-xl border p-4 ${
+              readiness.ready ? 'border-green-200 bg-green-50' : 'border-amber-200 bg-amber-50'
+            }`}
+          >
+            <p className={`text-sm font-semibold ${readiness.ready ? 'text-green-900' : 'text-amber-900'}`}>
+              {readiness.ready ? t('rateCards.publishReadyTitle') : t('rateCards.publishNotReadyTitle')}
+            </p>
+            {readiness.ready ? (
+              <p className="mt-1 text-sm text-green-800">{t('rateCards.publishReadyHint')}</p>
+            ) : (
+              <ul className="mt-1 list-disc pl-5 text-sm text-amber-800">
+                {readiness.packageCount === 0 && <li>{t('rateCards.publishNeedsPackage')}</li>}
+                {readiness.missingNameCount > 0 && (
+                  <li>{t('rateCards.publishNeedsName', { count: readiness.missingNameCount })}</li>
+                )}
+                {readiness.missingPriceCount > 0 && (
+                  <li>{t('rateCards.publishNeedsPrice', { count: readiness.missingPriceCount })}</li>
+                )}
+              </ul>
+            )}
+          </div>
+        )}
+
         {justPublished && shareUrl && sharePath && (
           <div className="rounded-xl border border-green-200 bg-green-50 p-4">
             <p className="text-sm font-semibold text-green-900">{t('rateCards.publishedTitle')}</p>
@@ -395,7 +425,7 @@ export default function RateCardEditor({ card, onChange }: Props) {
               <button
                 type="button"
                 onClick={publish}
-                disabled={busy}
+                disabled={busy || !readiness.ready}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-semibold disabled:opacity-60"
               >
                 <Send className="w-4 h-4" />

@@ -729,6 +729,22 @@ was still nagged to share, and could dismiss the checklist unfinished.
       writes broadcast the checklist's change event. 6 new tests;
       `npm test` now 406 total (400 + 6 new).
 
+## Phase 25 — Activation: publish without guessing (added 2026-12-15)
+
+Phases 22–24 fixed the checklist and the share moment. The publish click
+itself was still a guess: the server gate (≥1 package, every package
+named and priced above zero) only surfaced as a generic English error
+after clicking Publish, with no hint which package was incomplete.
+
+- [x] Inline publish readiness in the rate-card editor: the pure, tested
+      `publishReadiness` (`src/lib/publishReadiness.ts`) mirrors the
+      server gate (whitespace-only names and non-finite prices count as
+      missing). Done 2026-12-15 (Day 41): a draft now shows "Ready to
+      publish" or exactly what is missing (no packages / N unnamed /
+      N unpriced) in EN/ID/JA, and Publish stays disabled until ready;
+      the server remains the final arbiter. 6 new tests; `npm test`
+      now 412 total (406 + 6 new).
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching
