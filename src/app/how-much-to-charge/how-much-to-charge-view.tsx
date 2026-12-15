@@ -101,6 +101,18 @@ export default function HowMuchToChargeView() {
         {copy.calculatorLineEnd}
       </p>
 
+      <h2 className="text-xl font-semibold text-gray-900 mt-10">{copy.relatedTitle}</h2>
+      <ul className="mt-3 space-y-2">
+        {copy.related.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="text-[15px] font-medium text-primary-700 hover:text-primary-800">
+              {item.label}
+            </Link>
+            <span className="text-[15px] text-gray-500"> — {item.desc}</span>
+          </li>
+        ))}
+      </ul>
+
       <div className="mt-12 rounded-2xl border border-primary-100 bg-primary-50 p-6 text-center">
         <ShieldCheck className="w-8 h-8 text-primary-600 mx-auto" />
         <h2 className="mt-3 text-lg font-semibold text-gray-900">{copy.ctaTitle}</h2>
@@ -189,6 +201,12 @@ const guideEN = {
   calculatorLine: 'Want numbers for your own following and engagement?',
   calculatorLink: 'Run the free rate calculator',
   calculatorLineEnd: ' — it turns your followers and engagement rate into a suggested range per format.',
+  relatedTitle: 'Keep going',
+  related: [
+    { href: '/rate-card-template', label: 'Free rate card template', desc: 'copy-paste packages and terms to put these rates into' },
+    { href: '/rate-card-screenshot', label: 'Why your rate card should not be a screenshot', desc: 'the five ways screenshot pricing leaks' },
+    { href: '/live-chat-moderation', label: 'YouTube live chat moderation', desc: 'keep scam links out of the stream you sell mentions in' },
+  ],
   ctaTitle: 'Put these rates on a live private page',
   ctaDesc:
     'Claim your name, fill in your rates once, and share one link. Brands request access — you approve who sees the numbers.',
@@ -261,6 +279,12 @@ const guideID = {
   calculatorLine: 'Mau angka untuk followers dan engagement kamu sendiri?',
   calculatorLink: 'Coba kalkulator rate gratis',
   calculatorLineEnd: ' — kalkulator ini mengubah followers dan engagement rate kamu menjadi kisaran harga per format.',
+  relatedTitle: 'Lanjut baca',
+  related: [
+    { href: '/harga-endorsement-instagram', label: 'Harga endorsement Instagram', desc: 'kisaran tarif per tier kreator dalam Rupiah' },
+    { href: '/rate-card-template', label: 'Template rate card gratis', desc: 'paket dan ketentuan siap salin untuk menaruh harga ini' },
+    { href: '/rate-card-screenshot', label: 'Kenapa rate card jangan berupa screenshot', desc: 'lima cara harga screenshot bocor dan kedaluwarsa' },
+  ],
   ctaTitle: 'Taruh harga ini di halaman privat',
   ctaDesc:
     'Klaim nama Anda, isi harga Anda sekali, dan bagikan satu link. Brand meminta akses — Anda yang menyetujui siapa yang melihat angkanya.',
