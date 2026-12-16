@@ -17,7 +17,7 @@ import { formatMoney } from '@/lib/formatMoney';
 import { trackFunnelEvent } from '@/lib/analytics';
 import { channelSharePath, channelShareUrl } from '@/lib/publishShare';
 import { markChannelShared } from '@/lib/onboardingShared';
-import { publishReadiness } from '@/lib/publishReadiness';
+import { publishReadiness, updateLeavesCardPublished } from '@/lib/publishReadiness';
 import { useAuth } from '@/components/auth-provider';
 
 const PLATFORMS = ['Instagram', 'TikTok', 'YouTube', 'X / Twitter', 'Facebook', 'LinkedIn', 'Other'];
@@ -146,6 +146,11 @@ export default function RateCardEditor({ card, onChange }: Props) {
   // Mirror of the server publish gate, so a draft says what is still
   // missing instead of failing with a generic error after the click.
   const readiness = publishReadiness(content.services);
+  // A published card must stay publishable: Save is blocked (and the
+  // missing pieces listed) instead of letting brands see a broken card.
+  // Archiving stays available as the way out.
+  const publishedNeedsFix =
+    updateLeavesCardPublished(card.status, undefined) && !readiness.ready;
 
   const statusClass =
     card.status === 'published'
@@ -358,18 +363,26 @@ export default function RateCardEditor({ card, onChange }: Props) {
           <p className={`text-sm ${messageIsError ? 'text-red-600' : 'text-green-700'}`}>{message}</p>
         )}
 
-        {card.status === 'draft' && (
+        {(card.status === 'draft' || publishedNeedsFix) && (
           <div
             className={`rounded-xl border p-4 ${
               readiness.ready ? 'border-green-200 bg-green-50' : 'border-amber-200 bg-amber-50'
             }`}
           >
             <p className={`text-sm font-semibold ${readiness.ready ? 'text-green-900' : 'text-amber-900'}`}>
-              {readiness.ready ? t('rateCards.publishReadyTitle') : t('rateCards.publishNotReadyTitle')}
+              {readiness.ready
+                ? t('rateCards.publishReadyTitle')
+                : publishedNeedsFix
+                  ? t('rateCards.publishedNeedsFixTitle')
+                  : t('rateCards.publishNotReadyTitle')}
             </p>
             {readiness.ready ? (
               <p className="mt-1 text-sm text-green-800">{t('rateCards.publishReadyHint')}</p>
             ) : (
+              <>
+              {publishedNeedsFix && (
+                <p className="mt-1 text-sm text-amber-800">{t('rateCards.publishedNeedsFixHint')}</p>
+              )}
               <ul className="mt-1 list-disc pl-5 text-sm text-amber-800">
                 {readiness.packageCount === 0 && <li>{t('rateCards.publishNeedsPackage')}</li>}
                 {readiness.missingNameCount > 0 && (
@@ -379,6 +392,7 @@ export default function RateCardEditor({ card, onChange }: Props) {
                   <li>{t('rateCards.publishNeedsPrice', { count: readiness.missingPriceCount })}</li>
                 )}
               </ul>
+              </>
             )}
           </div>
         )}

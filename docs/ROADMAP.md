@@ -745,6 +745,23 @@ after clicking Publish, with no hint which package was incomplete.
       the server remains the final arbiter. 6 new tests; `npm test`
       now 412 total (406 + 6 new).
 
+## Phase 26 — Activation: a published card stays valid (added 2026-12-16)
+
+Phase 25 gated the publish click, but Save on an already-published card
+sent no status, so the server gate never ran — a creator could clear
+every package name/price and brands kept seeing a broken "published"
+card, while the checklist still counted it done.
+
+- [x] Published cards must stay publishable: the update route now runs
+      `validForPublish` on every update that leaves the card live
+      (pure, tested `updateLeavesCardPublished` in
+      `src/lib/publishReadiness.ts` — publish, re-save, and no-status
+      saves all count; archiving lifts the gate, draft edits stay free).
+      Done 2026-12-16 (Day 42): the editor shows the same missing-piece
+      list on a published card ("needs a fix before saving", EN/ID/JA)
+      and disables Save until fixed, with Archive as the way out.
+      4 new tests; `npm test` now 416 total (412 + 4 new).
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching

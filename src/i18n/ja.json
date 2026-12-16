@@ -86,6 +86,8 @@
     "publishReadyTitle": "公開できます",
     "publishReadyHint": "すべてのパッケージに名前と価格が入っています。公開すると、ブランドがあなたのページからこのレートカードをリクエストできるようになります。",
     "publishNotReadyTitle": "まだ公開できません",
+    "publishedNeedsFixTitle": "公開中のカードは保存前に修正が必要です",
+    "publishedNeedsFixHint": "ブランドが今このカードをリクエストできるため、名前や価格が欠けたままでは保存できません。下のパッケージを修正するか、カードをアーカイブしてください。",
     "publishNeedsPackage": "パッケージを少なくとも1つ追加してください。",
     "publishNeedsName": "すべてのパッケージに名前を入れてください（あと{{count}}件）。",
     "publishNeedsPrice": "すべてのパッケージに0より大きい価格を設定してください（あと{{count}}件）。",

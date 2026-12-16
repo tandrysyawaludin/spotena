@@ -10,6 +10,7 @@ import { validForPublish } from '@/server/rate-cards/content';
 import { parseId } from '@/server/rate-cards/ids';
 import { rateCardBodySchema } from '@/server/rate-cards/schemas';
 import { toRateCard } from '@/server/serialize';
+import { updateLeavesCardPublished } from '@/lib/publishReadiness';
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -26,14 +27,20 @@ export const PUT = handle(async (request: Request, { params }: Context) => {
   if (body.content) patch.content = body.content;
   if (body.cover_image_url) patch.coverImageUrl = body.cover_image_url;
 
-  if (body.status) {
-    // Publishing is checked against the content being written in this same
-    // call, so a card can be filled in and published in one request.
-    if (body.status === 'published' && !validForPublish(body.content ?? card.content)) {
-      throw badRequest('add at least one service with a price before publishing');
-    }
-    patch.status = body.status;
+  // The publish gate covers every update that leaves the card live, not
+  // only the publish click: Save on an already-published card must not
+  // clear its packages while brands can still request it. Checked against
+  // the content being written in this same call, so a card can be filled
+  // in and published in one request.
+  if (
+    updateLeavesCardPublished(card.status, body.status) &&
+    !validForPublish(body.content ?? card.content)
+  ) {
+    throw badRequest(
+      'a published rate card needs at least one named package with a price above 0',
+    );
   }
+  if (body.status) patch.status = body.status;
 
   return json({ rate_card: toRateCard(await updateRateCard(id, user.id, patch)) });
 });

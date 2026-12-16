@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { publishReadiness } from './publishReadiness';
+import { publishReadiness, updateLeavesCardPublished } from './publishReadiness';
 import { rateCardTemplateContent } from './rateCardTemplate';
 
 describe('publishReadiness', () => {
@@ -68,5 +68,29 @@ describe('publishReadiness', () => {
       missingNameCount: 1,
       missingPriceCount: 1,
     });
+  });
+});
+
+describe('updateLeavesCardPublished', () => {
+  it('publishing a draft leaves it live', () => {
+    assert.equal(updateLeavesCardPublished('draft', 'published'), true);
+  });
+
+  it('saving an already-published card (no status in the request) leaves it live', () => {
+    assert.equal(updateLeavesCardPublished('published', undefined), true);
+    assert.equal(updateLeavesCardPublished('published', null), true);
+    assert.equal(updateLeavesCardPublished('published', 'published'), true);
+  });
+
+  it('archiving a published card takes it offline, so the gate lifts', () => {
+    assert.equal(updateLeavesCardPublished('published', 'archived'), false);
+  });
+
+  it('draft and archived edits are not live', () => {
+    assert.equal(updateLeavesCardPublished('draft', undefined), false);
+    assert.equal(updateLeavesCardPublished('draft', 'draft'), false);
+    assert.equal(updateLeavesCardPublished('archived', undefined), false);
+    assert.equal(updateLeavesCardPublished(null, undefined), false);
+    assert.equal(updateLeavesCardPublished(undefined, undefined), false);
   });
 });

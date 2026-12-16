@@ -10,6 +10,20 @@
  * is still missing, in the creator's language, before the click. The
  * server remains the final arbiter.
  */
+/**
+ * Whether an update leaves the card live for brands, so its content must
+ * pass the publish gate. The gate used to run only when the request
+ * itself said `status: 'published'`, so Save on an already-published
+ * card could clear every name/price and brands kept seeing a broken
+ * "published" card. Draft/archived edits stay free — nothing is live.
+ */
+export function updateLeavesCardPublished(
+  currentStatus: string | null | undefined,
+  nextStatus: string | null | undefined,
+): boolean {
+  return (nextStatus ?? currentStatus) === 'published';
+}
+
 export type PublishReadiness = {
   ready: boolean;
   packageCount: number;

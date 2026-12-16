@@ -86,6 +86,8 @@
     "publishReadyTitle": "Ready to publish",
     "publishReadyHint": "Every package has a name and a price. Once you publish, brands can request this card from your page.",
     "publishNotReadyTitle": "Not ready to publish yet",
+    "publishedNeedsFixTitle": "This published card needs a fix before saving",
+    "publishedNeedsFixHint": "Brands can request this card right now, so it cannot be saved with a missing name or price. Fix the packages below, or archive the card.",
     "publishNeedsPackage": "Add at least one package.",
     "publishNeedsName": "Give every package a name ({{count}} still missing).",
     "publishNeedsPrice": "Set a price above 0 for every package ({{count}} still missing).",

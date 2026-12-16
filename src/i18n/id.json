@@ -86,6 +86,8 @@
     "publishReadyTitle": "Siap diterbitkan",
     "publishReadyHint": "Semua paket sudah punya nama dan harga. Setelah diterbitkan, brand bisa meminta rate card ini dari halaman Anda.",
     "publishNotReadyTitle": "Belum siap diterbitkan",
+    "publishedNeedsFixTitle": "Rate card terbit ini perlu diperbaiki sebelum disimpan",
+    "publishedNeedsFixHint": "Brand bisa meminta rate card ini sekarang, jadi tidak bisa disimpan dengan nama atau harga yang kosong. Perbaiki paket di bawah, atau arsipkan rate card ini.",
     "publishNeedsPackage": "Tambahkan minimal satu paket.",
     "publishNeedsName": "Beri nama untuk semua paket ({{count}} masih kosong).",
     "publishNeedsPrice": "Isi harga di atas 0 untuk semua paket ({{count}} masih kosong).",
