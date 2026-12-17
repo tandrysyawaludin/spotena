@@ -83,6 +83,7 @@
     "save": "Save",
     "saved": "Saved successfully.",
     "publish": "Publish",
+    "unsavedChanges": "Unsaved changes",
     "publishReadyTitle": "Ready to publish",
     "publishReadyHint": "Every package has a name and a price. Once you publish, brands can request this card from your page.",
     "publishNotReadyTitle": "Not ready to publish yet",

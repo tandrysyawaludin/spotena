@@ -83,6 +83,7 @@
     "save": "Simpan",
     "saved": "Berhasil disimpan.",
     "publish": "Terbitkan",
+    "unsavedChanges": "Perubahan belum disimpan",
     "publishReadyTitle": "Siap diterbitkan",
     "publishReadyHint": "Semua paket sudah punya nama dan harga. Setelah diterbitkan, brand bisa meminta rate card ini dari halaman Anda.",
     "publishNotReadyTitle": "Belum siap diterbitkan",

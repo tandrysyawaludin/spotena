@@ -762,6 +762,24 @@ card, while the checklist still counted it done.
       and disables Save until fixed, with Archive as the way out.
       4 new tests; `npm test` now 416 total (412 + 4 new).
 
+## Phase 27 — Activation: unsaved edits are never silent (added 2026-12-17)
+
+The editor kept every edit in local state with no dirty signal: a creator
+could fill in packages, close the tab, and lose the work — or think a card
+was live when the last edit never reached the server. Phase 26 also claimed
+Save was disabled on a broken published card, but the button was never
+actually wired that way.
+
+- [x] Unsaved-changes guard in the rate-card editor: the pure, tested
+      `rateCardEditorDirty` (`src/lib/rateCardDirty.ts` — structural compare,
+      key order and undefined-vs-missing ignored, package order counts)
+      compares title/currency/content against the last saved snapshot,
+      which advances on every successful save/publish. Done 2026-12-17
+      (Day 43): an amber "Unsaved changes" badge (EN/ID/JA) appears while
+      dirty, closing the tab warns via `beforeunload`, and Save is now
+      honestly disabled when there is nothing to save or a published card
+      needs a fix first. 7 new tests; `npm test` now 423 total (416 + 7).
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching

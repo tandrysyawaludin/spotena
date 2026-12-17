@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { Archive, Check, Copy, Link2, Package, Plus, Save, Send, Sparkles, Trash2 } from 'lucide-react';
@@ -18,6 +18,7 @@ import { trackFunnelEvent } from '@/lib/analytics';
 import { channelSharePath, channelShareUrl } from '@/lib/publishShare';
 import { markChannelShared } from '@/lib/onboardingShared';
 import { publishReadiness, updateLeavesCardPublished } from '@/lib/publishReadiness';
+import { rateCardEditorDirty, type RateCardEditorSnapshot } from '@/lib/rateCardDirty';
 import { useAuth } from '@/components/auth-provider';
 
 const PLATFORMS = ['Instagram', 'TikTok', 'YouTube', 'X / Twitter', 'Facebook', 'LinkedIn', 'Other'];
@@ -52,6 +53,25 @@ export default function RateCardEditor({ card, onChange }: Props) {
   const [justPublished, setJustPublished] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const isArchived = card.status === 'archived';
+  // Last saved snapshot, so unsaved edits are visible instead of silently
+  // lost on navigation. Advanced on every successful save/publish below.
+  const [savedSnapshot, setSavedSnapshot] = useState<RateCardEditorSnapshot>(() => ({
+    title: card.title ?? '',
+    currency: card.currency ?? 'IDR',
+    content: parseRateCardContent(card.content),
+  }));
+  const dirty = !isArchived && rateCardEditorDirty(savedSnapshot, { title, currency, content });
+
+  // Warn before the tab closes with unsaved edits.
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
 
   const patchContent = (patch: Partial<RateCardContent>) => setContent((c) => ({ ...c, ...patch }));
 
@@ -91,6 +111,7 @@ export default function RateCardEditor({ card, onChange }: Props) {
     setJustPublished(false);
     try {
       await fn();
+      setSavedSnapshot({ title, currency, content });
       setMessage(t('rateCards.saved'));
       onChange();
       return true;
@@ -172,8 +193,16 @@ export default function RateCardEditor({ card, onChange }: Props) {
               className="w-full text-lg font-semibold text-gray-900 border-0 border-b border-transparent focus:border-primary-300 focus:ring-0 bg-transparent px-0 disabled:opacity-70"
             />
           </div>
-          <span className={`text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full ${statusClass}`}>
-            {t(`rateCards.status.${card.status ?? 'draft'}`)}
+          <span className="flex items-center gap-2">
+            {dirty && (
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700">
+                <span className="w-2 h-2 rounded-full bg-amber-500" />
+                {t('rateCards.unsavedChanges')}
+              </span>
+            )}
+            <span className={`text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full ${statusClass}`}>
+              {t(`rateCards.status.${card.status ?? 'draft'}`)}
+            </span>
           </span>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-gray-500">
@@ -429,7 +458,7 @@ export default function RateCardEditor({ card, onChange }: Props) {
             <button
               type="button"
               onClick={save}
-              disabled={busy}
+              disabled={busy || !dirty || publishedNeedsFix}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-600 text-white text-sm font-semibold disabled:opacity-60"
             >
               <Save className="w-4 h-4" />
