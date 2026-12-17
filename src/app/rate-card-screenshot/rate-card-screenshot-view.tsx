@@ -108,6 +108,18 @@ export default function RateCardScreenshotView() {
         {copy.calculatorLineEnd}
       </p>
 
+      <h2 className="text-xl font-semibold text-gray-900 mt-10">{copy.relatedTitle}</h2>
+      <ul className="mt-3 space-y-2">
+        {copy.related.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="text-[15px] font-medium text-primary-700 hover:text-primary-800">
+              {item.label}
+            </Link>
+            <span className="text-[15px] text-gray-500"> — {item.desc}</span>
+          </li>
+        ))}
+      </ul>
+
       <div className="mt-12 rounded-2xl border border-primary-100 bg-primary-50 p-6 text-center">
         <ShieldCheck className="w-8 h-8 text-primary-600 mx-auto" />
         <h2 className="mt-3 text-lg font-semibold text-gray-900">{copy.ctaTitle}</h2>
@@ -197,6 +209,12 @@ const guideEN = {
   templateLineEnd: ', then check your numbers against the',
   calculatorLink: 'rate calculator',
   calculatorLineEnd: '.',
+  relatedTitle: 'Keep going',
+  related: [
+    { href: '/rate-card-guide', label: 'Creator rate card guide', desc: 'what to include and how to price each format' },
+    { href: '/how-much-to-charge', label: 'How much to charge', desc: 'benchmarks for a TikTok, Reel, or YouTube live mention' },
+    { href: '/live-chat-moderation', label: 'YouTube live chat moderation', desc: 'keep scam links out of your stream chat' },
+  ],
   ctaTitle: 'Stop sending screenshots. Send one link.',
   ctaDesc:
     'Claim your name, fill in your rates once, and share one link. Brands request access — you approve who sees the numbers.',
@@ -270,6 +288,12 @@ const guideID = {
   templateLineEnd: ', lalu cek angka Anda dengan',
   calculatorLink: 'kalkulator rate',
   calculatorLineEnd: '.',
+  relatedTitle: 'Lanjut baca',
+  related: [
+    { href: '/harga-endorsement-instagram', label: 'Harga endorsement Instagram', desc: 'kisaran tarif per tier kreator dalam Rupiah' },
+    { href: '/rate-card-guide', label: 'Panduan rate card kreator', desc: 'apa saja yang perlu dicantumkan dan cara menentukan harga tiap format' },
+    { href: '/how-much-to-charge', label: 'Berapa tarif yang wajar', desc: 'patokan harga TikTok, Reel, dan mention live YouTube' },
+  ],
   ctaTitle: 'Berhenti mengirim screenshot. Kirim satu link.',
   ctaDesc:
     'Klaim nama Anda, isi harga Anda sekali, dan bagikan satu link. Brand meminta akses — Anda yang menyetujui siapa yang melihat angkanya.',
