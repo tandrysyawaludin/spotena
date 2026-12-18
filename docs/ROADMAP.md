@@ -780,6 +780,22 @@ actually wired that way.
       honestly disabled when there is nothing to save or a published card
       needs a fix first. 7 new tests; `npm test` now 423 total (416 + 7).
 
+## Phase 28 — Activation: archiving is not a dead end (added 2026-12-18)
+
+Phase 26 told creators to archive a broken published card as the way
+out, but archiving was a one-way trap: the editor disabled every field
+and hid every action on an archived card, so it could never be edited
+or re-published — only abandoned.
+
+- [x] Restore an archived rate card to draft: the pure, tested
+      `canRestoreRateCard` (`src/lib/rateCardRestore.ts`, archived only)
+      gates an archived banner + "Restore to draft" and Duplicate
+      actions in the editor (EN/ID/JA). Done 2026-12-18 (Day 44):
+      restore goes through the existing update route as
+      `status: 'draft'` — never straight to published, so the publish
+      gate runs again before brands can request the card. 3 new tests;
+      `npm test` now 426 total (423 + 3 new).
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching

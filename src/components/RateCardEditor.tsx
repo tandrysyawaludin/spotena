@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-import { Archive, Check, Copy, Link2, Package, Plus, Save, Send, Sparkles, Trash2 } from 'lucide-react';
+import { Archive, ArchiveRestore, Check, Copy, Link2, Package, Plus, Save, Send, Sparkles, Trash2 } from 'lucide-react';
 import {
   archiveRateCard,
   deleteRateCard,
@@ -19,6 +19,7 @@ import { channelSharePath, channelShareUrl } from '@/lib/publishShare';
 import { markChannelShared } from '@/lib/onboardingShared';
 import { publishReadiness, updateLeavesCardPublished } from '@/lib/publishReadiness';
 import { rateCardEditorDirty, type RateCardEditorSnapshot } from '@/lib/rateCardDirty';
+import { canRestoreRateCard } from '@/lib/rateCardRestore';
 import { useAuth } from '@/components/auth-provider';
 
 const PLATFORMS = ['Instagram', 'TikTok', 'YouTube', 'X / Twitter', 'Facebook', 'LinkedIn', 'Other'];
@@ -126,6 +127,9 @@ export default function RateCardEditor({ card, onChange }: Props) {
   };
 
   const save = () => run(() => updateRateCard(card.id, { title, currency, content }));
+  // Archiving is not a dead end: an archived card comes back as a draft
+  // the creator can edit and re-publish (the publish gate runs again).
+  const restore = () => run(() => updateRateCard(card.id, { status: 'draft' }));
   const publish = async () => {
     const ok = await run(() =>
       updateRateCard(card.id, { title, currency, content, status: 'published' }),
@@ -388,6 +392,13 @@ export default function RateCardEditor({ card, onChange }: Props) {
           />
         </section>
 
+        {canRestoreRateCard(card.status) && (
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+            <p className="text-sm font-semibold text-gray-900">{t('rateCards.archivedTitle')}</p>
+            <p className="mt-1 text-sm text-gray-600">{t('rateCards.archivedHint')}</p>
+          </div>
+        )}
+
         {message && (
           <p className={`text-sm ${messageIsError ? 'text-red-600' : 'text-green-700'}`}>{message}</p>
         )}
@@ -453,7 +464,28 @@ export default function RateCardEditor({ card, onChange }: Props) {
           </div>
         )}
 
-        {!isArchived && (
+        {isArchived ? (
+          <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-100">
+            <button
+              type="button"
+              onClick={restore}
+              disabled={busy}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-600 text-white text-sm font-semibold disabled:opacity-60"
+            >
+              <ArchiveRestore className="w-4 h-4" />
+              {t('rateCards.restore')}
+            </button>
+            <button
+              type="button"
+              onClick={() => duplicateRateCard(card.id).then(onChange)}
+              disabled={busy}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 text-sm text-gray-700"
+            >
+              <Copy className="w-4 h-4" />
+              {t('rateCards.duplicate')}
+            </button>
+          </div>
+        ) : (
           <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-100">
             <button
               type="button"
