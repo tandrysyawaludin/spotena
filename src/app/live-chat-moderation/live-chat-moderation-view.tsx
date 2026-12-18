@@ -99,6 +99,19 @@ export default function LiveChatModerationView() {
         {copy.demoLineEnd}
       </p>
 
+
+      <h2 className="text-xl font-semibold text-gray-900 mt-10">{copy.relatedTitle}</h2>
+      <ul className="mt-3 space-y-2">
+        {copy.related.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="text-[15px] font-medium text-primary-700 hover:text-primary-800">
+              {item.label}
+            </Link>
+            <span className="text-[15px] text-gray-500"> — {item.desc}</span>
+          </li>
+        ))}
+      </ul>
+
       <div className="mt-12 rounded-2xl border border-primary-100 bg-primary-50 p-6 text-center">
         <ShieldCheck className="w-8 h-8 text-primary-600 mx-auto" />
         <h2 className="mt-3 text-lg font-semibold text-gray-900">{copy.ctaTitle}</h2>
@@ -180,6 +193,12 @@ const guideEN = {
   liveLineEnd: ', or look at',
   demoLink: 'the example channel',
   demoLineEnd: ' to see what a Spotena page looks like.',
+  relatedTitle: 'Keep going',
+  related: [
+    { href: '/how-much-to-charge', label: 'How much to charge', desc: 'benchmarks for a TikTok, Reel, or YouTube live mention' },
+    { href: '/rate-card-guide', label: 'Creator rate card guide', desc: 'what to include and how to price each format' },
+    { href: '/rate-card-template', label: 'Free rate card template', desc: 'copy it, fill in your prices, share one private link' },
+  ],
   ctaTitle: 'A chat your viewers can trust.',
   ctaDesc:
     'Claim your name, go live from your page, and let your viewers help keep the chat clean. Your rate card lives on the same page.',
@@ -245,6 +264,12 @@ const guideID = {
   liveLineEnd: ', atau lihat',
   demoLink: 'channel contoh',
   demoLineEnd: ' untuk melihat seperti apa halaman Spotena.',
+  relatedTitle: 'Lanjut baca',
+  related: [
+    { href: '/how-much-to-charge', label: 'Berapa tarif yang wajar', desc: 'patokan harga TikTok, Reel, dan mention live YouTube' },
+    { href: '/harga-endorsement-instagram', label: 'Harga endorsement Instagram', desc: 'kisaran tarif per tier kreator dalam Rupiah' },
+    { href: '/rate-card-guide', label: 'Panduan rate card kreator', desc: 'apa saja yang perlu dicantumkan dan cara menentukan harga tiap format' },
+  ],
   ctaTitle: 'Chat yang bisa dipercaya penonton Anda.',
   ctaDesc:
     'Klaim nama Anda, live dari halaman Anda, dan biarkan penonton ikut menjaga chat tetap bersih. Rate card Anda ada di halaman yang sama.',
