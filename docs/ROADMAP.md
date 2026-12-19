@@ -796,6 +796,22 @@ or re-published — only abandoned.
       gate runs again before brands can request the card. 3 new tests;
       `npm test` now 426 total (423 + 3 new).
 
+## Phase 29 — Activation: destructive actions ask first (added 2026-12-19)
+
+Phase 28 made archiving reversible, but the editor's side actions still
+fired on one click with no confirmation and no error surface: Delete
+permanently removed a draft, Archive instantly took a published card
+away from brands, and Duplicate silently copied the last saved version
+— unsaved edits were not in the copy, with nothing saying so.
+
+- [x] Confirm before delete/archive (and before duplicating with
+      unsaved edits): the pure, tested `rateCardActionConfirmKey`
+      (`src/lib/rateCardActions.ts`) decides which actions ask first,
+      in EN/ID/JA; a failed duplicate/archive/delete now shows the
+      error in the editor instead of dropping the rejected promise.
+      Done 2026-12-19 (Day 45). 3 new tests; `npm test` now 429 total
+      (426 + 3 new).
+
 - Baseline on fresh clone: `typecheck` failed (missing typegen) — fixed Day 1.
 - `lint`: 5 errors / 17 warnings — errors scheduled Day 2.
 - No tests exist at all. First test target: live-chat block-pattern matching

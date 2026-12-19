@@ -20,6 +20,7 @@ import { markChannelShared } from '@/lib/onboardingShared';
 import { publishReadiness, updateLeavesCardPublished } from '@/lib/publishReadiness';
 import { rateCardEditorDirty, type RateCardEditorSnapshot } from '@/lib/rateCardDirty';
 import { canRestoreRateCard } from '@/lib/rateCardRestore';
+import { rateCardActionConfirmKey, type RateCardSideAction } from '@/lib/rateCardActions';
 import { useAuth } from '@/components/auth-provider';
 
 const PLATFORMS = ['Instagram', 'TikTok', 'YouTube', 'X / Twitter', 'Facebook', 'LinkedIn', 'Other'];
@@ -130,6 +131,25 @@ export default function RateCardEditor({ card, onChange }: Props) {
   // Archiving is not a dead end: an archived card comes back as a draft
   // the creator can edit and re-publish (the publish gate runs again).
   const restore = () => run(() => updateRateCard(card.id, { status: 'draft' }));
+  // Side actions ask first where they are destructive (or would copy a
+  // stale saved version), and surface failures instead of dropping them.
+  const runSideAction = async (action: RateCardSideAction, fn: () => Promise<unknown>) => {
+    const confirmKey = rateCardActionConfirmKey(action, dirty);
+    if (confirmKey && !window.confirm(t(confirmKey))) return;
+    setBusy(true);
+    setMessage('');
+    setMessageIsError(false);
+    try {
+      await fn();
+      onChange();
+    } catch (err: unknown) {
+      const msg = (err as { response?: { data?: { error?: string } } })?.response?.data?.error;
+      setMessage(msg || t('common.error'));
+      setMessageIsError(true);
+    } finally {
+      setBusy(false);
+    }
+  };
   const publish = async () => {
     const ok = await run(() =>
       updateRateCard(card.id, { title, currency, content, status: 'published' }),
@@ -477,7 +497,7 @@ export default function RateCardEditor({ card, onChange }: Props) {
             </button>
             <button
               type="button"
-              onClick={() => duplicateRateCard(card.id).then(onChange)}
+              onClick={() => runSideAction('duplicate', () => duplicateRateCard(card.id))}
               disabled={busy}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 text-sm text-gray-700"
             >
@@ -509,7 +529,7 @@ export default function RateCardEditor({ card, onChange }: Props) {
             )}
             <button
               type="button"
-              onClick={() => duplicateRateCard(card.id).then(onChange)}
+              onClick={() => runSideAction('duplicate', () => duplicateRateCard(card.id))}
               disabled={busy}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 text-sm text-gray-700"
             >
@@ -519,7 +539,7 @@ export default function RateCardEditor({ card, onChange }: Props) {
             {card.status === 'published' && (
               <button
                 type="button"
-                onClick={() => archiveRateCard(card.id).then(onChange)}
+                onClick={() => runSideAction('archive', () => archiveRateCard(card.id))}
                 disabled={busy}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 text-sm text-gray-700"
               >
@@ -530,7 +550,7 @@ export default function RateCardEditor({ card, onChange }: Props) {
             {card.status === 'draft' && (
               <button
                 type="button"
-                onClick={() => deleteRateCard(card.id).then(onChange)}
+                onClick={() => runSideAction('delete', () => deleteRateCard(card.id))}
                 disabled={busy}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-red-600 hover:bg-red-50"
               >
