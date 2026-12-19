@@ -164,6 +164,18 @@ export default function HargaEndorsementInstagramView() {
         ))}
       </div>
 
+      <h2 className="text-xl font-semibold text-gray-900 mt-10">{copyID.relatedTitle}</h2>
+      <ul className="mt-3 space-y-2">
+        {copyID.related.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="text-[15px] font-medium text-primary-700 hover:text-primary-800">
+              {item.label}
+            </Link>
+            <span className="text-[15px] text-gray-500"> — {item.desc}</span>
+          </li>
+        ))}
+      </ul>
+
       <div className="mt-12 rounded-2xl border border-primary-100 bg-primary-50 p-6 text-center">
         <ShieldCheck className="w-8 h-8 text-primary-600 mx-auto" />
         <h2 className="mt-3 text-lg font-semibold text-gray-900">{copyID.ctaTitle}</h2>
@@ -251,6 +263,12 @@ const copyID = {
   calculatorLine: 'Mau angka yang persis untuk followers dan engagement kamu?',
   calculatorLink: 'Coba kalkulator rate gratis',
   calculatorLineEnd: ' — masukkan followers dan engagement rate kamu untuk mendapatkan kisaran per format.',
+  relatedTitle: 'Lanjut baca',
+  related: [
+    { href: '/how-much-to-charge', label: 'Berapa tarif yang wajar', desc: 'patokan harga TikTok, Reel, dan mention live YouTube' },
+    { href: '/rate-card-guide', label: 'Panduan rate card kreator', desc: 'apa saja yang perlu dicantumkan dan cara menentukan harga tiap format' },
+    { href: '/live-chat-moderation', label: 'Moderasi chat live YouTube', desc: 'blokir scam di chat dengan bantuan penonton Anda sendiri' },
+  ],
   ctaTitle: 'Publikasikan tarif ini sebagai rate card privat',
   ctaDesc:
     'Klaim nama Anda, isi harga Anda sekali, dan bagikan satu link. Brand meminta akses — Anda yang menyetujui siapa yang melihat angkanya.',
