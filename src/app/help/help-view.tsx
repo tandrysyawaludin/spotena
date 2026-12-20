@@ -90,6 +90,34 @@ export default function HelpCenter() {
           </section>
         ))}
       </div>
+
+      <h2 className="text-2xl font-bold text-gray-900 mt-14 mb-4">
+        {lang === 'id' ? 'Panduan kreator' : 'Creator guides'}
+      </h2>
+      <ul className="space-y-2 text-sm">
+        {(lang === 'id'
+          ? [
+              ['/rate-card-template', 'Template rate card gratis (copy-paste)'],
+              ['/rate-calculator', 'Kalkulator tarif endorsement'],
+              ['/harga-endorsement-instagram', 'Harga endorsement Instagram per tier'],
+              ['/rate-card-guide', 'Cara membuat rate card untuk kreator'],
+              ['/how-much-to-charge', 'Berapa tarif TikTok, Reel, dan live YouTube?'],
+            ]
+          : [
+              ['/rate-card-template', 'Free rate card template (copy-paste)'],
+              ['/rate-calculator', 'Creator rate calculator'],
+              ['/rate-card-guide', 'Creator rate card guide: what to include, how to price'],
+              ['/how-much-to-charge', 'How much to charge for a TikTok, Reel, or YouTube live mention'],
+              ['/rate-card-screenshot', "Why your rate card shouldn't be a screenshot"],
+            ]
+        ).map(([href, label]) => (
+          <li key={href}>
+            <Link href={href} className="text-primary-600 hover:text-primary-700">
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
