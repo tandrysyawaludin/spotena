@@ -76,6 +76,8 @@
     "subtitle": "非公開のメディアキットを作成 — ブランドは承認後にのみ価格を確認できます。",
     "defaultTitle": "マイレートカード",
     "loadError": "レートカードを読み込めませんでした。もう一度お試しください。",
+    "createError": "レートカードを作成できませんでした。もう一度お試しください。",
+    "retry": "再試行",
     "useTemplate": "Spotena テンプレートを使用",
     "startBlank": "空白から開始",
     "incomingRequests": "受信リクエスト",

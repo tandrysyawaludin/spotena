@@ -76,6 +76,8 @@
     "subtitle": "Buat media kit privat Anda — brand hanya melihat harga setelah Anda menyetujui permintaan mereka.",
     "defaultTitle": "Rate Card Saya",
     "loadError": "Gagal memuat rate card. Silakan coba lagi.",
+    "createError": "Gagal membuat rate card Anda. Silakan coba lagi.",
+    "retry": "Coba lagi",
     "useTemplate": "Gunakan Template Spotena",
     "startBlank": "Mulai dari Kosong",
     "incomingRequests": "Permintaan Masuk",

@@ -7,29 +7,49 @@ import { FileText, Inbox, Sparkles } from 'lucide-react';
 import { createRateCard, listRateCards } from '@/api/rateCards';
 import type { RateCard } from '@/types';
 import RateCardEditor from '@/components/RateCardEditor';
+import { rateCardsPageState } from '@/lib/rateCardsPageState';
 
 export default function RateCards() {
   const { t } = useTranslation();
   const [cards, setCards] = useState<RateCard[]>([]);
-  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [createError, setCreateError] = useState('');
   const [creating, setCreating] = useState(false);
 
-  const load = () => {
+  const fetchCards = () =>
     listRateCards()
-      .then(({ data }) => setCards(Array.isArray(data.rate_cards) ? data.rate_cards : []))
-      .catch(() => setError(t('rateCards.loadError')));
+      .then(({ data }) => {
+        setCards(Array.isArray(data.rate_cards) ? data.rate_cards : []);
+        setLoadFailed(false);
+      })
+      .catch(() => setLoadFailed(true))
+      .finally(() => setLoading(false));
+  // Reloads (retry, after create/edit) announce themselves; the mount
+  // effect uses the bare promise chain — loading already starts true,
+  // and a synchronous setState in the effect trips the lint rule.
+  const load = () => {
+    setLoading(true);
+    void fetchCards();
   };
-  useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { void fetchCards(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const create = async (useTemplate: boolean) => {
     setCreating(true);
+    setCreateError('');
     try {
       await createRateCard({ title: t('rateCards.defaultTitle'), use_template: useTemplate });
       load();
+    } catch {
+      // A failed create used to vanish silently — say so, so the creator
+      // retries instead of wondering where their card went.
+      setCreateError(t('rateCards.createError'));
     } finally {
       setCreating(false);
     }
   };
+
+  const pageState = rateCardsPageState({ loading, loadFailed, cardCount: cards.length });
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
@@ -47,13 +67,26 @@ export default function RateCards() {
         </Link>
       </div>
 
-      {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
+      {loadFailed && (
+        <p className="mt-4 flex flex-wrap items-center gap-3 text-sm text-red-600">
+          {t('rateCards.loadError')}
+          <button
+            type="button"
+            onClick={() => load()}
+            disabled={loading}
+            className="font-semibold underline disabled:opacity-60"
+          >
+            {t('rateCards.retry')}
+          </button>
+        </p>
+      )}
+      {createError && <p className="mt-4 text-sm text-red-600">{createError}</p>}
 
       <div className="mt-6 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => create(true)}
-          disabled={creating}
+          disabled={creating || loading}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-600 text-white text-sm font-semibold disabled:opacity-60"
         >
           <Sparkles className="w-4 h-4" />
@@ -62,7 +95,7 @@ export default function RateCards() {
         <button
           type="button"
           onClick={() => create(false)}
-          disabled={creating}
+          disabled={creating || loading}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 text-sm font-semibold disabled:opacity-60"
         >
           <FileText className="w-4 h-4" />
@@ -71,7 +104,10 @@ export default function RateCards() {
       </div>
 
       <div className="mt-8 space-y-6">
-        {cards.length === 0 && !error && (
+        {pageState === 'loading' && (
+          <p className="py-10 text-center text-sm text-gray-500">{t('common.loading')}</p>
+        )}
+        {pageState === 'empty' && (
           <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-10 text-center">
             <PackageIcon />
             <p className="mt-3 text-gray-600">{t('rateCards.empty')}</p>
@@ -79,7 +115,7 @@ export default function RateCards() {
           </div>
         )}
         {cards.map((card) => (
-          <RateCardEditor key={card.id} card={card} onChange={load} />
+          <RateCardEditor key={card.id} card={card} onChange={() => load()} />
         ))}
       </div>
     </div>

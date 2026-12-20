@@ -76,6 +76,8 @@
     "subtitle": "Build your private media kit — brands only see pricing after you approve their request.",
     "defaultTitle": "My Rate Card",
     "loadError": "Could not load rate cards. Please try again.",
+    "createError": "Could not create your rate card. Please try again.",
+    "retry": "Try again",
     "useTemplate": "Use Spotena Template",
     "startBlank": "Start from Blank",
     "incomingRequests": "Incoming Requests",

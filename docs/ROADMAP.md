@@ -820,3 +820,19 @@ away from brands, and Duplicate silently copied the last saved version
   `src/server/live/moderation.ts` (`npm test`, Node built-in runner via tsx).
 - Sitemap capped at 5000 users and queries the DB per request (revalidate
   3600) — fine at current scale, revisit after 100 users.
+
+## Phase 30 — Activation: the rate-cards page tells the truth (added 2026-12-20)
+
+The /rate-cards page rendered "No rate cards yet" from its initial empty
+list, so every creator saw that flash before their cards loaded; a failed
+load looked identical to having no cards, and a failed create was
+swallowed with no message at all.
+
+- [x] Honest page states on /rate-cards: the pure, tested
+      `rateCardsPageState` (`src/lib/rateCardsPageState.ts`) shows
+      loading until the first load settles, empty only after a
+      successful zero-card load, and keeps the list on screen through
+      reloads and reload failures. Done 2026-12-20 (Day 46): load
+      failures get a retry button, create failures now show an error
+      (EN/ID/JA), and the create buttons stay disabled while loading.
+      5 new tests; `npm test` now 434 total (429 + 5 new).
