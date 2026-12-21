@@ -836,3 +836,22 @@ swallowed with no message at all.
       failures get a retry button, create failures now show an error
       (EN/ID/JA), and the create buttons stay disabled while loading.
       5 new tests; `npm test` now 434 total (429 + 5 new).
+
+## Phase 31 — Activation: the requests inbox tells the truth (added 2026-12-21)
+
+Phase 30 fixed the /rate-cards page, but the creator's brand-request
+inbox had the same lies, closer to the money: "No requests yet" flashed
+before the load finished, "publish a rate card first" warned from the
+initial empty card list even when a published card existed, and a failed
+approve/decline/archive vanished with no message.
+
+- [x] Honest page states on /rate-card-requests: the pure, tested
+      `requestsPageState` + `publishFirstWarning`
+      (`src/lib/requestsPageState.ts`) show loading until the first load
+      settles, empty only after a successful zero-request load, keep the
+      list through reload failures, and warn "publish first" only when
+      the card load succeeded with no published card. Done 2026-12-21
+      (Day 47): load failures get a retry button, approve/decline/
+      archive failures now show an error and double-clicks on the same
+      request are blocked while an action is in flight (EN/ID/JA).
+      7 new tests; `npm test` now 441 total (434 + 7 new).

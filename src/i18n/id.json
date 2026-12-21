@@ -147,6 +147,8 @@
     "reject": "Tolak",
     "archive": "Arsipkan",
     "publishFirst": "Terbitkan rate card terlebih dahulu sebelum menyetujui permintaan.",
+    "retry": "Coba lagi",
+    "actionError": "Tindakan itu tidak berhasil. Silakan coba lagi.",
     "status": {
       "pending": "Menunggu",
       "approved": "Disetujui",

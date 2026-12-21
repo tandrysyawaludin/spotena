@@ -17,6 +17,7 @@ import {
   shouldShowContractAction,
 } from '@/lib/contractBadges';
 import { phaseNeedsAttention } from '@/lib/contractWorkflow';
+import { publishFirstWarning, requestsPageState } from '@/lib/requestsPageState';
 
 export default function RateCardRequests() {
   const { t } = useTranslation();
@@ -24,16 +25,22 @@ export default function RateCardRequests() {
   const [contracts, setContracts] = useState<Record<string, Contract | null>>({});
   const [published, setPublished] = useState<RateCard[]>([]);
   const [selectedCard, setSelectedCard] = useState<Record<string, string>>({});
-  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [cardsLoading, setCardsLoading] = useState(true);
+  const [cardsLoadFailed, setCardsLoadFailed] = useState(false);
+  const [actionError, setActionError] = useState('');
+  const [actingId, setActingId] = useState('');
 
   // Plain promise chains (not async/await): every setState lives in a
-  // .then/.catch callback, so calling load() from the effect below never
-  // sets state synchronously in the effect.
-  const load = () => {
+  // .then/.catch/.finally callback, so calling these from the effect
+  // below never sets state synchronously in the effect.
+  const fetchRequests = () =>
     listReceivedRequests()
       .then(async ({ data }) => {
         const list = Array.isArray(data.requests) ? data.requests : [];
         setRequests(list);
+        setLoadFailed(false);
         const contractMap: Record<string, Contract | null> = {};
         await Promise.all(
           list.filter((r) => r.status === 'approved').map(async (r) => {
@@ -47,25 +54,54 @@ export default function RateCardRequests() {
         );
         setContracts(contractMap);
       })
-      .catch(() => {
-        setError(t('rateCardRequests.loadError'));
-      });
+      .catch(() => setLoadFailed(true))
+      .finally(() => setLoading(false));
+  const fetchCards = () =>
     listRateCards()
       .then(({ data }) => {
         const cards = Array.isArray(data.rate_cards) ? data.rate_cards : [];
         setPublished(cards.filter((c) => c.status === 'published'));
+        setCardsLoadFailed(false);
       })
-      .catch(() => setError(t('rateCardRequests.loadError')));
+      .catch(() => setCardsLoadFailed(true))
+      .finally(() => setCardsLoading(false));
+  // Reloads (retry, after an action) announce themselves; the mount
+  // effect uses the bare promise chains — loading already starts true.
+  const load = () => {
+    setLoading(true);
+    setCardsLoading(true);
+    void fetchRequests();
+    void fetchCards();
   };
+  useEffect(() => { void fetchRequests(); void fetchCards(); }, []);
 
-  useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const approve = async (id: string) => {
+  // Approve/decline/archive failures used to drop the rejected promise —
+  // the creator saw nothing change and no reason. Say so, and block
+  // double-clicks on the same request while an action is in flight.
+  const act = async (id: string, run: () => Promise<unknown>) => {
+    setActingId(id);
+    setActionError('');
+    try {
+      await run();
+      load();
+    } catch {
+      setActionError(t('rateCardRequests.actionError'));
+    } finally {
+      setActingId('');
+    }
+  };
+  const approve = (id: string) => {
     const rate_card_id = selectedCard[id];
     if (!rate_card_id) return;
-    await approveRateCardRequest(id, rate_card_id);
-    load();
+    void act(id, () => approveRateCardRequest(id, rate_card_id));
   };
+
+  const pageState = requestsPageState({ loading, loadFailed, requestCount: requests.length });
+  const showPublishFirst = publishFirstWarning({
+    cardsLoading,
+    cardsLoadFailed,
+    publishedCount: published.length,
+  });
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
@@ -75,10 +111,26 @@ export default function RateCardRequests() {
       <h1 className="mt-2 text-2xl font-bold text-gray-900">{t('rateCardRequests.title')}</h1>
       <p className="mt-1 text-sm text-gray-600">{t('rateCardRequests.subtitle')}</p>
 
-      {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
+      {(loadFailed || cardsLoadFailed) && (
+        <p className="mt-4 flex flex-wrap items-center gap-3 text-sm text-red-600">
+          {t('rateCardRequests.loadError')}
+          <button
+            type="button"
+            onClick={() => load()}
+            disabled={loading || cardsLoading}
+            className="font-semibold underline disabled:opacity-60"
+          >
+            {t('rateCardRequests.retry')}
+          </button>
+        </p>
+      )}
+      {actionError && <p className="mt-4 text-sm text-red-600">{actionError}</p>}
 
       <div className="mt-6 space-y-4">
-        {requests.length === 0 && !error && (
+        {pageState === 'loading' && (
+          <p className="py-10 text-center text-sm text-gray-500">{t('common.loading')}</p>
+        )}
+        {pageState === 'empty' && (
           <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-10 text-center">
             <Inbox className="w-10 h-10 text-gray-300 mx-auto" />
             <p className="mt-3 text-gray-600">{t('rateCardRequests.empty')}</p>
@@ -138,21 +190,22 @@ export default function RateCardRequests() {
                     size="sm"
                     onClick={() => approve(r.id)}
                     icon={<Check className="w-4 h-4" />}
-                    disabled={!selectedCard[r.id]}
+                    disabled={!selectedCard[r.id] || actingId === r.id}
                   >
                     {t('rateCardRequests.approve')}
                   </Button>
                   <Button
                     size="sm"
                     variant="danger"
-                    onClick={() => rejectRateCardRequest(r.id).then(load)}
+                    onClick={() => void act(r.id, () => rejectRateCardRequest(r.id))}
+                    disabled={actingId === r.id}
                     icon={<X className="w-4 h-4" />}
                   >
                     {t('rateCardRequests.reject')}
                   </Button>
                 </div>
               )}
-              {published.length === 0 && r.status === 'pending' && (
+              {showPublishFirst && r.status === 'pending' && (
                 <p className="mt-3 text-sm text-amber-700">{t('rateCardRequests.publishFirst')}</p>
               )}
 
@@ -162,7 +215,7 @@ export default function RateCardRequests() {
                     {actionLabel}
                   </LinkButton>
                 ) : null}
-                <Button size="sm" variant="ghost" onClick={() => archiveRateCardRequest(r.id).then(load)}>
+                <Button size="sm" variant="ghost" disabled={actingId === r.id} onClick={() => void act(r.id, () => archiveRateCardRequest(r.id))}>
                   {t('rateCardRequests.archive')}
                 </Button>
               </div>

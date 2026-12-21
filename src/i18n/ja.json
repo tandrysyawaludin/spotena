@@ -147,6 +147,8 @@
     "reject": "辞退",
     "archive": "アーカイブ",
     "publishFirst": "リクエストを承認する前に、レートカードを公開してください。",
+    "retry": "再試行",
+    "actionError": "その操作は完了しませんでした。もう一度お試しください。",
     "status": {
       "pending": "保留中",
       "approved": "承認済み",

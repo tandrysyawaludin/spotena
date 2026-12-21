@@ -147,6 +147,8 @@
     "reject": "Decline",
     "archive": "Archive",
     "publishFirst": "Publish a rate card first before you can approve requests.",
+    "retry": "Try again",
+    "actionError": "That action did not go through. Please try again.",
     "status": {
       "pending": "Pending",
       "approved": "Approved",
