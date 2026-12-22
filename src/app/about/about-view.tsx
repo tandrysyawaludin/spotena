@@ -41,6 +41,19 @@ export default function About() {
           </div>
         ))}
       </div>
+
+      <div className="mt-12">
+        <h2 className="text-lg font-semibold text-gray-900">{copy.guidesTitle}</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          {copy.guides.map(([href, label]) => (
+            <li key={href}>
+              <Link href={href} className="text-primary-600 hover:text-primary-700 underline">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -62,6 +75,14 @@ const aboutEN = {
   pillar3Desc: 'Influencers and brands can open an account, publish a rate card, and go live without a paid plan.',
   pillar4Title: 'English, Indonesian, and Japanese',
   pillar4Desc: 'The site is available in EN, ID, and JA. Word lists include English and Indonesian terms.',
+  guidesTitle: 'Creator guides',
+  guides: [
+    ['/rate-card-template', 'Free rate card template (copy-paste)'],
+    ['/rate-calculator', 'Creator rate calculator'],
+    ['/rate-card-guide', 'Creator rate card guide: what to include and how to price'],
+    ['/how-much-to-charge', 'How much to charge for a TikTok, Reel, or YouTube live mention'],
+    ['/rate-card-screenshot', "Why your rate card shouldn't be a screenshot"],
+  ] as [string, string][],
 };
 
 const aboutID = {
@@ -81,4 +102,12 @@ const aboutID = {
   pillar3Desc: 'Influencer dan brand bisa membuka akun, menerbitkan rate card, dan mulai live tanpa paket berbayar.',
   pillar4Title: 'Inggris, Indonesia, dan Jepang',
   pillar4Desc: 'Situs tersedia dalam EN, ID, dan JA. Daftar kata mencakup istilah bahasa Inggris dan Indonesia.',
+  guidesTitle: 'Panduan kreator',
+  guides: [
+    ['/rate-card-template', 'Template rate card gratis (copy-paste)'],
+    ['/rate-calculator', 'Kalkulator tarif endorsement'],
+    ['/harga-endorsement-instagram', 'Harga endorsement Instagram per tier'],
+    ['/rate-card-guide', 'Panduan rate card kreator: isi dan cara menentukan harga'],
+    ['/how-much-to-charge', 'Berapa tarif TikTok, Reel, atau mention live YouTube'],
+  ] as [string, string][],
 };
