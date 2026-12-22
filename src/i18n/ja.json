@@ -187,7 +187,10 @@
     "reviseContract": "修正して再発行",
     "endProcess": "プロセスを終了",
     "campaignBrief": "キャンペーンブリーフ",
-    "sharedRateCard": "共有レートカード"
+    "sharedRateCard": "共有レートカード",
+    "loadError": "リクエストを読み込めませんでした。",
+    "retry": "再試行",
+    "actionError": "操作に失敗しました。もう一度お試しください。"
   },
   "contracts": {
     "title": "コラボレーション契約",

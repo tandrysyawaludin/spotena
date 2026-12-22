@@ -855,3 +855,19 @@ approve/decline/archive vanished with no message.
       archive failures now show an error and double-clicks on the same
       request are blocked while an action is in flight (EN/ID/JA).
       7 new tests; `npm test` now 441 total (434 + 7 new).
+
+## Phase 32 — Activation: the brand requests page tells the truth (added 2026-12-22)
+
+Phases 30–31 fixed the creator pages, but the brand's sent-requests page
+still flashed "No requests yet" before loading, a failed load looked
+identical to having sent nothing, and a failed cancel/download vanished
+with no message — the brand side of the same first deal.
+
+- [x] Honest page states on /brand/requests: reuses the pure, tested
+      `requestsPageState` (loading until the first load settles, empty
+      only after a successful zero-request load, list kept through
+      reload failures). Done 2026-12-22 (Day 48): load failures get a
+      retry button, cancel/download failures now show an error and
+      double-clicks on the same request are blocked while an action is
+      in flight (EN/ID/JA). No new tests — the page-state logic was
+      already covered Day 47; `npm test` stays 441 total.

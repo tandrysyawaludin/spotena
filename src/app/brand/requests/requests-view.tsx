@@ -9,6 +9,7 @@ import type { Contract } from '@/api/contracts';
 import type { RateCardRequest } from '@/types';
 import RateCardSnapshotDisplay from '@/components/RateCardSnapshotDisplay';
 import { Button, LinkButton } from '@/components/Button';
+import { requestsPageState } from '@/lib/requestsPageState';
 import {
   getRequestContractPhase,
   getUnifiedRequestBadge,
@@ -19,9 +20,15 @@ export default function BrandRequests() {
   const { t } = useTranslation();
   const [requests, setRequests] = useState<RateCardRequest[]>([]);
   const [contracts, setContracts] = useState<Record<string, Contract | null>>({});
+  const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [actionError, setActionError] = useState('');
+  const [actingId, setActingId] = useState('');
 
-  const load = () => listSentRequests().then(async ({ data }) => {
-    const list = data.requests;
+  // Promise chains: setState stays in callbacks, never synchronous in effect.
+  const fetchRequests = () => listSentRequests().then(async ({ data }) => {
+    const list = Array.isArray(data.requests) ? data.requests : [];
+    setLoadFailed(false);
     setRequests(list);
     const contractMap: Record<string, Contract | null> = {};
     await Promise.all(
@@ -35,9 +42,18 @@ export default function BrandRequests() {
       }),
     );
     setContracts(contractMap);
-  });
+  }).catch(() => setLoadFailed(true)).finally(() => setLoading(false));
+  const load = () => { setLoading(true); void fetchRequests(); };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { void fetchRequests(); }, []);
+
+  const act = async (id: string, run: () => Promise<unknown>, reload = false) => {
+    setActingId(id); setActionError('');
+    try { await run(); if (reload) load(); }
+    catch { setActionError(t('brandRequests.actionError')); }
+    finally { setActingId(''); }
+  };
+  const pageState = requestsPageState({ loading, loadFailed, requestCount: requests.length });
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
@@ -46,8 +62,21 @@ export default function BrandRequests() {
       </LinkButton>
       <h1 className="mt-2 text-2xl font-bold text-gray-900">{t('brandRequests.title')}</h1>
 
+      {loadFailed && (
+        <p className="mt-4 flex flex-wrap items-center gap-3 text-sm text-red-600">
+          {t('brandRequests.loadError')}
+          <button type="button" onClick={() => load()} disabled={loading} className="font-semibold underline disabled:opacity-60">
+            {t('brandRequests.retry')}
+          </button>
+        </p>
+      )}
+      {actionError && <p className="mt-4 text-sm text-red-600">{actionError}</p>}
+
       <div className="mt-6 space-y-4">
-        {requests.length === 0 && (
+        {pageState === 'loading' && (
+          <p className="py-10 text-center text-sm text-gray-500">{t('common.loading')}</p>
+        )}
+        {pageState === 'empty' && (
           <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-10 text-center text-sm text-gray-500">
             {t('brandRequests.empty')}
           </div>
@@ -86,7 +115,7 @@ export default function BrandRequests() {
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {r.status === 'pending' && (
-                  <Button size="sm" variant="danger" onClick={() => cancelRateCardRequest(r.id).then(load)}>
+                  <Button size="sm" variant="danger" disabled={actingId === r.id} onClick={() => void act(r.id, () => cancelRateCardRequest(r.id), true)}>
                     {t('brandRequests.cancel')}
                   </Button>
                 )}
@@ -95,7 +124,8 @@ export default function BrandRequests() {
                     <Button
                       size="sm"
                       variant="secondary"
-                      onClick={() => downloadRateCard(r.id)}
+                      disabled={actingId === r.id}
+                      onClick={() => void act(r.id, () => downloadRateCard(r.id))}
                       icon={<Download className="w-4 h-4" />}
                     >
                       {t('brandRequests.download')}

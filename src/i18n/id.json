@@ -187,7 +187,10 @@
     "reviseContract": "Perbaiki & rilis ulang",
     "endProcess": "Akhiri proses",
     "campaignBrief": "Brief kampanye",
-    "sharedRateCard": "Rate card yang dibagikan"
+    "sharedRateCard": "Rate card yang dibagikan",
+    "loadError": "Permintaanmu gagal dimuat.",
+    "retry": "Coba lagi",
+    "actionError": "Tindakan itu gagal. Silakan coba lagi."
   },
   "contracts": {
     "title": "Kontrak kolaborasi",

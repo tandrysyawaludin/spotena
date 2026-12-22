@@ -187,7 +187,10 @@
     "reviseContract": "Revise & re-release",
     "endProcess": "End process",
     "campaignBrief": "Campaign brief",
-    "sharedRateCard": "Shared rate card"
+    "sharedRateCard": "Shared rate card",
+    "loadError": "Could not load your requests.",
+    "retry": "Retry",
+    "actionError": "That action failed. Please try again."
   },
   "contracts": {
     "title": "Collaboration contract",
