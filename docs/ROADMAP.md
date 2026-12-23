@@ -871,3 +871,22 @@ with no message — the brand side of the same first deal.
       double-clicks on the same request are blocked while an action is
       in flight (EN/ID/JA). No new tests — the page-state logic was
       already covered Day 47; `npm test` stays 441 total.
+
+## Phase 33 — Activation: the brand dashboard tells the truth (added 2026-12-23)
+
+Phases 30–32 fixed the list pages, but the brand dashboard still
+defaulted completion to 'incomplete' and verification to 'unverified':
+every brand was told to complete their profile and shown as unverified
+until the load finished, and a failed load (swallowed by an empty
+catch) left both wrong claims up permanently. The page was also
+hardcoded English while the rest of the brand flow is trilingual.
+
+- [x] Honest status states on /brand/dashboard: the pure, tested
+      `showCompleteProfileBanner` + `verificationStatusDisplay`
+      (`src/lib/brandDashboardState.ts`) show the complete-profile
+      banner only after a successful load says incomplete, and the
+      verification card reads loading / unknown instead of a guessed
+      'unverified'. Done 2026-12-23 (Day 49): load failures get a
+      retry button, and the whole page now renders from EN/ID/JA
+      `brandDashboard` i18n keys. 9 new tests; `npm test` now 450
+      total (441 + 9 new).

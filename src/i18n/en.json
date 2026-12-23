@@ -176,6 +176,25 @@
     "reviewContract": "Review contract",
     "signContract": "Sign contract"
   },
+  "brandDashboard": {
+    "title": "Brand Dashboard",
+    "verifyEmailTitle": "Verify your email to request rate cards.",
+    "resend": "Resend verification email",
+    "resendError": "Could not resend verification email.",
+    "resendSent": "Check your inbox for a confirmation link.",
+    "completeProfile": "Complete your company profile so influencers can evaluate your requests.",
+    "completeProfileAction": "Complete Profile",
+    "loadError": "Could not load your brand profile.",
+    "retry": "Retry",
+    "statusLoading": "loading…",
+    "statusUnknown": "unknown",
+    "myProfile": "My Profile",
+    "myProfileDesc": "Company details shown to influencers",
+    "requests": "Rate Card Requests",
+    "requestsDesc": "Track sent requests and approved rate cards",
+    "getVerified": "Get Verified",
+    "status": "Status: {{status}}"
+  },
   "brandRequests": {
     "title": "Rate Card Requests",
     "back": "Dashboard",

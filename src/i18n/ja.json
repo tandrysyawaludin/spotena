@@ -176,6 +176,25 @@
     "reviewContract": "契約を確認",
     "signContract": "契約に署名"
   },
+  "brandDashboard": {
+    "title": "ブランドダッシュボード",
+    "verifyEmailTitle": "レートカードをリクエストするにはメール認証が必要です。",
+    "resend": "認証メールを再送信",
+    "resendError": "認証メールを再送信できませんでした。",
+    "resendSent": "確認リンクをメールでご確認ください。",
+    "completeProfile": "インフルエンサーがリクエストを評価できるよう、会社プロフィールを完成させてください。",
+    "completeProfileAction": "プロフィールを完成",
+    "loadError": "ブランドプロフィールを読み込めませんでした。",
+    "retry": "再試行",
+    "statusLoading": "読み込み中…",
+    "statusUnknown": "不明",
+    "myProfile": "マイプロフィール",
+    "myProfileDesc": "インフルエンサーに表示される会社情報",
+    "requests": "レートカードリクエスト",
+    "requestsDesc": "送信したリクエストと承認済みレートカードを確認",
+    "getVerified": "認証を受ける",
+    "status": "ステータス: {{status}}"
+  },
   "brandRequests": {
     "title": "レートカードリクエスト",
     "back": "ダッシュボード",

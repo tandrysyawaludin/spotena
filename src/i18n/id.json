@@ -176,6 +176,25 @@
     "reviewContract": "Tinjau kontrak",
     "signContract": "Tandatangani kontrak"
   },
+  "brandDashboard": {
+    "title": "Dashboard Brand",
+    "verifyEmailTitle": "Verifikasi emailmu untuk meminta rate card.",
+    "resend": "Kirim ulang email verifikasi",
+    "resendError": "Email verifikasi gagal dikirim ulang.",
+    "resendSent": "Periksa kotak masukmu untuk tautan konfirmasi.",
+    "completeProfile": "Lengkapi profil perusahaanmu agar kreator bisa menilai permintaanmu.",
+    "completeProfileAction": "Lengkapi Profil",
+    "loadError": "Profil brand-mu gagal dimuat.",
+    "retry": "Coba lagi",
+    "statusLoading": "memuat…",
+    "statusUnknown": "tidak diketahui",
+    "myProfile": "Profil Saya",
+    "myProfileDesc": "Detail perusahaan yang ditampilkan ke kreator",
+    "requests": "Permintaan Rate Card",
+    "requestsDesc": "Lacak permintaan terkirim dan rate card yang disetujui",
+    "getVerified": "Dapatkan Verifikasi",
+    "status": "Status: {{status}}"
+  },
   "brandRequests": {
     "title": "Permintaan Rate Card",
     "back": "Dashboard",
