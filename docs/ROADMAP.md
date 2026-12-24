@@ -890,3 +890,20 @@ hardcoded English while the rest of the brand flow is trilingual.
       retry button, and the whole page now renders from EN/ID/JA
       `brandDashboard` i18n keys. 9 new tests; `npm test` now 450
       total (441 + 9 new).
+
+## Phase 34 — Activation: the brand profile form can't wipe itself (added 2026-12-24)
+
+Phase 33 fixed the brand dashboard, but the profile form it links to
+still rendered an editable, saveable empty form before the load
+settled — and left it that way after a failed load, so saving could
+overwrite a complete profile with blanks. "Completion:" also sat
+blank, and the page was hardcoded English.
+
+- [x] Honest form states on /brand/profile: the pure, tested
+      `brandProfileFormState` + `canSaveBrandProfile` +
+      `completionDisplay` (`src/lib/brandProfileState.ts`) keep the
+      form hidden until a load succeeds, show loading / unknown
+      instead of a blank completion, and block double-saves. Done
+      2026-12-24 (Day 50): load failures get a retry button, and the
+      whole page now renders from EN/ID/JA `brandProfile` i18n keys.
+      9 new tests; `npm test` now 459 total (450 + 9 new).
