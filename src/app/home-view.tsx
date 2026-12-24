@@ -96,7 +96,17 @@ function MoreFeatureCard({
 }
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const guides: [string, string][] = [
+    ['/rate-card-template', t('home.guideTemplate')],
+    ['/rate-calculator', t('home.guideCalculator')],
+    ['/rate-card-guide', t('home.guideRateCard')],
+    ['/how-much-to-charge', t('home.guideCharge')],
+    [
+      i18n.language.startsWith('id') ? '/harga-endorsement-instagram' : '/rate-card-screenshot',
+      t('home.guideScreenshot'),
+    ],
+  ];
 
 
   return (
@@ -345,6 +355,19 @@ export default function Home() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <h2 className="text-2xl font-bold text-gray-900 text-center">{t('home.guidesTitle')}</h2>
+        <ul className="mt-6 space-y-3 text-center">
+          {guides.map(([href, label]) => (
+            <li key={href}>
+              <Link href={href} className="text-primary-600 font-medium hover:text-primary-700 hover:underline">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* CTA */}
