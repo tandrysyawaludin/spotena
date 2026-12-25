@@ -531,6 +531,7 @@
     "emptyTitle": "Belum ada live saat ini",
     "emptySubtitle": "Jadilah yang pertama mulai live — tempelkan URL YouTube dan mulai chat yang sehat dalam hitungan detik.",
     "emptyClaimPage": "Klaim halamanmu",
+    "moderationGuide": "Cara moderasi chat live Spotena memblokir scam",
     "errors": {
       "disallowAlphabet": "Host menonaktifkan huruf di chat.",
       "disallowNumeric": "Host menonaktifkan angka di chat.",

@@ -42,6 +42,12 @@ export default function LiveBrowse({ initialStreams }: { initialStreams: Stream[
           <p className="mt-1 text-sm text-gray-500 flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-emerald-600" /> {t('live.browseSubtitle')}
           </p>
+          <Link
+            href="/live-chat-moderation"
+            className="mt-1 inline-block text-sm font-medium text-primary-600 hover:underline"
+          >
+            {t('live.moderationGuide')}
+          </Link>
         </div>
         {user ? (
           <Link
