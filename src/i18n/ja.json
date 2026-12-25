@@ -220,6 +220,28 @@
     "location": "所在地",
     "logoUrl": "ロゴURL"
   },
+  "brandVerification": {
+    "back": "ダッシュボード",
+    "title": "認証を取得",
+    "status": "ステータス: {{status}}",
+    "statusLoading": "読み込み中…",
+    "statusUnknown": "不明",
+    "loading": "認証ステータスを読み込んでいます…",
+    "loadError": "認証ステータスを読み込めませんでした。",
+    "retry": "再試行",
+    "reason": "理由: {{reason}}",
+    "submitted": "認証を送信しました。",
+    "submitFailed": "送信に失敗しました。",
+    "submit": "認証を送信",
+    "submitting": "送信中…",
+    "legalCompanyName": "法人名",
+    "tradeName": "ブランド名・商号",
+    "businessType": "業種",
+    "registeredAddress": "登記住所",
+    "website": "ウェブサイト",
+    "authorizedRep": "正式代表者",
+    "documentUrls": "書類URL（1行に1つ）"
+  },
   "brandRequests": {
     "title": "レートカードリクエスト",
     "back": "ダッシュボード",

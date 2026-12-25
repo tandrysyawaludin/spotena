@@ -220,6 +220,28 @@
     "location": "Lokasi",
     "logoUrl": "URL Logo"
   },
+  "brandVerification": {
+    "back": "Dashboard",
+    "title": "Dapatkan Verifikasi",
+    "status": "Status: {{status}}",
+    "statusLoading": "memuat…",
+    "statusUnknown": "tidak diketahui",
+    "loading": "Memuat status verifikasimu…",
+    "loadError": "Status verifikasimu gagal dimuat.",
+    "retry": "Coba lagi",
+    "reason": "Alasan: {{reason}}",
+    "submitted": "Verifikasi terkirim.",
+    "submitFailed": "Pengiriman gagal.",
+    "submit": "Kirim Verifikasi",
+    "submitting": "Mengirim…",
+    "legalCompanyName": "Nama Legal Perusahaan",
+    "tradeName": "Nama Brand atau Dagang",
+    "businessType": "Jenis Usaha",
+    "registeredAddress": "Alamat Terdaftar",
+    "website": "Situs Web",
+    "authorizedRep": "Perwakilan Resmi",
+    "documentUrls": "URL Dokumen (satu per baris)"
+  },
   "brandRequests": {
     "title": "Permintaan Rate Card",
     "back": "Dashboard",

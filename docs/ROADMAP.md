@@ -907,3 +907,24 @@ blank, and the page was hardcoded English.
       2026-12-24 (Day 50): load failures get a retry button, and the
       whole page now renders from EN/ID/JA `brandProfile` i18n keys.
       9 new tests; `npm test` now 459 total (450 + 9 new).
+
+## Phase 35 — Activation: brand verification tells the truth (added 2026-12-25)
+
+Phase 34 fixed the brand profile form, but the verification page it
+sits beside still defaulted the status to 'unverified' and rendered
+an editable, submittable empty form before the load settled — and
+left it that way after a failed load, so a verified brand was told
+it was unverified and submitting could overwrite a complete saved
+submission with blanks. The page was also hardcoded English, a
+failed submit rendered in the green success style, and double
+submits were not blocked.
+
+- [x] Honest form states on /brand/verification: the pure, tested
+      `brandVerificationFormState` + `canSubmitBrandVerification` +
+      `verificationStatusDisplay` (`src/lib/brandVerificationState.ts`)
+      keep the form hidden until a load succeeds, show loading /
+      unknown instead of a guessed 'unverified', and block
+      double-submits. Done 2026-12-25 (Day 51): load failures get a
+      retry button, submit failures show as errors, and the whole
+      page now renders from EN/ID/JA `brandVerification` i18n keys.
+      9 new tests; `npm test` now 468 total (459 + 9 new).

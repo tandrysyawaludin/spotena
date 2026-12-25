@@ -220,6 +220,28 @@
     "location": "Location",
     "logoUrl": "Logo URL"
   },
+  "brandVerification": {
+    "back": "Dashboard",
+    "title": "Get Verified",
+    "status": "Status: {{status}}",
+    "statusLoading": "loading…",
+    "statusUnknown": "unknown",
+    "loading": "Loading your verification status…",
+    "loadError": "Could not load your verification status.",
+    "retry": "Retry",
+    "reason": "Reason: {{reason}}",
+    "submitted": "Verification submitted.",
+    "submitFailed": "Submission failed.",
+    "submit": "Submit Verification",
+    "submitting": "Submitting…",
+    "legalCompanyName": "Legal Company Name",
+    "tradeName": "Brand or Trade Name",
+    "businessType": "Business Type",
+    "registeredAddress": "Registered Address",
+    "website": "Website",
+    "authorizedRep": "Authorized Representative",
+    "documentUrls": "Document URLs (one per line)"
+  },
   "brandRequests": {
     "title": "Rate Card Requests",
     "back": "Dashboard",
