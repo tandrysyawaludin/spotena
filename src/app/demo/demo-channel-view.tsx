@@ -56,6 +56,11 @@ export default function DemoChannelView() {
           <div className="mt-8 pt-8 border-t border-gray-100">
             <h2 className="text-lg font-semibold text-gray-900">{t('demo.rateCardHeading')}</h2>
             <p className="mt-2 text-sm text-gray-600">{t('demo.rateCardNote')}</p>
+            <p className="mt-2 text-sm">
+              <Link href="/rate-card-template" className="text-primary-600 font-medium hover:text-primary-700">
+                {t('demo.templateLink')}
+              </Link>
+            </p>
             <div className="mt-4">
               <RateCardSnapshotDisplay
                 snapshot={{

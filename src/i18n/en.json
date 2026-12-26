@@ -692,7 +692,8 @@
     "claimCta": "Claim your own page",
     "claimHint": "Free — your name, your prices, your rules.",
     "footerNote": "This is a demo with a fictional creator.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "templateLink": "Start from the free rate card template →"
   },
   "funding": {
     "nav": "Videos",
