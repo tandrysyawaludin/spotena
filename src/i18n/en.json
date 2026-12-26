@@ -612,7 +612,16 @@
     "uploadPhoto": "Upload Photo",
     "maxSize": "Max 5MB",
     "invalidImage": "Please select an image file",
-    "fileTooLarge": "File too large (max 5MB)"
+    "fileTooLarge": "File too large (max 5MB)",
+    "usernameInvalid": "Username must be 3–32 characters: lowercase letters, numbers, _ and -.",
+    "usernameReserved": "That name is reserved by Spotena. Pick another username.",
+    "usernameChecking": "Checking if that name is free…",
+    "usernameAvailable": "That name is free — it will be yours when you save.",
+    "usernameTaken": "That name is already taken. Pick another username.",
+    "usernameSuggestions": "Try one of these — checked free:",
+    "rateCardsTitle": "Rate cards",
+    "rateCardsBody": "Create and manage rate card templates for brand requests.",
+    "rateCardsLink": "Manage rate cards →"
   },
   "onboarding": {
     "title": "Set up your channel",

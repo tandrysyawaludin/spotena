@@ -928,3 +928,24 @@ submits were not blocked.
       retry button, submit failures show as errors, and the whole
       page now renders from EN/ID/JA `brandVerification` i18n keys.
       9 new tests; `npm test` now 468 total (459 + 9 new).
+
+## Phase 36 — Activation: renaming tells the truth (added 2026-12-26)
+
+Phases 18–21 check a name live while claiming it, and Phases 30–35 made
+the creator/brand pages honest, but /profile still judged a rename only
+at Save: a short, reserved, or taken name failed with a generic English
+server error, and clearing the field saved silently under the old name
+(the API treats '' as unchanged). The rate-cards card on the page was
+also hardcoded English.
+
+- [x] Live username check on /profile: the pure, tested
+      `profileUsernameChange` + `shouldCheckProfileUsername` +
+      `canSaveProfile` (`src/lib/profileUsernameState.ts`) reuse the
+      Phase 19 availability endpoint and Phase 21 suggestions.
+      Done 2026-12-26 (Day 52): the current name reads 'unchanged'
+      (never "taken" by oneself), invalid/reserved/taken/checking
+      block Save with EN/ID/JA copy, verified suggestions appear when
+      taken, an untrusted check stays advisory, and Save also waits
+      out an avatar upload. The rate-cards card now renders from
+      EN/ID/JA `profile` i18n keys. 9 new tests; `npm test` now 477
+      total (468 + 9 new).

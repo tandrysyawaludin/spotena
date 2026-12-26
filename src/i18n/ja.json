@@ -586,7 +586,16 @@
     "uploadPhoto": "画像をアップロード",
     "maxSize": "最大 5MB",
     "invalidImage": "画像ファイルを選択してください",
-    "fileTooLarge": "ファイルが大きすぎます（最大 5MB）"
+    "fileTooLarge": "ファイルが大きすぎます（最大 5MB）",
+    "usernameInvalid": "ユーザー名は3〜32文字で、小文字、数字、_、- が使えます。",
+    "usernameReserved": "その名前はSpotenaで予約されています。別のユーザー名を選んでください。",
+    "usernameChecking": "その名前が使えるか確認しています…",
+    "usernameAvailable": "その名前は使えます。保存するとあなたのものになります。",
+    "usernameTaken": "その名前はすでに使われています。別のユーザー名を選んでください。",
+    "usernameSuggestions": "空いている候補はこちら：",
+    "rateCardsTitle": "レートカード",
+    "rateCardsBody": "ブランドからの依頼に使うレートカードを作成・管理できます。",
+    "rateCardsLink": "レートカードを管理 →"
   },
   "onboarding": {
     "title": "チャンネルをセットアップ",

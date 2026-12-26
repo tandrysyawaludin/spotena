@@ -11,6 +11,14 @@ import ChannelThemeEditor from '@/components/ChannelThemeEditor';
 import { userHasRole } from '@/lib/accountRole';
 import { trackFunnelEvent } from '@/lib/analytics';
 import { markChannelShared } from '@/lib/onboardingShared';
+import {
+  canSaveProfile,
+  profileUsernameChange,
+  shouldCheckProfileUsername,
+} from '@/lib/profileUsernameState';
+import { canonicalizeUsernameCandidate } from '@/lib/username';
+import { useUsernameAvailability } from '@/components/useUsernameAvailability';
+import UsernameSuggestions from '@/components/UsernameSuggestions';
 
 export default function Profile() {
   const { t } = useTranslation();
@@ -30,6 +38,27 @@ export default function Profile() {
 
   const update = (field: string, value: string) =>
     setForm((prev) => ({ ...prev, [field]: value }));
+
+  // Renaming gets the same live check as claiming (Phases 18–21): a
+  // short/reserved/taken name is caught while typing, not after Save,
+  // and clearing the field no longer saves silently under the old name.
+  // The current name is 'unchanged' (never "taken" by oneself); an
+  // untrusted check ('unknown') stays advisory — the server decides.
+  const usernameCandidate = canonicalizeUsernameCandidate(form.username);
+  const usernameAvailability = useUsernameAvailability(
+    usernameCandidate,
+    shouldCheckProfileUsername({
+      editing,
+      currentUsername: user?.username ?? '',
+      candidate: form.username,
+    }),
+  );
+  const usernameChange = profileUsernameChange({
+    currentUsername: user?.username ?? '',
+    candidate: form.username,
+    availability: usernameAvailability,
+  });
+  const saveAllowed = canSaveProfile({ change: usernameChange, saving, uploading });
 
   // window.location.origin is a browser-only value: read it through
   // useSyncExternalStore so the server render ('') and hydration agree, and
@@ -101,6 +130,7 @@ export default function Profile() {
   };
 
   const handleSave = async () => {
+    if (!saveAllowed) return;
     setSaving(true);
     setError('');
     try {
@@ -224,7 +254,30 @@ export default function Profile() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.username')}</label>
             <input type="text" value={form.username} onChange={(e) => update('username', e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''))}
+              aria-invalid={usernameChange === 'invalid' || usernameChange === 'reserved' || usernameChange === 'taken'}
+              aria-describedby="profile-username-status" autoCapitalize="none" autoCorrect="off" spellCheck={false}
               className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none" />
+            <p id="profile-username-status" aria-live="polite" className={`mt-1 text-xs ${usernameChange === 'invalid' || usernameChange === 'reserved' || usernameChange === 'taken' ? 'text-red-600' : 'text-gray-500'}`}>
+              {usernameChange === 'invalid'
+                ? t('profile.usernameInvalid')
+                : usernameChange === 'reserved'
+                  ? t('profile.usernameReserved')
+                  : usernameChange === 'taken'
+                    ? t('profile.usernameTaken')
+                    : usernameChange === 'available'
+                      ? t('profile.usernameAvailable')
+                      : usernameChange === 'checking'
+                        ? t('profile.usernameChecking')
+                        : ''}
+            </p>
+            {usernameChange === 'taken' && (
+              <UsernameSuggestions
+                candidate={usernameCandidate}
+                label={t('profile.usernameSuggestions')}
+                variant="light"
+                onPick={(username) => update('username', username)}
+              />
+            )}
           </div>
 
           <div>
@@ -234,7 +287,7 @@ export default function Profile() {
           </div>
 
           <div className="flex gap-3">
-            <button onClick={handleSave} disabled={saving}
+            <button onClick={handleSave} disabled={!saveAllowed}
               className="flex items-center gap-2 bg-primary-600 text-white px-6 py-2.5 rounded-xl font-medium hover:bg-primary-700 disabled:opacity-50 transition-colors">
               <Save className="w-4 h-4" /> {saving ? t('common.loading') : t('common.save')}
             </button>
@@ -246,10 +299,10 @@ export default function Profile() {
         </div>
       )}
       <div className="mt-8 bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-gray-900">Rate cards</h2>
-        <p className="mt-2 text-sm text-gray-600">Create and manage rate card templates for brand requests.</p>
+        <h2 className="text-lg font-semibold text-gray-900">{t('profile.rateCardsTitle')}</h2>
+        <p className="mt-2 text-sm text-gray-600">{t('profile.rateCardsBody')}</p>
         <Link href="/rate-cards" className="inline-block mt-4 text-sm font-semibold text-primary-600 hover:text-primary-700">
-          Manage rate cards →
+          {t('profile.rateCardsLink')}
         </Link>
       </div>
       {userHasRole(user, 'influencer') && (

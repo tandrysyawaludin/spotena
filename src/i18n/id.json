@@ -586,7 +586,16 @@
     "uploadPhoto": "Unggah Foto",
     "maxSize": "Maks 5MB",
     "invalidImage": "Mohon pilih file gambar",
-    "fileTooLarge": "Ukuran file terlalu besar (maks 5MB)"
+    "fileTooLarge": "Ukuran file terlalu besar (maks 5MB)",
+    "usernameInvalid": "Username harus 3–32 karakter: huruf kecil, angka, _ dan -.",
+    "usernameReserved": "Nama itu dipakai Spotena. Pilih username lain.",
+    "usernameChecking": "Mengecek apakah nama itu tersedia…",
+    "usernameAvailable": "Nama itu tersedia — akan jadi milikmu saat kamu simpan.",
+    "usernameTaken": "Nama itu sudah dipakai. Pilih username lain.",
+    "usernameSuggestions": "Coba salah satu ini — sudah dicek tersedia:",
+    "rateCardsTitle": "Rate card",
+    "rateCardsBody": "Buat dan kelola template rate card untuk permintaan brand.",
+    "rateCardsLink": "Kelola rate card →"
   },
   "onboarding": {
     "title": "Siapkan channel kamu",
