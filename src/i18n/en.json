@@ -242,6 +242,16 @@
     "authorizedRep": "Authorized Representative",
     "documentUrls": "Document URLs (one per line)"
   },
+  "signatures": {
+    "title": "Signature history",
+    "subtitle": "Every signature you make on Spotena is recorded with a unique ID you can verify publicly.",
+    "loading": "Loading your signatures…",
+    "loadError": "Could not load your signature history.",
+    "retry": "Retry",
+    "empty": "No signatures yet.",
+    "contract": "Contract: {{code}}",
+    "verify": "Verify document →"
+  },
   "brandRequests": {
     "title": "Rate Card Requests",
     "back": "Dashboard",

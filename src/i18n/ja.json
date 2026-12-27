@@ -242,6 +242,16 @@
     "authorizedRep": "正式代表者",
     "documentUrls": "書類URL（1行に1つ）"
   },
+  "signatures": {
+    "title": "署名履歴",
+    "subtitle": "Spotenaで作成した署名はすべて、公開で確認できる固有IDとともに記録されます。",
+    "loading": "署名を読み込んでいます…",
+    "loadError": "署名履歴を読み込めませんでした。",
+    "retry": "再試行",
+    "empty": "まだ署名はありません。",
+    "contract": "契約: {{code}}",
+    "verify": "ドキュメントを確認 →"
+  },
   "brandRequests": {
     "title": "レートカードリクエスト",
     "back": "ダッシュボード",

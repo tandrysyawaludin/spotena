@@ -242,6 +242,16 @@
     "authorizedRep": "Perwakilan Resmi",
     "documentUrls": "URL Dokumen (satu per baris)"
   },
+  "signatures": {
+    "title": "Riwayat tanda tangan",
+    "subtitle": "Setiap tanda tangan yang kamu buat di Spotena tercatat dengan ID unik yang bisa diverifikasi publik.",
+    "loading": "Memuat tanda tangan kamu…",
+    "loadError": "Tidak bisa memuat riwayat tanda tangan kamu.",
+    "retry": "Coba lagi",
+    "empty": "Belum ada tanda tangan.",
+    "contract": "Kontrak: {{code}}",
+    "verify": "Verifikasi dokumen →"
+  },
   "brandRequests": {
     "title": "Permintaan Rate Card",
     "back": "Dashboard",

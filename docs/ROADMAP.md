@@ -949,3 +949,20 @@ also hardcoded English.
       out an avatar upload. The rate-cards card now renders from
       EN/ID/JA `profile` i18n keys. 9 new tests; `npm test` now 477
       total (468 + 9 new).
+
+## Phase 37 — Activation: signature history tells the truth (added 2026-12-27)
+
+Phases 30–36 made the creator/brand pages honest, but /signatures still
+turned a failed or malformed load into an empty list — a creator who had
+signed contracts was told "No signatures yet." The page was also
+hardcoded English.
+
+- [x] Honest page states on /signatures: the pure, tested
+      `signaturesPageState` + `parseSignatureHistory`
+      (`src/lib/signaturesPageState.ts`) show empty only after a
+      successful zero-signature load, treat a malformed payload as a
+      failed load (not an empty history), and keep the list through a
+      reload failure. Done 2026-12-27 (Day 53): load failures get a
+      retry button, and the whole page now renders from EN/ID/JA
+      `signatures` i18n keys. 8 new tests; `npm test` now 485 total
+      (477 + 8 new).
