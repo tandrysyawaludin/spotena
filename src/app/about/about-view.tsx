@@ -82,6 +82,7 @@ const aboutEN = {
     ['/rate-card-guide', 'Creator rate card guide: what to include and how to price'],
     ['/how-much-to-charge', 'How much to charge for a TikTok, Reel, or YouTube live mention'],
     ['/rate-card-screenshot', "Why your rate card shouldn't be a screenshot"],
+    ['/live-chat-moderation', 'YouTube live chat moderation: block scam comments'],
   ] as [string, string][],
 };
 
@@ -109,5 +110,6 @@ const aboutID = {
     ['/harga-endorsement-instagram', 'Harga endorsement Instagram per tier'],
     ['/rate-card-guide', 'Panduan rate card kreator: isi dan cara menentukan harga'],
     ['/how-much-to-charge', 'Berapa tarif TikTok, Reel, atau mention live YouTube'],
+    ['/live-chat-moderation', 'Moderasi chat live YouTube: blokir komentar scam'],
   ] as [string, string][],
 };

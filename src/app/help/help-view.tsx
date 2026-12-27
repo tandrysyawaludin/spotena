@@ -102,6 +102,7 @@ export default function HelpCenter() {
               ['/harga-endorsement-instagram', 'Harga endorsement Instagram per tier'],
               ['/rate-card-guide', 'Cara membuat rate card untuk kreator'],
               ['/how-much-to-charge', 'Berapa tarif TikTok, Reel, dan live YouTube?'],
+              ['/live-chat-moderation', 'Moderasi chat live YouTube: blokir komentar scam'],
             ]
           : [
               ['/rate-card-template', 'Free rate card template (copy-paste)'],
@@ -109,6 +110,7 @@ export default function HelpCenter() {
               ['/rate-card-guide', 'Creator rate card guide: what to include, how to price'],
               ['/how-much-to-charge', 'How much to charge for a TikTok, Reel, or YouTube live mention'],
               ['/rate-card-screenshot', "Why your rate card shouldn't be a screenshot"],
+              ['/live-chat-moderation', 'YouTube live chat moderation: block scam comments'],
             ]
         ).map(([href, label]) => (
           <li key={href}>
