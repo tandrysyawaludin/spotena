@@ -252,6 +252,24 @@
     "contract": "契約: {{code}}",
     "verify": "ドキュメントを確認 →"
   },
+  "verifyContract": {
+    "loading": "このコードを確認しています…",
+    "notFoundTitle": "確認に失敗しました",
+    "notFound": "このコードはSpotenaの記録に見つかりませんでした。文書が偽造または改変されている可能性があります。",
+    "loadErrorTitle": "このコードを確認できませんでした",
+    "loadError": "現在Spotenaの記録に接続できないため、このコードは確認も却下もされていません。もう一度お試しください。",
+    "retry": "再試行",
+    "back": "Spotenaに戻る",
+    "authenticTitle": "本物のSpotena契約",
+    "authentic": "この文書はSpotenaの署名台帳に登録されています。",
+    "title": "タイトル",
+    "brand": "ブランド",
+    "influencer": "インフルエンサー",
+    "status": "ステータス",
+    "released": "発行日時",
+    "auditTrail": "署名の監査証跡",
+    "noSignatures": "まだ署名は記録されていません。"
+  },
   "brandRequests": {
     "title": "レートカードリクエスト",
     "back": "ダッシュボード",

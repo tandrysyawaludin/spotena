@@ -252,6 +252,24 @@
     "contract": "Kontrak: {{code}}",
     "verify": "Verifikasi dokumen →"
   },
+  "verifyContract": {
+    "loading": "Memeriksa kode ini…",
+    "notFoundTitle": "Verifikasi gagal",
+    "notFound": "Kode ini tidak ditemukan di catatan Spotena. Dokumennya mungkin palsu atau sudah diubah.",
+    "loadErrorTitle": "Tidak bisa memeriksa kode ini",
+    "loadError": "Kami tidak bisa menjangkau catatan Spotena saat ini, jadi kode ini belum terkonfirmasi maupun ditolak. Silakan coba lagi.",
+    "retry": "Coba lagi",
+    "back": "Kembali ke Spotena",
+    "authenticTitle": "Kontrak Spotena asli",
+    "authentic": "Dokumen ini terdaftar di buku catatan tanda tangan Spotena.",
+    "title": "Judul",
+    "brand": "Brand",
+    "influencer": "Influencer",
+    "status": "Status",
+    "released": "Diterbitkan",
+    "auditTrail": "Jejak audit tanda tangan",
+    "noSignatures": "Belum ada tanda tangan tercatat."
+  },
   "brandRequests": {
     "title": "Permintaan Rate Card",
     "back": "Dashboard",

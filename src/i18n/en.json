@@ -252,6 +252,24 @@
     "contract": "Contract: {{code}}",
     "verify": "Verify document →"
   },
+  "verifyContract": {
+    "loading": "Checking this code…",
+    "notFoundTitle": "Verification failed",
+    "notFound": "This code was not found in Spotena records. The document may be forged or altered.",
+    "loadErrorTitle": "Could not check this code",
+    "loadError": "We could not reach Spotena's records just now, so this code is neither confirmed nor rejected. Please try again.",
+    "retry": "Retry",
+    "back": "Back to Spotena",
+    "authenticTitle": "Authentic Spotena contract",
+    "authentic": "This document is registered in Spotena's signature ledger.",
+    "title": "Title",
+    "brand": "Brand",
+    "influencer": "Influencer",
+    "status": "Status",
+    "released": "Released",
+    "auditTrail": "Signature audit trail",
+    "noSignatures": "No signatures recorded yet."
+  },
   "brandRequests": {
     "title": "Rate Card Requests",
     "back": "Dashboard",

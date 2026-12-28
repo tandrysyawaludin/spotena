@@ -966,3 +966,20 @@ hardcoded English.
       retry button, and the whole page now renders from EN/ID/JA
       `signatures` i18n keys. 8 new tests; `npm test` now 485 total
       (477 + 8 new).
+
+## Phase 38 — Activation: contract verification tells the truth (added 2026-12-28)
+
+Phases 30–37 made the creator/brand pages honest, but the public
+/verify/[code] page — the page a brand opens to check a contract is
+real — turned every failure into "Verification failed … may be
+forged": a network error or server hiccup accused a genuine contract
+of being forged. The page was also hardcoded English.
+
+- [x] Honest page states on /verify/[code]: the pure, tested
+      `verifyPageState` + `verifyOutcomeForError` + `parseVerification`
+      (`src/lib/verifyPageState.ts`) say not-found only on the API's
+      explicit 404, treat network/server failures and malformed
+      payloads as "could not check" with a retry, and keep a verified
+      contract on screen through a reload. Done 2026-12-28 (Day 54):
+      the whole page now renders from EN/ID/JA `verifyContract` i18n
+      keys. 8 new tests; `npm test` now 493 total (485 + 8 new).
