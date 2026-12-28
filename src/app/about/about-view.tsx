@@ -110,6 +110,7 @@ const aboutID = {
     ['/harga-endorsement-instagram', 'Harga endorsement Instagram per tier'],
     ['/rate-card-guide', 'Panduan rate card kreator: isi dan cara menentukan harga'],
     ['/how-much-to-charge', 'Berapa tarif TikTok, Reel, atau mention live YouTube'],
+    ['/rate-card-screenshot', 'Kenapa rate card kamu jangan cuma screenshot'],
     ['/live-chat-moderation', 'Moderasi chat live YouTube: blokir komentar scam'],
   ] as [string, string][],
 };
