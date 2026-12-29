@@ -326,7 +326,10 @@
     "awaitingBrandSign": "The creator accepted the terms. Sign the contract when you are ready.",
     "awaitingCreatorSign": "The brand has signed. Review the contract and add your signature to execute the agreement.",
     "executedTitle": "Contract executed",
-    "executedBody": "Both parties have signed. This agreement is now complete.",
+    "executedBody": "Both parties have signed. Delivery and payment continue below.",
+    "deliveryLoading": "Both parties have signed. Loading the delivery step…",
+    "deliveryLoadError": "both parties have signed, but we could not load the delivery step just now. Work and payment are not marked complete — please try again.",
+    "retry": "Retry",
     "steps": {
       "request": "Request",
       "approval": "Approval",

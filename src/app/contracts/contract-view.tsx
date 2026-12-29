@@ -25,6 +25,11 @@ import { Button, LinkButton } from '@/components/Button';
 import ContractDeliveryPanel from '@/components/ContractDeliveryPanel';
 import { brandSigned, getContractPhase } from '@/lib/contractWorkflow';
 import { getContractDelivery, type ContractDelivery } from '@/api/channelTheme';
+import {
+  contractDeliveryState,
+  parseContractDelivery,
+  type DeliveryOutcome,
+} from '@/lib/contractDeliveryState';
 
 function hasSigned(contract: Contract, role: 'brand' | 'influencer') {
   return contract.signatures?.some((s) => s.signer_role === role);
@@ -86,6 +91,7 @@ export default function ContractPage() {
   const [changeMessage, setChangeMessage] = useState('');
   const [showChangeForm, setShowChangeForm] = useState(false);
   const [delivery, setDelivery] = useState<ContractDelivery | null>(null);
+  const [deliveryOutcome, setDeliveryOutcome] = useState<DeliveryOutcome>('pending');
 
   // Reset the per-page load state when navigating between contracts/requests,
   // adjusted during render (the sanctioned "adjust state when a prop
@@ -99,14 +105,21 @@ export default function ContractPage() {
     setLoading(true);
     setError('');
     setAccessError('');
+    setDelivery(null);
+    setDeliveryOutcome('pending');
   }
 
+  // A failed/malformed delivery load is an error with a retry, never
+  // "agreement complete": keep any delivery already on screen.
   const loadDelivery = async (id: string) => {
     try {
       const { data } = await getContractDelivery(id);
-      setDelivery(data.delivery);
+      const parsed = parseContractDelivery<ContractDelivery>(data);
+      if (!parsed) throw new Error('malformed delivery payload');
+      setDelivery(parsed);
+      setDeliveryOutcome('loaded');
     } catch {
-      setDelivery(null);
+      setDeliveryOutcome('error');
     }
   };
 
@@ -136,8 +149,13 @@ export default function ContractPage() {
         setRequest(request);
         if (contract?.status === 'executed') {
           return getContractDelivery(contract.id)
-            .then(({ data }) => setDelivery(data.delivery))
-            .catch(() => setDelivery(null));
+            .then(({ data }) => {
+              const parsed = parseContractDelivery<ContractDelivery>(data);
+              if (!parsed) throw new Error('malformed delivery payload');
+              setDelivery(parsed);
+              setDeliveryOutcome('loaded');
+            })
+            .catch(() => setDeliveryOutcome('error'));
         }
         return undefined;
       })
@@ -517,9 +535,24 @@ export default function ContractPage() {
             />
           ) : null}
 
-          {contract.status === 'executed' && phase === 'ready_to_sign' ? null : contract.status === 'executed' && !delivery ? (
-            <div className="rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-900">
-              <strong>{t('contracts.executedTitle')}</strong> — {t('contracts.executedBody')}
+          {contract.status === 'executed' &&
+          contractDeliveryState({ outcome: deliveryOutcome, hasDelivery: Boolean(delivery) }) ===
+            'loading' ? (
+            <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm text-gray-600">
+              {t('contracts.deliveryLoading')}
+            </div>
+          ) : null}
+
+          {contract.status === 'executed' &&
+          contractDeliveryState({ outcome: deliveryOutcome, hasDelivery: Boolean(delivery) }) ===
+            'load-error' ? (
+            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+              <strong>{t('contracts.executedTitle')}</strong> — {t('contracts.deliveryLoadError')}
+              <div className="mt-3">
+                <Button variant="secondary" onClick={() => loadDelivery(contract.id)}>
+                  {t('contracts.retry')}
+                </Button>
+              </div>
             </div>
           ) : null}
 

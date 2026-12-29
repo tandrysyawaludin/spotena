@@ -326,7 +326,10 @@
     "awaitingBrandSign": "Kreator menyetujui ketentuan. Tandatangani kontrak saat Anda siap.",
     "awaitingCreatorSign": "Brand telah menandatangani. Tinjau kontrak dan tambahkan tanda tangan Anda untuk mengeksekusi perjanjian.",
     "executedTitle": "Kontrak dieksekusi",
-    "executedBody": "Kedua pihak telah menandatangani. Perjanjian ini sekarang selesai.",
+    "executedBody": "Kedua pihak telah menandatangani. Pengiriman dan pembayaran berlanjut di bawah.",
+    "deliveryLoading": "Kedua pihak telah menandatangani. Memuat langkah pengiriman…",
+    "deliveryLoadError": "kedua pihak telah menandatangani, tetapi langkah pengiriman belum bisa dimuat. Pekerjaan dan pembayaran belum ditandai selesai — silakan coba lagi.",
+    "retry": "Coba lagi",
     "steps": {
       "request": "Permintaan",
       "approval": "Persetujuan",

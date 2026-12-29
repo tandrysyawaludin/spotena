@@ -983,3 +983,21 @@ of being forged. The page was also hardcoded English.
       contract on screen through a reload. Done 2026-12-28 (Day 54):
       the whole page now renders from EN/ID/JA `verifyContract` i18n
       keys. 8 new tests; `npm test` now 493 total (485 + 8 new).
+
+## Phase 39 — Activation: contract delivery tells the truth (added 2026-12-29)
+
+Phases 30–38 made the creator/brand pages honest, but an executed
+contract still swallowed a failed delivery load: the delivery panel
+vanished and the page claimed "This agreement is now complete" even
+when work, payment, or final files were outstanding and neither party
+could act.
+
+- [x] Honest delivery states on /contracts: the pure, tested
+      `contractDeliveryState` + `parseContractDelivery`
+      (`src/lib/contractDeliveryState.ts`) show loading until the
+      delivery load settles, treat network/server failures and
+      malformed payloads as "could not load" with a retry (never
+      complete), and keep a loaded delivery on screen through a
+      failed reload. Done 2026-12-29 (Day 55): the executed banner
+      no longer claims completion, in EN/ID/JA. 5 new tests;
+      `npm test` now 498 total (493 + 5 new).
