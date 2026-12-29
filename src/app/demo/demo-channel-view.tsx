@@ -60,6 +60,10 @@ export default function DemoChannelView() {
               <Link href="/rate-card-template" className="text-primary-600 font-medium hover:text-primary-700">
                 {t('demo.templateLink')}
               </Link>
+              {' · '}
+              <Link href="/rate-calculator" className="text-primary-600 font-medium hover:text-primary-700">
+                {t('demo.calculatorLink')}
+              </Link>
             </p>
             <div className="mt-4">
               <RateCardSnapshotDisplay

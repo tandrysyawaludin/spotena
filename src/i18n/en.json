@@ -724,7 +724,8 @@
     "claimHint": "Free — your name, your prices, your rules.",
     "footerNote": "This is a demo with a fictional creator.",
     "backHome": "Back to home",
-    "templateLink": "Start from the free rate card template →"
+    "templateLink": "Start from the free rate card template →",
+    "calculatorLink": "Estimate your own rates with the free rate calculator"
   },
   "funding": {
     "nav": "Videos",
