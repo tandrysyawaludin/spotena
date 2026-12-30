@@ -589,6 +589,9 @@
     "emptySubtitle": "Be the first to go live — paste a YouTube URL and start a healthier chat in seconds.",
     "emptyClaimPage": "Claim your page",
     "moderationGuide": "How Spotena live chat moderation blocks scams",
+    "loadError": "We could not load live streams just now, so this page cannot say whether anyone is live. Please try again.",
+    "retry": "Try again",
+    "refreshFailed": "Could not refresh — showing the last loaded streams.",
     "errors": {
       "disallowAlphabet": "The host has disabled letters in chat.",
       "disallowNumeric": "The host has disabled numbers in chat.",

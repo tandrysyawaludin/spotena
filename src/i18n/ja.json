@@ -563,6 +563,9 @@
     "emptySubtitle": "最初の配信者になりましょう — YouTube の URL を貼るだけで、健全なチャットが数秒で開きます。",
     "emptyClaimPage": "自分のページを作る",
     "moderationGuide": "Spotenaのライブチャットモデレーションが詐欺をブロックする仕組み",
+    "loadError": "現在ライブ配信を読み込めないため、配信中かどうかを確認できません。もう一度お試しください。",
+    "retry": "もう一度試す",
+    "refreshFailed": "更新できませんでした — 最後に読み込んだ配信を表示しています。",
     "errors": {
       "disallowAlphabet": "ホストはチャットでの文字入力を無効にしています。",
       "disallowNumeric": "ホストはチャットでの数字入力を無効にしています。",

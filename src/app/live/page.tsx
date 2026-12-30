@@ -14,10 +14,12 @@ export const metadata: Metadata = buildMetadata({
 
 export default async function LiveBrowsePage() {
   let streams: Awaited<ReturnType<typeof listLiveStreams>> = [];
+  let loadFailed = false;
   try {
     streams = await listLiveStreams();
   } catch (error) {
     console.error('[live] could not list streams', error);
+    loadFailed = true;
   }
-  return <LiveBrowseView initialStreams={streams} />;
+  return <LiveBrowseView initialStreams={streams} initialLoadFailed={loadFailed} />;
 }

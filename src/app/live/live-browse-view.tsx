@@ -1,36 +1,61 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/components/auth-provider';
 import { listLiveStreams, type Stream } from '@/api/live';
+import {
+  liveBrowseState,
+  parseLiveStreams,
+  type LiveLoadOutcome,
+} from '@/lib/liveBrowseState';
 import { Eye, Plus, Loader2, ShieldCheck, Sparkles } from 'lucide-react';
 
-export default function LiveBrowse({ initialStreams }: { initialStreams: Stream[] }) {
+export default function LiveBrowse({
+  initialStreams,
+  initialLoadFailed = false,
+}: {
+  initialStreams: Stream[];
+  initialLoadFailed?: boolean;
+}) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [streams, setStreams] = useState<Stream[]>(initialStreams);
-  const [loading, setLoading] = useState(false);
+  // A failed server load is not an empty room: stay pending until the
+  // first client poll settles, then say so honestly if it fails too.
+  const [outcome, setOutcome] = useState<LiveLoadOutcome>(
+    initialLoadFailed ? 'pending' : 'loaded',
+  );
+  const mounted = useRef(true);
 
-
-  useEffect(() => {
-    let cancelled = false;
-    const load = () =>
+  const load = useCallback(
+    () =>
       listLiveStreams()
         .then(({ data }) => {
-          if (!cancelled) setStreams(data.streams ?? []);
+          const parsed = parseLiveStreams<Stream>(data);
+          if (!parsed) throw new Error('malformed live streams payload');
+          if (!mounted.current) return;
+          setStreams(parsed);
+          setOutcome('loaded');
         })
-        .finally(() => {
-          if (!cancelled) setLoading(false);
-        });
+        .catch(() => {
+          if (mounted.current) setOutcome('error');
+        }),
+    [],
+  );
+
+  useEffect(() => {
+    mounted.current = true;
     load();
     const int = setInterval(load, 10_000);
     return () => {
-      cancelled = true;
+      mounted.current = false;
       clearInterval(int);
     };
-  }, []);
+  }, [load]);
+
+  const state = liveBrowseState({ outcome, streamCount: streams.length });
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -66,18 +91,34 @@ export default function LiveBrowse({ initialStreams }: { initialStreams: Stream[
         )}
       </div>
 
-      {loading ? (
+      {state === 'loading' ? (
         <div className="flex justify-center py-20">
           <Loader2 className="w-7 h-7 animate-spin text-primary-600" />
         </div>
-      ) : streams.length === 0 ? (
+      ) : state === 'load-error' ? (
+        <div className="text-center py-16 bg-white border border-dashed border-gray-200 rounded-2xl">
+          <p className="text-sm text-gray-500 max-w-md mx-auto">{t('live.loadError')}</p>
+          <button
+            type="button"
+            onClick={load}
+            className="mt-6 inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm"
+          >
+            {t('live.retry')}
+          </button>
+        </div>
+      ) : state === 'empty' ? (
         <EmptyState />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {streams.map((s) => (
-            <StreamCard key={s.id} s={s} />
-          ))}
-        </div>
+        <>
+          {outcome === 'error' && (
+            <p className="mb-4 text-sm text-amber-700">{t('live.refreshFailed')}</p>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {streams.map((s) => (
+              <StreamCard key={s.id} s={s} />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

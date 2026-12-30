@@ -1001,3 +1001,20 @@ could act.
       failed reload. Done 2026-12-29 (Day 55): the executed banner
       no longer claims completion, in EN/ID/JA. 5 new tests;
       `npm test` now 498 total (493 + 5 new).
+
+## Phase 40 — Activation: the live page tells the truth (added 2026-12-30)
+
+Phases 30–39 made the creator/brand pages honest, but /live still
+turned every failure into an empty room: the server component caught
+a failed stream query and passed `[]`, and the client poll had no
+rejection handler and coerced malformed payloads with `?? []` — a
+database hiccup told visitors "No live streams right now" while
+creators were live.
+
+- [x] Honest page states on /live: the pure, tested `liveBrowseState`
+      + `parseLiveStreams` (`src/lib/liveBrowseState.ts`) show empty
+      only after a successful zero-stream load, treat server/poll
+      failures and malformed payloads as "could not load" with a
+      retry, and keep loaded streams on screen through a failed
+      refresh (with a stale notice). Done 2026-12-30 (Day 56), in
+      EN/ID/JA. 6 new tests; `npm test` now 504 total (498 + 6 new).

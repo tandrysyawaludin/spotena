@@ -563,6 +563,9 @@
     "emptySubtitle": "Jadilah yang pertama mulai live — tempelkan URL YouTube dan mulai chat yang sehat dalam hitungan detik.",
     "emptyClaimPage": "Klaim halamanmu",
     "moderationGuide": "Cara moderasi chat live Spotena memblokir scam",
+    "loadError": "Kami belum bisa memuat siaran live saat ini, jadi halaman ini tidak bisa memastikan apakah ada yang sedang live. Silakan coba lagi.",
+    "retry": "Coba lagi",
+    "refreshFailed": "Gagal memperbarui — menampilkan siaran terakhir yang berhasil dimuat.",
     "errors": {
       "disallowAlphabet": "Host menonaktifkan huruf di chat.",
       "disallowNumeric": "Host menonaktifkan angka di chat.",
