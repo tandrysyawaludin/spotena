@@ -650,9 +650,17 @@
     "goToProfile": "Edit profil",
     "create": "Buat rate card",
     "copyLink": "Salin link",
-    "linkCopied": "Link disalin!"
+    "linkCopied": "Link disalin!",
+    "checkingRateCard": "Memeriksa rate card kamu…",
+    "checkingRateCardHint": "Sebentar — memuat rate card kamu.",
+    "rateCardUnknown": "Rate card kamu tidak bisa diperiksa",
+    "rateCardUnknownHint": "Kami tidak bisa memuat rate card kamu, jadi langkah ini mungkin sudah selesai.",
+    "retry": "Coba lagi"
   },
   "shareKit": {
+    "unknownTitle": "Rate card kamu tidak bisa diperiksa",
+    "unknownHint": "Kami tidak bisa memuat rate card kamu, jadi share kit kamu mungkin sudah siap.",
+    "retry": "Coba lagi",
     "title": "Bagikan halamanmu",
     "subtitle": "Rate card kamu sudah terbit — taruh satu link di bio dan brand akan datang sendiri.",
     "copyLink": "Salin link halaman",

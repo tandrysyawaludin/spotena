@@ -6,7 +6,11 @@ import { useTranslation } from 'react-i18next';
 import { Check, ChevronRight, Copy, Link2, X } from 'lucide-react';
 import { listRateCards } from '@/api/rateCards';
 import { trackFunnelEvent } from '@/lib/analytics';
-import { rateCardStepState, type RateCardStepState } from '@/lib/onboardingRateCard';
+import {
+  parseRateCardStatuses,
+  rateCardStepDisplay,
+  type RateCardStepDisplay,
+} from '@/lib/onboardingRateCard';
 import {
   ONBOARDING_CHANGE_EVENT,
   onboardingDismissedKey,
@@ -66,7 +70,8 @@ export default function OnboardingChecklist({
   const { t } = useTranslation();
   const [dismissed, setDismissed] = useLocalStorageFlag(DISMISSED_KEY(username));
   const [shared, setShared] = useLocalStorageFlag(SHARED_KEY(username));
-  const [rateCardState, setRateCardState] = useState<RateCardStepState>('none');
+  const [rateCardState, setRateCardState] = useState<RateCardStepDisplay>('loading');
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [copied, setCopied] = useState(false);
 
   const origin = useSyncExternalStore(
@@ -83,15 +88,18 @@ export default function OnboardingChecklist({
     let cancelled = false;
     listRateCards()
       .then(({ data }) => {
-        if (!cancelled) setRateCardState(rateCardStepState(data.rate_cards));
+        // A malformed payload is a failed load ('unknown'), not proof
+        // the creator has no card — never prompt "create your first"
+        // on a guess.
+        if (!cancelled) setRateCardState(rateCardStepDisplay(parseRateCardStatuses(data)));
       })
       .catch(() => {
-        // Keep the step incomplete on failure; the /rate-cards link still works.
+        if (!cancelled) setRateCardState('unknown');
       });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [loadAttempt]);
 
   const handleCopyLink = async () => {
     try {
@@ -136,16 +144,36 @@ export default function OnboardingChecklist({
       title:
         rateCardState === 'draft'
           ? t('onboarding.publishRateCard')
-          : t('onboarding.createRateCard'),
+          : rateCardState === 'loading'
+            ? t('onboarding.checkingRateCard')
+            : rateCardState === 'unknown'
+              ? t('onboarding.rateCardUnknown')
+              : t('onboarding.createRateCard'),
       hint:
         rateCardState === 'draft'
           ? t('onboarding.publishRateCardHint')
-          : t('onboarding.createRateCardHint'),
-      action: (
-        <Link href="/rate-cards" className="text-sm font-medium text-primary-600 hover:text-primary-700">
-          {rateCardState === 'draft' ? t('onboarding.finishAndPublish') : t('onboarding.create')}
-        </Link>
-      ),
+          : rateCardState === 'loading'
+            ? t('onboarding.checkingRateCardHint')
+            : rateCardState === 'unknown'
+              ? t('onboarding.rateCardUnknownHint')
+              : t('onboarding.createRateCardHint'),
+      action:
+        rateCardState === 'loading' ? null : rateCardState === 'unknown' ? (
+          <button
+            type="button"
+            onClick={() => {
+              setRateCardState('loading');
+              setLoadAttempt((attempt) => attempt + 1);
+            }}
+            className="text-sm font-medium text-primary-600 hover:text-primary-700"
+          >
+            {t('onboarding.retry')}
+          </button>
+        ) : (
+          <Link href="/rate-cards" className="text-sm font-medium text-primary-600 hover:text-primary-700">
+            {rateCardState === 'draft' ? t('onboarding.finishAndPublish') : t('onboarding.create')}
+          </Link>
+        ),
     },
     {
       done: shared,

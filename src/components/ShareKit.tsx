@@ -8,6 +8,12 @@ import { Check, Copy, Download, Link2, MessageCircle, Share2 } from 'lucide-reac
 import { listRateCards } from '@/api/rateCards';
 import { trackFunnelEvent } from '@/lib/analytics';
 import { markChannelShared } from '@/lib/onboardingShared';
+import {
+  parseRateCardStatuses,
+  rateCardStepDisplay,
+  shareKitDisplay,
+  type RateCardStepDisplay,
+} from '@/lib/onboardingRateCard';
 
 /**
  * Owner-only share kit on the channel page, shown once the creator has a
@@ -27,7 +33,8 @@ type CopyTarget = 'link' | 'instagram' | 'tiktok' | 'youtube';
 
 export default function ShareKit({ username }: { username: string }) {
   const { t } = useTranslation();
-  const [hasPublishedCard, setHasPublishedCard] = useState(false);
+  const [rateCardState, setRateCardState] = useState<RateCardStepDisplay>('loading');
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [copied, setCopied] = useState<CopyTarget | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
 
@@ -64,15 +71,17 @@ export default function ShareKit({ username }: { username: string }) {
     let cancelled = false;
     listRateCards()
       .then(({ data }) => {
-        if (!cancelled) setHasPublishedCard(data.rate_cards.some((card) => card.status === 'published'));
+        // A malformed payload is a failed check ('unknown' + retry),
+        // not proof there is no published card to share.
+        if (!cancelled) setRateCardState(rateCardStepDisplay(parseRateCardStatuses(data)));
       })
       .catch(() => {
-        // Keep the kit hidden on failure; the checklist share step still works.
+        if (!cancelled) setRateCardState('unknown');
       });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [loadAttempt]);
 
   // QR code for the channel page, generated on the client: the URL only
   // exists once the origin is known after hydration, and the `qrcode`
@@ -95,7 +104,26 @@ export default function ShareKit({ username }: { username: string }) {
     };
   }, [origin, profileUrl]);
 
-  if (!hasPublishedCard) return null;
+  const kitState = shareKitDisplay(rateCardState);
+  if (kitState === 'hidden') return null;
+  if (kitState === 'unknown') {
+    return (
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-6">
+        <h2 className="text-lg font-semibold text-gray-900">{t('shareKit.unknownTitle')}</h2>
+        <p className="mt-1 text-sm text-gray-600">{t('shareKit.unknownHint')}</p>
+        <button
+          type="button"
+          onClick={() => {
+            setRateCardState('loading');
+            setLoadAttempt((attempt) => attempt + 1);
+          }}
+          className="mt-3 text-sm font-medium text-primary-600 hover:text-primary-700"
+        >
+          {t('shareKit.retry')}
+        </button>
+      </div>
+    );
+  }
 
   async function copyText(text: string, target: CopyTarget, eventSource: string) {
     try {

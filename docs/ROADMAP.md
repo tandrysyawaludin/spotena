@@ -1018,3 +1018,19 @@ creators were live.
       retry, and keep loaded streams on screen through a failed
       refresh (with a stale notice). Done 2026-12-30 (Day 56), in
       EN/ID/JA. 6 new tests; `npm test` now 504 total (498 + 6 new).
+
+## Phase 41 — Activation: the owner surfaces tell the truth (added 2026-12-31)
+
+Phases 30–40 made the pages honest, but the two owner surfaces on the
+channel page still guessed: the onboarding checklist defaulted its
+rate-card step to "Create your first rate card" and the share kit hid
+itself, both from the initial state and after any failed or malformed
+`/me/rate-cards` load — a creator with a published card was told to
+create one and given nothing to share.
+
+- [x] Honest rate-card states on the channel page: the pure, tested
+      `parseRateCardStatuses` + `rateCardStepDisplay` + `shareKitDisplay`
+      (`src/lib/onboardingRateCard.ts`) show checking while loading and
+      "couldn't check" with a retry on failure/malformed payloads,
+      never "create your first" on a guess. Done 2026-12-31 (Day 57),
+      in EN/ID/JA. 4 new tests; `npm test` now 508 total (504 + 4 new).

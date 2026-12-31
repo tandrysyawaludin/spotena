@@ -650,9 +650,17 @@
     "goToProfile": "プロフィールを編集",
     "create": "レートカードを作成",
     "copyLink": "リンクをコピー",
-    "linkCopied": "コピーしました!"
+    "linkCopied": "コピーしました!",
+    "checkingRateCard": "レートカードを確認中…",
+    "checkingRateCardHint": "少々お待ちください — レートカードを読み込んでいます。",
+    "rateCardUnknown": "レートカードを確認できませんでした",
+    "rateCardUnknownHint": "レートカードを読み込めなかったため、このステップは完了している可能性があります。",
+    "retry": "再試行"
   },
   "shareKit": {
+    "unknownTitle": "レートカードを確認できませんでした",
+    "unknownHint": "レートカードを読み込めなかったため、シェアキットはすでに使える可能性があります。",
+    "retry": "再試行",
     "title": "ページをシェア",
     "subtitle": "レートカードを公開しました — プロフィールにリンクを1つ貼れば、ブランドがあなたを見つけます。",
     "copyLink": "ページのリンクをコピー",

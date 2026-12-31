@@ -676,9 +676,17 @@
     "goToProfile": "Edit profile",
     "create": "Create rate card",
     "copyLink": "Copy link",
-    "linkCopied": "Link copied!"
+    "linkCopied": "Link copied!",
+    "checkingRateCard": "Checking your rate card…",
+    "checkingRateCardHint": "One moment — loading your rate cards.",
+    "rateCardUnknown": "Couldn't check your rate card",
+    "rateCardUnknownHint": "We could not load your rate cards, so this step may already be done.",
+    "retry": "Try again"
   },
   "shareKit": {
+    "unknownTitle": "Couldn't check your rate card",
+    "unknownHint": "We could not load your rate cards, so your share kit may already be ready.",
+    "retry": "Try again",
     "title": "Share your page",
     "subtitle": "Your rate card is published — put one link in your bio and brands will come to you.",
     "copyLink": "Copy page link",
