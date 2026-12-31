@@ -89,7 +89,7 @@ export const metadata: Metadata = {
     images: [{ url: DEFAULT_OG_IMAGE, alt: DEFAULT_OG_IMAGE_ALT }],
   },
   other: {
-    'msapplication-TileColor': '#b45309',
+    'msapplication-TileColor': '#7c3aed',
   },
 };
 
@@ -99,8 +99,8 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
   colorScheme: 'light',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#b45309' },
-    { media: '(prefers-color-scheme: dark)', color: '#78350f' },
+    { media: '(prefers-color-scheme: light)', color: '#7c3aed' },
+    { media: '(prefers-color-scheme: dark)', color: '#4c1d95' },
   ],
 };
 

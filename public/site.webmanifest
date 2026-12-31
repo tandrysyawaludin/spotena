@@ -1,16 +1,16 @@
 {
-  "name": "Spotena — Moderated live chat for YouTube creators",
+  "name": "Spotena — Private rate cards and moderated YouTube live chat",
   "short_name": "Spotena",
-  "description": "Free, moderated live chat for YouTube live streamers. AI + community-driven scam blocking.",
+  "description": "Influencers share private rate cards with verified brands, and host scam-blocked chat next to YouTube live streams. Free.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#fef3c7",
-  "theme_color": "#b45309",
+  "background_color": "#f5f3ff",
+  "theme_color": "#7c3aed",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["social", "communication", "entertainment"],
+  "categories": ["social", "communication", "entertainment", "business"],
   "icons": [
     {
       "src": "/spotena-icon-192.png",
