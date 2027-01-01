@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { Eye, Loader2, Sparkles, UserCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getUserByUsername } from '@/api/users';
@@ -12,6 +11,7 @@ import type { PublicUser } from '@/types';
 import { useAuth } from '@/components/auth-provider';
 import { userHasRole } from '@/lib/accountRole';
 import { parseChannelTheme } from '@/lib/channel-theme';
+import { parseChannelProfile, parseChannelStream } from '@/lib/channelRefreshState';
 import { themeButtonClass, themePageClass, themePageStyle } from '@/lib/channel-theme-render';
 import ChannelThemedCard from '@/components/ChannelThemedCard';
 import ChannelThemedButton from '@/components/ChannelThemedButton';
@@ -32,13 +32,14 @@ export default function ChannelView({
   /** Trailing-7-day view count for the owner; null when unknown or not the owner. */
   initialWeeklyViews: number | null;
 }) {
-  const router = useRouter();
   const { t } = useTranslation();
   const { user } = useAuth();
   const [profile, setProfile] = useState<PublicUser | null>(initialProfile);
   const [stream, setStream] = useState<Stream | null>(initialStream);
   const [loading, setLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [refreshFailed, setRefreshFailed] = useState(false);
+  const [refreshNonce, setRefreshNonce] = useState(0);
   // The server already rendered this channel's profile, so mounting never
   // shows the spinner — the refresh below runs silently. Only navigating to
   // a different username needs the loading state, adjusted during render
@@ -51,27 +52,35 @@ export default function ChannelView({
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([
-      getUserByUsername(username).then(({ data }) => data.user),
-      getLiveStreamByUsername(username).then(({ data }) => data.stream),
-    ])
-      .then(([u, s]) => {
-        if (cancelled) return;
-        setProfile(u);
-        setStream(s);
+    // Profile and live status refresh independently: one failing half
+    // must not discard the good half, and a malformed payload keeps the
+    // server-rendered value instead of claiming the profile is gone or
+    // the stream ended. Failures surface as a retryable notice.
+    const profileLoad = getUserByUsername(username)
+      .then(({ data }) => {
+        const parsed = parseChannelProfile<PublicUser>(data);
+        if (!parsed) throw new Error('malformed profile payload');
+        if (!cancelled) setProfile(parsed);
+        return true;
       })
-      .catch(() => {
-        // Keep the server-rendered profile if a refresh fails. Bouncing to
-        // home would hide a page search engines already indexed.
-        if (!cancelled && !initialProfile) router.replace('/');
+      .catch(() => false);
+    const streamLoad = getLiveStreamByUsername(username)
+      .then(({ data }) => {
+        const parsed = parseChannelStream<Stream>(data);
+        if (!parsed.ok) throw new Error('malformed stream payload');
+        if (!cancelled) setStream(parsed.stream);
+        return true;
       })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+      .catch(() => false);
+    Promise.all([profileLoad, streamLoad]).then(([profileOk, streamOk]) => {
+      if (cancelled) return;
+      setRefreshFailed(!profileOk || !streamOk);
+      setLoading(false);
+    });
     return () => {
       cancelled = true;
     };
-  }, [username, router, initialProfile]);
+  }, [username, refreshNonce]);
 
   // Record one page view per real browser visit. The server counts it
   // (POST /api/v1/channel-views) so RSC prefetches and bots that never run
@@ -100,10 +109,10 @@ export default function ChannelView({
   if (!profile) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold text-gray-900">Profile not found</h1>
-        <p className="mt-2 text-gray-600">This influencer page does not exist.</p>
+        <h1 className="text-2xl font-bold text-gray-900">{t('channel.notFoundTitle')}</h1>
+        <p className="mt-2 text-gray-600">{t('channel.notFoundBody')}</p>
         <Link href="/" className="inline-block mt-6 text-primary-600 font-medium hover:text-primary-700">
-          Back to home
+          {t('channel.backHome')}
         </Link>
       </div>
     );
@@ -134,6 +143,18 @@ export default function ChannelView({
             <span>{t('channel.pageViewsThisWeek', { count: initialWeeklyViews })}</span>
           </div>
         )}
+        {refreshFailed && (
+          <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <span>{t('channel.refreshFailed')}</span>
+            <button
+              type="button"
+              onClick={() => setRefreshNonce((n) => n + 1)}
+              className="font-semibold underline hover:opacity-80"
+            >
+              {t('channel.retry')}
+            </button>
+          </div>
+        )}
         <ChannelThemedCard theme={theme} className="p-8">
           <div className="flex flex-col sm:flex-row gap-6 items-start">
             {profile.avatar_url ? (
@@ -149,11 +170,11 @@ export default function ChannelView({
               {isOwnProfile && (
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Link href="/profile" className="text-sm font-medium hover:opacity-80" style={{ color: theme.primary_color }}>
-                    Edit profile
+                    {t('channel.editProfile')}
                   </Link>
                   {userHasRole(user, 'influencer') && (
                     <Link href="/live/new" className="text-sm font-medium hover:opacity-80" style={{ color: theme.primary_color }}>
-                      Go live
+                      {t('channel.goLive')}
                     </Link>
                   )}
                 </div>
@@ -163,19 +184,19 @@ export default function ChannelView({
 
           {!isOwnProfile && (
             <div className="mt-8 pt-8 border-t border-gray-100">
-              <h2 className="text-lg font-semibold text-gray-900">Collaborate privately</h2>
+              <h2 className="text-lg font-semibold text-gray-900">{t('channel.collaborateTitle')}</h2>
               <p className="mt-2 text-sm text-gray-600">
-                Request this influencer&apos;s rate card. Pricing is shared only after they approve your request.
+                {t('channel.collaborateBody')}
               </p>
               {canRequest ? (
                 <div className="mt-4">
                   <ChannelThemedButton theme={theme} onClick={() => setModalOpen(true)}>
-                    Request Rate Card
+                    {t('channel.requestRateCard')}
                   </ChannelThemedButton>
                 </div>
               ) : user ? (
                 <p className="mt-4 text-sm text-amber-700 bg-amber-50 border border-amber-100 rounded-lg px-4 py-3">
-                  Sign in with a verified brand account to request rate cards.
+                  {t('channel.signInBrand')}
                 </p>
               ) : (
                 <div className="mt-4 flex flex-wrap gap-3">
@@ -183,13 +204,13 @@ export default function ChannelView({
                     href={`/register?role=brand&next=/${profile.username}`}
                     className={themeButtonClass(theme)}
                   >
-                    Register as Brand
+                    {t('channel.registerBrand')}
                   </Link>
                   <Link
                     href={`/login?role=brand&next=/${profile.username}`}
                     className="inline-flex items-center px-5 py-2.5 rounded-lg border border-gray-200 text-gray-700 font-semibold hover:bg-gray-50"
                   >
-                    Brand Log In
+                    {t('channel.brandLogIn')}
                   </Link>
                 </div>
               )}

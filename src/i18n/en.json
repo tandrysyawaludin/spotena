@@ -716,7 +716,20 @@
   "channel": {
     "notLive": "@{{username}} is not live right now",
     "notLiveSubtitle": "Check back when they go live, or browse other streams happening now.",
-    "pageViewsThisWeek": "Your page was viewed {{count}} times this week"
+    "pageViewsThisWeek": "Your page was viewed {{count}} times this week",
+    "notFoundTitle": "Profile not found",
+    "notFoundBody": "This influencer page does not exist.",
+    "backHome": "Back to home",
+    "editProfile": "Edit profile",
+    "goLive": "Go live",
+    "collaborateTitle": "Collaborate privately",
+    "collaborateBody": "Request this influencer's rate card. Pricing is shared only after they approve your request.",
+    "requestRateCard": "Request Rate Card",
+    "signInBrand": "Sign in with a verified brand account to request rate cards.",
+    "registerBrand": "Register as Brand",
+    "brandLogIn": "Brand Log In",
+    "refreshFailed": "Couldn't refresh this page just now — showing the last loaded version.",
+    "retry": "Retry"
   },
   "channelVisitor": {
     "title": "Want a page like this?",

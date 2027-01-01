@@ -690,7 +690,20 @@
   "channel": {
     "notLive": "@{{username}} は現在配信していません",
     "notLiveSubtitle": "配信が始まるのをお待ちいただくか、他の配信を覗いてみてください。",
-    "pageViewsThisWeek": "あなたのページは今週{{count}}回閲覧されました"
+    "pageViewsThisWeek": "あなたのページは今週{{count}}回閲覧されました",
+    "notFoundTitle": "プロフィールが見つかりません",
+    "notFoundBody": "このインフルエンサーのページは存在しません。",
+    "backHome": "ホームに戻る",
+    "editProfile": "プロフィールを編集",
+    "goLive": "配信を開始",
+    "collaborateTitle": "非公開でコラボする",
+    "collaborateBody": "このインフルエンサーのレートカードをリクエストしましょう。料金は承認後にのみ共有されます。",
+    "requestRateCard": "レートカードをリクエスト",
+    "signInBrand": "レートカードをリクエストするには、認証済みブランドアカウントでログインしてください。",
+    "registerBrand": "ブランドとして登録",
+    "brandLogIn": "ブランドログイン",
+    "refreshFailed": "現在このページを更新できません — 最後に読み込んだバージョンを表示しています。",
+    "retry": "再試行"
   },
   "channelVisitor": {
     "title": "こんなページがほしいですか？",

@@ -1034,3 +1034,22 @@ create one and given nothing to share.
       "couldn't check" with a retry on failure/malformed payloads,
       never "create your first" on a guess. Done 2026-12-31 (Day 57),
       in EN/ID/JA. 4 new tests; `npm test` now 508 total (504 + 4 new).
+
+## Phase 42 — Activation: the channel page refresh tells the truth (added 2027-01-01)
+
+Phases 30–41 made the signed-in pages honest, but the public channel
+page — the page a brand actually opens — still refreshed profile and
+live status as one coupled `Promise.all` and trusted both payloads
+blindly: one failing half discarded the good half, and a malformed
+profile payload set the profile to undefined, telling a brand
+"Profile not found" about a page that exists. The collaborate section
+was also hardcoded English.
+
+- [x] Honest refresh states on /[username]: the pure, tested
+      `parseChannelProfile` + `parseChannelStream`
+      (`src/lib/channelRefreshState.ts`) refresh each half
+      independently, keep the server-rendered value on failure or
+      malformed payloads, and show a retryable "couldn't refresh"
+      notice. Done 2027-01-01 (Day 58): the whole page now renders
+      from EN/ID/JA `channel` i18n keys. 5 new tests; `npm test` now
+      513 total (508 + 5 new).

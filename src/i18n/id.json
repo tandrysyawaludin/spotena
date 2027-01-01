@@ -690,7 +690,20 @@
   "channel": {
     "notLive": "@{{username}} sedang tidak live",
     "notLiveSubtitle": "Cek lagi nanti saat mereka mulai live, atau jelajahi streamer lain yang sedang aktif.",
-    "pageViewsThisWeek": "Halamanmu dilihat {{count}} kali minggu ini"
+    "pageViewsThisWeek": "Halamanmu dilihat {{count}} kali minggu ini",
+    "notFoundTitle": "Profil tidak ditemukan",
+    "notFoundBody": "Halaman influencer ini tidak ada.",
+    "backHome": "Kembali ke beranda",
+    "editProfile": "Edit profil",
+    "goLive": "Mulai live",
+    "collaborateTitle": "Kolaborasi privat",
+    "collaborateBody": "Minta rate card influencer ini. Harga hanya dibagikan setelah mereka menyetujui permintaanmu.",
+    "requestRateCard": "Minta Rate Card",
+    "signInBrand": "Masuk dengan akun brand terverifikasi untuk meminta rate card.",
+    "registerBrand": "Daftar sebagai Brand",
+    "brandLogIn": "Masuk sebagai Brand",
+    "refreshFailed": "Halaman ini tidak bisa dimuat ulang sekarang — menampilkan versi terakhir yang dimuat.",
+    "retry": "Coba lagi"
   },
   "channelVisitor": {
     "title": "Mau halaman seperti ini?",
