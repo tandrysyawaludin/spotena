@@ -710,6 +710,17 @@
     "subtitle": "Klaim namamu dan terbitkan rate card privatmu sendiri — gratis, cuma butuh sekitar 2 menit.",
     "button": "Klaim namamu"
   },
+  "requestModal": {
+    "title": "Minta Rate Card",
+    "subtitle": "Minta @{{username}} membagikan harganya. Sertakan konteks kampanye agar mereka bisa memutuskan untuk menyetujui atau tidak.",
+    "briefPlaceholder": "Brief kampanye, deliverables, timeline, kisaran budget...",
+    "briefRequired": "Jelaskan kampanye atau permintaanmu.",
+    "send": "Kirim Permintaan",
+    "sending": "Mengirim...",
+    "sent": "Permintaan berhasil dikirim.",
+    "close": "Tutup",
+    "sendFailed": "Permintaan tidak bisa dikirim."
+  },
   "demo": {
     "bannerTitle": "Ini contoh channel",
     "bannerBody": "Aisha adalah kreator fiktif. Halaman ini menunjukkan seperti apa channel Spotena kamu — profil publik dengan rate card privat di baliknya.",

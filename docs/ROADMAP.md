@@ -1053,3 +1053,18 @@ was also hardcoded English.
       notice. Done 2027-01-01 (Day 58): the whole page now renders
       from EN/ID/JA `channel` i18n keys. 5 new tests; `npm test` now
       513 total (508 + 5 new).
+
+## Phase 43 — Activation: the brand request speaks the brand's language (added 2027-01-02)
+
+Phase 42 localized the channel page, but the modal a brand actually
+sends the rate-card request from — the wedge's money step — was still
+hardcoded English, and reopening it after a sent request showed the
+stale "sent" state with the old brief.
+
+- [x] Localized, fresh-state request modal: `RateCardRequestModal`
+      renders from EN/ID/JA `requestModal` i18n keys (title, subtitle
+      with username, brief placeholder/validation, send/sending/sent/
+      close/failed), closing resets brief/error/success so the next
+      open is a fresh request, and the dialog carries
+      role/aria-modal/aria-label. Done 2027-01-02 (Day 59). 3 new
+      locale-parity tests; `npm test` now 516 total (513 + 3 new).

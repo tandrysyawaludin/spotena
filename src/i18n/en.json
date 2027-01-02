@@ -736,6 +736,17 @@
     "subtitle": "Claim your name and publish your own private rate card — free, and it takes about 2 minutes.",
     "button": "Claim your name"
   },
+  "requestModal": {
+    "title": "Request Rate Card",
+    "subtitle": "Ask @{{username}} to share their pricing. Include campaign context so they can decide whether to approve.",
+    "briefPlaceholder": "Campaign brief, deliverables, timeline, budget range...",
+    "briefRequired": "Please describe your campaign or request.",
+    "send": "Send Request",
+    "sending": "Sending...",
+    "sent": "Request sent successfully.",
+    "close": "Close",
+    "sendFailed": "Could not send request."
+  },
   "demo": {
     "bannerTitle": "This is an example channel",
     "bannerBody": "Aisha is a fictional creator. This page shows what your Spotena channel can look like — a public profile with a private rate card behind it.",
